@@ -16,10 +16,17 @@ Each file in `tests/` is a JSON object `{ "section", "about", "cases": [ … ] }
 | `tokens` | `tokens`: token sets in the DTCG format, the later over the earlier; `value` (any JSON) or `markup` (text) | `expect`: the value with its references resolved, `null` when it resolves to nothing (a member or list item that resolves to nothing is left out); or the markup with each reference that resolves replaced |
 | `value` | `tokens` (dotted name → value), `value` | `kindOf` (`"formula"`, `"reference"` or `"value"`), `references` (the token names it reads, in order, each once), `expect` (a formula's number or colour, `null` when it has none) |
 | `scene` | `components` (name → component file), `modules` (name → source), `root`, `size`; then `steps`, a list of inputs | after each step that has one, `expect` (the root's state, as a subset) or `ops` (the draw list, as a subset) |
+| `drawlist` | `components`, `modules`, `styles`, `tokens` and `root` as for `scene`; `size` (the area, in host units), `zoom` (host units per design unit, default `1`; `0`: fitted), `scale` (device pixels per host unit, default `1`), `state` (a state patch from the host), `inputs` (a list of scene steps) | `expect`: the [draw list](https://ooidget.org/spec/draw-list) `{ ops, animating, skipped }` of the last frame, as a subset, numbers within 1e-4 |
 
 A step of a `scene` is one of: `{ "frame": true }`; `{ "down": [x, y] }`, `{ "move": [x, y] }`, `{ "up": [x, y] }`;
 `{ "wheel": [x, y, notches] }`; `{ "key": { key, … } }`; `{ "apply": { … } }` (a state patch from the host). A step
 may also expect `commands`: the commands the host received from it.
+
+A `drawlist` case is run on a clock that starts at 0 and moves 16 ms before each frame: a frame; then `state`, when
+given; then each input followed by a frame; then the frame whose draw list is compared. Its numbers are compared within
+1e-4, not 1e-9, because a runtime may lay out and draw in single precision. Its cases, in `tests/draw-list.json`,
+check the core's output to a renderer, not pixels: an SVG op's markup and the glyphs a renderer shapes are not
+compared.
 
 Subsets: an expected object matches when every member it names is equal in the actual one (recursively; arrays
 element by element, of the same length). Numbers are equal within 1e-9.
