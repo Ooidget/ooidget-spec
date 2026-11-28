@@ -1,0 +1,576 @@
+{
+ "section": "layers",
+ "about": "Text input: a multi-line input's line breaks, caret keys, wrapping, scroll and pointer placement (Layers, Multi-line input), driven as scenes with typed text.",
+ "cases": [
+  {
+   "name": "a multi-line input: Return types a line break, Ctrl+Return ends the edit and commits",
+   "kind": "scene",
+   "root": "area",
+   "size": [
+    200,
+    60
+   ],
+   "components": {
+    "area": {
+     "widget": {
+      "size": [
+       200,
+       60
+      ],
+      "focusable": true,
+      "state": {
+       "t": "a"
+      },
+      "layers": [
+       {
+        "runs": [
+         {
+          "text": "s.t"
+         }
+        ],
+        "box": [
+         0,
+         0,
+         200,
+         60
+        ],
+        "size": 10,
+        "align": "left",
+        "input": {
+         "text": true,
+         "multiline": true,
+         "live": true,
+         "value": "s.t",
+         "commit": "({ t: v })"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "down": [
+      190,
+      6.75
+     ],
+     "up": [
+      190,
+      6.75
+     ]
+    },
+    {
+     "key": {
+      "key": "Enter",
+      "code": "Enter",
+      "vk": 13
+     }
+    },
+    {
+     "text": "b",
+     "expect": {
+      "t": "a\nb"
+     }
+    },
+    {
+     "key": {
+      "key": "Enter",
+      "code": "Enter",
+      "vk": 13,
+      "ctrl": true
+     }
+    },
+    {
+     "text": "c",
+     "expect": {
+      "t": "a\nb"
+     }
+    }
+   ]
+  },
+  {
+   "name": "a multi-line input: Up and Down keep the caret's goal x across a shorter line",
+   "kind": "scene",
+   "root": "area",
+   "size": [
+    200,
+    60
+   ],
+   "components": {
+    "area": {
+     "widget": {
+      "size": [
+       200,
+       60
+      ],
+      "focusable": true,
+      "state": {
+       "t": "abcdef\nab\nabcdef"
+      },
+      "layers": [
+       {
+        "runs": [
+         {
+          "text": "s.t"
+         }
+        ],
+        "box": [
+         0,
+         0,
+         200,
+         60
+        ],
+        "size": 10,
+        "align": "left",
+        "input": {
+         "text": true,
+         "multiline": true,
+         "live": true,
+         "value": "s.t",
+         "commit": "({ t: v })"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "down": [
+      190,
+      6.75
+     ],
+     "up": [
+      190,
+      6.75
+     ]
+    },
+    {
+     "key": {
+      "key": "ArrowDown",
+      "code": "ArrowDown",
+      "vk": 40
+     }
+    },
+    {
+     "key": {
+      "key": "ArrowDown",
+      "code": "ArrowDown",
+      "vk": 40
+     }
+    },
+    {
+     "text": "X",
+     "expect": {
+      "t": "abcdef\nab\nabcdefX"
+     }
+    },
+    {
+     "key": {
+      "key": "ArrowUp",
+      "code": "ArrowUp",
+      "vk": 38
+     }
+    },
+    {
+     "text": "Y",
+     "expect": {
+      "t": "abcdef\nabY\nabcdefX"
+     }
+    },
+    {
+     "key": {
+      "key": "ArrowUp",
+      "code": "ArrowUp",
+      "vk": 38
+     }
+    },
+    {
+     "key": {
+      "key": "ArrowUp",
+      "code": "ArrowUp",
+      "vk": 38
+     }
+    },
+    {
+     "text": "<",
+     "expect": {
+      "t": "<abcdef\nabY\nabcdefX"
+     }
+    }
+   ]
+  },
+  {
+   "name": "a multi-line input wraps at its width; Home and End act on the visual line, Ctrl+Home and Ctrl+End on the text",
+   "kind": "scene",
+   "root": "area",
+   "size": [
+    100,
+    60
+   ],
+   "components": {
+    "area": {
+     "widget": {
+      "size": [
+       100,
+       60
+      ],
+      "focusable": true,
+      "state": {
+       "t": "mmmmmmmmmm mmmmmmmmmm"
+      },
+      "layers": [
+       {
+        "runs": [
+         {
+          "text": "s.t"
+         }
+        ],
+        "box": [
+         0,
+         0,
+         100,
+         60
+        ],
+        "size": 10,
+        "align": "left",
+        "input": {
+         "text": true,
+         "multiline": true,
+         "live": true,
+         "value": "s.t",
+         "commit": "({ t: v })"
+        },
+        "font": "Inter"
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "down": [
+      95,
+      20.25
+     ],
+     "up": [
+      95,
+      20.25
+     ]
+    },
+    {
+     "key": {
+      "key": "Home",
+      "code": "Home",
+      "vk": 36
+     }
+    },
+    {
+     "text": "X",
+     "expect": {
+      "t": "mmmmmmmmmm Xmmmmmmmmmm"
+     }
+    },
+    {
+     "key": {
+      "key": "ArrowUp",
+      "code": "ArrowUp",
+      "vk": 38
+     }
+    },
+    {
+     "key": {
+      "key": "End",
+      "code": "End",
+      "vk": 35
+     }
+    },
+    {
+     "text": "Y",
+     "expect": {
+      "t": "mmmmmmmmmmY Xmmmmmmmmmm"
+     }
+    },
+    {
+     "key": {
+      "key": "Home",
+      "code": "Home",
+      "vk": 36,
+      "ctrl": true
+     }
+    },
+    {
+     "text": "<"
+    },
+    {
+     "key": {
+      "key": "End",
+      "code": "End",
+      "vk": 35,
+      "ctrl": true
+     }
+    },
+    {
+     "text": ">",
+     "expect": {
+      "t": "<mmmmmmmmmmY Xmmmmmmmmmm>"
+     }
+    }
+   ],
+   "about": "Assumes the face's m is 0.5 to 0.95 em wide: ten of them fit a line 100 wide at size 10, two words of them do not."
+  },
+  {
+   "name": "a multi-line input scrolls to keep the caret in sight, its content height and scroll written to the members it names",
+   "kind": "scene",
+   "root": "area",
+   "size": [
+    200,
+    27
+   ],
+   "components": {
+    "area": {
+     "widget": {
+      "size": [
+       200,
+       27
+      ],
+      "focusable": true,
+      "state": {
+       "t": "l0\nl1\nl2\nl3",
+       "top": 0,
+       "textH": 0
+      },
+      "layers": [
+       {
+        "runs": [
+         {
+          "text": "s.t"
+         }
+        ],
+        "box": [
+         0,
+         0,
+         200,
+         27
+        ],
+        "size": 10,
+        "align": "left",
+        "input": {
+         "text": true,
+         "multiline": true,
+         "live": true,
+         "value": "s.t",
+         "commit": "({ t: v })",
+         "scroll": "top",
+         "contentHeight": "textH"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true,
+     "expect": {
+      "textH": 54.0,
+      "top": 0
+     }
+    },
+    {
+     "down": [
+      5,
+      6.75
+     ],
+     "up": [
+      5,
+      6.75
+     ]
+    },
+    {
+     "key": {
+      "key": "End",
+      "code": "End",
+      "vk": 35,
+      "ctrl": true
+     }
+    },
+    {
+     "frame": true,
+     "expect": {
+      "top": 27.0
+     }
+    },
+    {
+     "key": {
+      "key": "Home",
+      "code": "Home",
+      "vk": 36,
+      "ctrl": true
+     }
+    },
+    {
+     "frame": true,
+     "expect": {
+      "top": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "a multi-line input: a press places the caret on the line under it at once, nothing selected",
+   "kind": "scene",
+   "root": "area",
+   "size": [
+    200,
+    60
+   ],
+   "components": {
+    "area": {
+     "widget": {
+      "size": [
+       200,
+       60
+      ],
+      "focusable": true,
+      "state": {
+       "t": "abcd\nefgh"
+      },
+      "layers": [
+       {
+        "runs": [
+         {
+          "text": "s.t"
+         }
+        ],
+        "box": [
+         0,
+         0,
+         200,
+         60
+        ],
+        "size": 10,
+        "align": "left",
+        "input": {
+         "text": true,
+         "multiline": true,
+         "live": true,
+         "value": "s.t",
+         "commit": "({ t: v })"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "down": [
+      190,
+      20.25
+     ],
+     "up": [
+      190,
+      20.25
+     ],
+     "text": "X",
+     "expect": {
+      "t": "abcd\nefghX"
+     }
+    },
+    {
+     "down": [
+      0,
+      6.75
+     ],
+     "up": [
+      0,
+      6.75
+     ],
+     "text": "Y",
+     "expect": {
+      "t": "Yabcd\nefghX"
+     }
+    }
+   ]
+  },
+  {
+   "name": "an edit passes on Ctrl with a key it does not use, as a key to the edited instance; the edit goes on",
+   "kind": "scene",
+   "root": "area",
+   "size": [
+    200,
+    60
+   ],
+   "components": {
+    "area": {
+     "widget": {
+      "size": [
+       200,
+       60
+      ],
+      "focusable": true,
+      "state": {
+       "t": "a"
+      },
+      "layers": [
+       {
+        "runs": [
+         {
+          "text": "s.t"
+         }
+        ],
+        "box": [
+         0,
+         0,
+         200,
+         60
+        ],
+        "size": 10,
+        "align": "left",
+        "input": {
+         "text": true,
+         "multiline": true,
+         "live": true,
+         "value": "s.t",
+         "commit": "({ t: v })"
+        }
+       }
+      ],
+      "interaction": "({ key(s, k) { if (k.key === 's' && (k.ctrl || k.meta)) return { saved: (s.saved || 0) + 1 } } })"
+     }
+    }
+   },
+   "steps": [
+    {
+     "down": [
+      190,
+      6.75
+     ],
+     "up": [
+      190,
+      6.75
+     ]
+    },
+    {
+     "key": {
+      "key": "s",
+      "code": "KeyS",
+      "vk": 83,
+      "meta": true
+     },
+     "expect": {
+      "saved": 1
+     }
+    },
+    {
+     "text": "z",
+     "expect": {
+      "t": "az",
+      "saved": 1
+     }
+    }
+   ]
+  }
+ ]
+}

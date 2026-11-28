@@ -19,8 +19,12 @@ Each file in `tests/` is a JSON object `{ "section", "about", "cases": [ … ] }
 | `drawlist` | `components`, `modules`, `styles`, `tokens` and `root` as for `scene`; `size` (the area, in host units), `zoom` (host units per design unit, default `1`; `0`: fitted), `scale` (device pixels per host unit, default `1`), `state` (a state patch from the host), `inputs` (a list of scene steps) | `expect`: the [draw list](https://ooidget.org/spec/draw-list) `{ spec, rect, zoom, ops, animating, skipped }` of the last frame, as a subset, numbers within 1e-4 |
 
 A step of a `scene` is one of: `{ "frame": true }`; `{ "down": [x, y] }`, `{ "move": [x, y] }`, `{ "up": [x, y] }`;
-`{ "wheel": [x, y, notches] }`; `{ "key": { key, … } }`; `{ "apply": { … } }` (a state patch from the host). A step
-may also expect `commands`: the commands the host received from it.
+`{ "wheel": [x, y, notches] }`; `{ "key": { key, code, vk, shift, ctrl, alt, meta } }` (`vk` the Windows virtual-key
+code); `{ "text": "…" }` (characters typed, each UTF-16 code unit in turn, as a keyboard's text input arrives);
+`{ "apply": { … } }` (a state patch from the host). A step may combine them, in that order: pointer events, the wheel,
+the key, the text, the patch. A step may also expect `commands`: the commands the host received from it. The cases in
+`tests/editing.json` type into multi-line inputs; where an answer would depend on the face's widths, the case says
+which widths it assumes.
 
 A `drawlist` case is run on a clock that starts at 0 and moves 16 ms before each frame: a frame; then `state`, when
 given; then each input followed by a frame; then the frame whose draw list is compared. Its numbers are compared within
