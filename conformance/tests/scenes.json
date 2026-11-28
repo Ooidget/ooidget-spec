@@ -1390,6 +1390,91 @@
      ]
     }
    ]
+  },
+  {
+   "name": "zIndex: an instance over its siblings takes the pointer before them",
+   "kind": "scene",
+   "root": "row",
+   "size": [
+    100,
+    20
+   ],
+   "components": {
+    "row": {
+     "widget": {
+      "size": [
+       100,
+       20
+      ],
+      "children": [
+       {
+        "use": "top",
+        "frame": {
+         "l": 0,
+         "t": 0,
+         "w": 60,
+         "h": 20
+        }
+       },
+       {
+        "use": "under",
+        "frame": {
+         "l": 40,
+         "t": 0,
+         "w": 60,
+         "h": 20
+        }
+       }
+      ],
+      "layers": []
+     }
+    },
+    "top": {
+     "widget": {
+      "size": [
+       60,
+       20
+      ],
+      "zIndex": 1,
+      "role": "button",
+      "interaction": "({ click() { return { $cmd: 'top' } } })",
+      "layers": []
+     }
+    },
+    "under": {
+     "widget": {
+      "size": [
+       60,
+       20
+      ],
+      "role": "button",
+      "interaction": "({ click() { return { $cmd: 'under' } } })",
+      "layers": []
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "down": [
+      50,
+      10
+     ]
+    },
+    {
+     "up": [
+      50,
+      10
+     ],
+     "commands": [
+      {
+       "method": "top"
+      }
+     ]
+    }
+   ]
   }
  ]
 }

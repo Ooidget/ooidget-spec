@@ -487,7 +487,7 @@
       ],
       "text": "plain",
       "size": 12,
-      "color": null,
+      "color": "#000000",
       "font": null,
       "weight": 400,
       "align": "left",
@@ -548,7 +548,7 @@
       "size": 12,
       "font": "Mono",
       "align": "right",
-      "color": null,
+      "color": "#000000",
       "runs": [
        {
         "text": "130",
@@ -1429,7 +1429,8 @@
       ],
       "layer": {
        "paint": "meter"
-      }
+      },
+      "source": "ctx.fillRect(0, 0, 10, 10)"
      }
     ]
    }
@@ -1640,6 +1641,870 @@
         "color": "#00ff00"
        }
       ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "text and runs: their opacity and size as given, fractions kept; a computed opacity, clamped to 0..1",
+   "kind": "drawlist",
+   "root": "a",
+   "size": [
+    100,
+    50
+   ],
+   "components": {
+    "a": {
+     "widget": {
+      "size": [
+       100,
+       40
+      ],
+      "layers": [
+       {
+        "text": "'x'",
+        "opacity": 0.5
+       },
+       {
+        "runs": [
+         {
+          "text": "'y'"
+         }
+        ],
+        "size": 10.5,
+        "opacity": 0.25
+       },
+       {
+        "text": "'z'",
+        "opacityExpr": "0.5 + 0.25"
+       },
+       {
+        "text": "'w'",
+        "opacityExpr": "1.5"
+       }
+      ]
+     }
+    }
+   },
+   "expect": {
+    "ops": [
+     {
+      "op": "text",
+      "opacity": 0.5
+     },
+     {
+      "op": "runs",
+      "size": 10.5,
+      "opacity": 0.25
+     },
+     {
+      "op": "text",
+      "opacity": 0.75
+     },
+     {
+      "op": "text",
+      "opacity": 1
+     }
+    ]
+   }
+  },
+  {
+   "name": "text outside ASCII: the layer's text exactly, a character past the Basic Multilingual Plane one UTF-8 sequence",
+   "kind": "drawlist",
+   "root": "a",
+   "size": [
+    100,
+    50
+   ],
+   "components": {
+    "a": {
+     "widget": {
+      "size": [
+       100,
+       40
+      ],
+      "layers": [
+       {
+        "text": "'é€😀'"
+       },
+       {
+        "runs": [
+         {
+          "text": "'é😀'"
+         },
+         {
+          "text": "'ü'"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "expect": {
+    "ops": [
+     {
+      "op": "text",
+      "text": "é€😀"
+     },
+     {
+      "op": "runs",
+      "runs": [
+       {
+        "text": "é😀"
+       },
+       {
+        "text": "ü"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "blend on every op a layer gives: an image's, a host's, a use layer's group; and a use layer's opacity on its group",
+   "kind": "drawlist",
+   "root": "a",
+   "size": [
+    100,
+    50
+   ],
+   "components": {
+    "a": {
+     "widget": {
+      "size": [
+       100,
+       50
+      ],
+      "state": {
+       "f": 0.25
+      },
+      "layers": [
+       {
+        "image": "plate.png",
+        "blend": "multiply"
+       },
+       {
+        "slot": "stage",
+        "box": [
+         0,
+         0,
+         50,
+         50
+        ],
+        "blend": "screen"
+       },
+       {
+        "use": "dot",
+        "box": [
+         50,
+         0,
+         50,
+         50
+        ],
+        "blend": "overlay",
+        "opacity": 0.5
+       },
+       {
+        "use": "dot",
+        "box": [
+         50,
+         0,
+         50,
+         50
+        ],
+        "opacityExpr": "s.f"
+       }
+      ]
+     }
+    },
+    "dot": {
+     "widget": {
+      "size": [
+       10,
+       10
+      ],
+      "layers": [
+       {
+        "shape": "ellipse",
+        "effects": [
+         {
+          "type": "fill",
+          "color": "#000000"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "expect": {
+    "ops": [
+     {
+      "op": "image",
+      "name": "plate.png",
+      "blend": "multiply"
+     },
+     {
+      "op": "host",
+      "kind": "slot",
+      "blend": "screen"
+     },
+     {
+      "op": "group",
+      "component": "dot",
+      "blend": "overlay",
+      "opacity": 0.5
+     },
+     {
+      "op": "group",
+      "component": "dot",
+      "blend": "normal",
+      "opacity": 0.25
+     }
+    ]
+   }
+  },
+  {
+   "name": "zIndex: siblings drawn in its order, a computed one included, the order of children among equals",
+   "kind": "drawlist",
+   "root": "a",
+   "size": [
+    100,
+    20
+   ],
+   "components": {
+    "a": {
+     "widget": {
+      "size": [
+       100,
+       20
+      ],
+      "children": [
+       {
+        "use": "high",
+        "frame": {
+         "l": 0,
+         "t": 0,
+         "w": 20,
+         "h": 20
+        }
+       },
+       {
+        "use": "computed",
+        "frame": {
+         "l": 20,
+         "t": 0,
+         "w": 20,
+         "h": 20
+        }
+       },
+       {
+        "use": "plain",
+        "frame": {
+         "l": 40,
+         "t": 0,
+         "w": 20,
+         "h": 20
+        }
+       },
+       {
+        "use": "one",
+        "frame": {
+         "l": 60,
+         "t": 0,
+         "w": 20,
+         "h": 20
+        }
+       }
+      ]
+     }
+    },
+    "high": {
+     "widget": {
+      "size": [
+       20,
+       20
+      ],
+      "zIndex": 2,
+      "layers": []
+     }
+    },
+    "computed": {
+     "widget": {
+      "size": [
+       20,
+       20
+      ],
+      "state": {
+       "z": 1
+      },
+      "zIndex": "s.z",
+      "layers": []
+     }
+    },
+    "plain": {
+     "widget": {
+      "size": [
+       20,
+       20
+      ],
+      "layers": []
+     }
+    },
+    "one": {
+     "widget": {
+      "size": [
+       20,
+       20
+      ],
+      "zIndex": 1,
+      "layers": []
+     }
+    }
+   },
+   "expect": {
+    "ops": [
+     {
+      "op": "group",
+      "path": "2"
+     },
+     {
+      "op": "group",
+      "path": "1"
+     },
+     {
+      "op": "group",
+      "path": "3"
+     },
+     {
+      "op": "group",
+      "path": "0"
+     }
+    ]
+   }
+  },
+  {
+   "name": "text and runs with no colour, alignment or weight: what they are drawn with - black, a bold one at 600, runs centred",
+   "kind": "drawlist",
+   "root": "a",
+   "size": [
+    100,
+    50
+   ],
+   "components": {
+    "a": {
+     "widget": {
+      "size": [
+       100,
+       40
+      ],
+      "layers": [
+       {
+        "text": "'plain'",
+        "bold": true
+       },
+       {
+        "runs": [
+         {
+          "text": "'1'"
+         },
+         {
+          "text": "'2'",
+          "color": "#ff0000"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "expect": {
+    "ops": [
+     {
+      "op": "text",
+      "color": "#000000",
+      "weight": 600,
+      "align": "left",
+      "valign": "middle",
+      "wrap": false
+     },
+     {
+      "op": "runs",
+      "color": "#000000",
+      "align": "center",
+      "runs": [
+       {
+        "text": "1",
+        "color": "#000000"
+       },
+       {
+        "text": "2",
+        "color": "#ff0000"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "a shape clipped to its box by clip true, or to the box clip gives",
+   "kind": "drawlist",
+   "root": "a",
+   "size": [
+    100,
+    50
+   ],
+   "components": {
+    "a": {
+     "widget": {
+      "size": [
+       100,
+       50
+      ],
+      "layers": [
+       {
+        "shape": "rect",
+        "box": [
+         10,
+         10,
+         20,
+         20
+        ],
+        "clip": true,
+        "effects": [
+         {
+          "type": "dropShadow",
+          "x": 0,
+          "y": 4,
+          "blur": 6,
+          "color": "#000000"
+         }
+        ]
+       },
+       {
+        "shape": "rect",
+        "box": [
+         40,
+         10,
+         20,
+         20
+        ],
+        "clip": [
+         40,
+         10,
+         10,
+         10
+        ],
+        "effects": [
+         {
+          "type": "fill",
+          "color": "#ffffff"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "expect": {
+    "ops": [
+     {
+      "op": "shape",
+      "rect": [
+       10,
+       10,
+       20,
+       20
+      ],
+      "clip": [
+       10,
+       10,
+       20,
+       20
+      ]
+     },
+     {
+      "op": "shape",
+      "rect": [
+       40,
+       10,
+       20,
+       20
+      ],
+      "clip": [
+       40,
+       10,
+       10,
+       10
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "a used component's painter: found in its own definition, its program in the op",
+   "kind": "drawlist",
+   "root": "a",
+   "size": [
+    100,
+    50
+   ],
+   "components": {
+    "a": {
+     "widget": {
+      "size": [
+       100,
+       50
+      ],
+      "layers": [
+       {
+        "use": "meter",
+        "box": [
+         0,
+         0,
+         50,
+         50
+        ]
+       }
+      ]
+     }
+    },
+    "meter": {
+     "widget": {
+      "size": [
+       10,
+       10
+      ],
+      "painters": {
+       "dial": "ctx.fillRect(0, 0, 1, 1)"
+      },
+      "layers": [
+       {
+        "paint": "dial"
+       }
+      ]
+     }
+    }
+   },
+   "expect": {
+    "ops": [
+     {
+      "op": "group",
+      "component": "meter",
+      "ops": [
+       {
+        "op": "host",
+        "kind": "paint",
+        "name": "dial",
+        "source": "ctx.fillRect(0, 0, 1, 1)",
+        "rect": [
+         0,
+         0,
+         10,
+         10
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "a computed fragment's text: in the op that has the rest of the fragment, the same every frame",
+   "kind": "drawlist",
+   "root": "a",
+   "size": [
+    40,
+    20
+   ],
+   "components": {
+    "a": {
+     "widget": {
+      "size": [
+       40,
+       20
+      ],
+      "layers": [
+       {
+        "svgExpr": "'<rect width=\"4\" height=\"4\"/><text x=\"2\" y=\"12\">A</text>'"
+       }
+      ]
+     }
+    }
+   },
+   "expect": {
+    "ops": [
+     {
+      "op": "svg",
+      "rect": [
+       0,
+       0,
+       40,
+       20
+      ],
+      "texts": [
+       {
+        "x": 2,
+        "y": 12,
+        "content": "A",
+        "joined": false
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "the draw list's version, and the root's box and zoom in the area",
+   "kind": "drawlist",
+   "root": "a",
+   "size": [
+    200,
+    100
+   ],
+   "zoom": 2,
+   "components": {
+    "a": {
+     "widget": {
+      "size": [
+       50,
+       20
+      ],
+      "layers": [
+       {
+        "shape": "rect",
+        "effects": [
+         {
+          "type": "fill",
+          "color": "#000000"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "expect": {
+    "spec": "0.1",
+    "rect": [
+     50,
+     30,
+     100,
+     40
+    ],
+    "zoom": 2,
+    "ops": [
+     {
+      "op": "shape",
+      "rect": [
+       0,
+       0,
+       50,
+       20
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "what a renderer of the list alone needs: a shape's corner, smoothing and snap; a text's valign and wrap; an image's fit",
+   "kind": "drawlist",
+   "root": "a",
+   "size": [
+    100,
+    50
+   ],
+   "components": {
+    "a": {
+     "widget": {
+      "size": [
+       100,
+       50
+      ],
+      "layers": [
+       {
+        "shape": "rect",
+        "box": [
+         10,
+         10,
+         30,
+         20
+        ],
+        "radius": 6,
+        "corner": "smooth",
+        "smoothing": 0.8,
+        "snap": "hairline",
+        "effects": [
+         {
+          "type": "stroke",
+          "color": "#ffffff",
+          "width": 1
+         }
+        ]
+       },
+       {
+        "shape": "rect",
+        "box": [
+         50,
+         10,
+         30,
+         20
+        ],
+        "rotate": 10,
+        "snap": "hairline",
+        "effects": [
+         {
+          "type": "fill",
+          "color": "#ffffff"
+         }
+        ]
+       },
+       {
+        "text": "'t'",
+        "valign": "top",
+        "wrap": true,
+        "color": "#ffffff"
+       },
+       {
+        "image": "p.png",
+        "fit": "contain"
+       },
+       {
+        "image": "q.png"
+       }
+      ]
+     }
+    }
+   },
+   "expect": {
+    "ops": [
+     {
+      "op": "shape",
+      "corner": "smooth",
+      "smoothing": 0.8,
+      "snap": "hairline"
+     },
+     {
+      "op": "shape",
+      "corner": "round",
+      "smoothing": 0.6,
+      "rotate": 10
+     },
+     {
+      "op": "text",
+      "valign": "top",
+      "wrap": true
+     },
+     {
+      "op": "image",
+      "name": "p.png",
+      "fit": "contain"
+     },
+     {
+      "op": "image",
+      "name": "q.png",
+      "fit": "fill"
+     }
+    ]
+   }
+  },
+  {
+   "name": "a wrapped text: its lines from the top of its box when it gives no valign, a single line in the middle",
+   "kind": "drawlist",
+   "root": "a",
+   "size": [
+    100,
+    50
+   ],
+   "components": {
+    "a": {
+     "widget": {
+      "size": [
+       100,
+       50
+      ],
+      "layers": [
+       {
+        "text": "'one two three'",
+        "wrap": true,
+        "color": "#ffffff"
+       },
+       {
+        "text": "'one'",
+        "color": "#ffffff"
+       },
+       {
+        "text": "'two'",
+        "wrap": true,
+        "valign": "bottom",
+        "color": "#ffffff"
+       }
+      ]
+     }
+    }
+   },
+   "expect": {
+    "ops": [
+     {
+      "op": "text",
+      "wrap": true,
+      "valign": "top"
+     },
+     {
+      "op": "text",
+      "wrap": false,
+      "valign": "middle"
+     },
+     {
+      "op": "text",
+      "wrap": true,
+      "valign": "bottom"
+     }
+    ]
+   }
+  },
+  {
+   "name": "valign \"center\": read as \"middle\", a wrapped text's too",
+   "kind": "drawlist",
+   "root": "a",
+   "size": [
+    100,
+    50
+   ],
+   "components": {
+    "a": {
+     "widget": {
+      "size": [
+       100,
+       50
+      ],
+      "layers": [
+       {
+        "text": "'one two'",
+        "wrap": true,
+        "valign": "center",
+        "color": "#ffffff"
+       },
+       {
+        "text": "'one'",
+        "valign": "center",
+        "color": "#ffffff"
+       }
+      ]
+     }
+    }
+   },
+   "expect": {
+    "ops": [
+     {
+      "op": "text",
+      "wrap": true,
+      "valign": "middle"
+     },
+     {
+      "op": "text",
+      "valign": "middle"
      }
     ]
    }

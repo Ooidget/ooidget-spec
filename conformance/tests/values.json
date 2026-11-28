@@ -1,6 +1,6 @@
 {
  "section": "values",
- "about": "A property's value: a value, a reference to a design token, or a formula - a CSS function (calc, min, max, clamp, color-mix, oklch, oklab, rgb) over values and references - evaluated as the Formulas section of the Styles and design tokens chapter defines.",
+ "about": "A property's value: a value, a reference to a design token, or a formula - a CSS function (calc, min, max, clamp, color-mix, oklch, oklab, rgb, hsl) over values and references - evaluated as the Formulas section of the Styles and design tokens chapter defines.",
  "cases": [
   {
    "name": "arithmetic over a size",
@@ -364,7 +364,7 @@
     "color.deep": "color-mix(in oklab, {color.accent} 50%, black)",
     "color.half": "#67f2ff80"
    },
-   "value": "hsl(10 50% 50%)",
+   "value": "hwb(10 50% 50%)",
    "kindOf": "value",
    "references": [],
    "expect": null
@@ -887,6 +887,70 @@
    "kindOf": "formula",
    "references": [],
    "expect": null
+  },
+  {
+   "name": "hsl(): its hue in degrees, its saturation and lightness percentages",
+   "kind": "value",
+   "tokens": {
+    "color.accent": "#67f2ff",
+    "color.ink": "#1d1730",
+    "size.arc": 3.6,
+    "size.base": 4,
+    "color.deep": "color-mix(in oklab, {color.accent} 50%, black)",
+    "color.half": "#67f2ff80"
+   },
+   "value": "hsl(120 100% 50%)",
+   "kindOf": "formula",
+   "references": [],
+   "expect": "#00ff00"
+  },
+  {
+   "name": "hsla() with commas, its alpha the fourth",
+   "kind": "value",
+   "tokens": {
+    "color.accent": "#67f2ff",
+    "color.ink": "#1d1730",
+    "size.arc": 3.6,
+    "size.base": 4,
+    "color.deep": "color-mix(in oklab, {color.accent} 50%, black)",
+    "color.half": "#67f2ff80"
+   },
+   "value": "hsla(0, 100%, 50%, 0.5)",
+   "kindOf": "formula",
+   "references": [],
+   "expect": "#ff000080"
+  },
+  {
+   "name": "hsl() relative: a colour's hue and saturation, another lightness",
+   "kind": "value",
+   "tokens": {
+    "color.accent": "#67f2ff",
+    "color.ink": "#1d1730",
+    "size.arc": 3.6,
+    "size.base": 4,
+    "color.deep": "color-mix(in oklab, {color.accent} 50%, black)",
+    "color.half": "#67f2ff80"
+   },
+   "value": "hsl(from red h s 25%)",
+   "kindOf": "formula",
+   "references": [],
+   "expect": "#800000"
+  },
+  {
+   "name": "a named colour of CSS Color 4 beyond the basic sixteen",
+   "kind": "value",
+   "tokens": {
+    "color.accent": "#67f2ff",
+    "color.ink": "#1d1730",
+    "size.arc": 3.6,
+    "size.base": 4,
+    "color.deep": "color-mix(in oklab, {color.accent} 50%, black)",
+    "color.half": "#67f2ff80"
+   },
+   "value": "color-mix(in srgb, rebeccapurple, rebeccapurple)",
+   "kindOf": "formula",
+   "references": [],
+   "expect": "#663399"
   }
  ]
 }
