@@ -2508,6 +2508,147 @@
      }
     ]
    }
+  },
+  {
+   "name": "a paragraph: a text layer justified - broken greedily, each line but the last set to the box's width",
+   "kind": "drawlist",
+   "root": "p",
+   "size": [
+    60,
+    80
+   ],
+   "components": {
+    "p": {
+     "widget": {
+      "size": [
+       60,
+       80
+      ],
+      "layers": [
+       {
+        "text": "'aa bb cc dd ee ff'",
+        "size": 10,
+        "align": "justify"
+       }
+      ]
+     }
+    }
+   },
+   "expect": {
+    "ops": [
+     {
+      "op": "runs",
+      "rect": [
+       0,
+       0,
+       60,
+       80
+      ],
+      "align": "justify",
+      "valign": "top",
+      "runs": [
+       {
+        "text": "aa bb cc dd ee ff"
+       }
+      ],
+      "lines": [
+       {
+        "start": 0,
+        "end": 11,
+        "x": 0,
+        "baseline": 8.75,
+        "delta": 1.666667,
+        "hyphen": false
+       },
+       {
+        "start": 12,
+        "end": 17,
+        "x": 0,
+        "baseline": 22.25,
+        "delta": 0.0,
+        "hyphen": false
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "a paragraph: runs broken optimally, each in its own style, a soft hyphen taken, centred, lines 2 ems apart",
+   "kind": "drawlist",
+   "root": "p",
+   "size": [
+    60,
+    80
+   ],
+   "components": {
+    "p": {
+     "widget": {
+      "size": [
+       60,
+       80
+      ],
+      "layers": [
+       {
+        "runs": [
+         {
+          "text": "'one two '"
+         },
+         {
+          "text": "'th­ree­fold'",
+          "color": "#ff0000"
+         }
+        ],
+        "size": 10,
+        "breaking": "optimal",
+        "align": "center",
+        "lineHeight": 2
+       }
+      ]
+     }
+    }
+   },
+   "expect": {
+    "ops": [
+     {
+      "op": "runs",
+      "rect": [
+       0,
+       0,
+       60,
+       80
+      ],
+      "align": "center",
+      "valign": "top",
+      "runs": [
+       {
+        "text": "one two "
+       },
+       {
+        "text": "th­ree­fold"
+       }
+      ],
+      "lines": [
+       {
+        "start": 0,
+        "end": 11,
+        "x": 2.5,
+        "baseline": 12.0,
+        "delta": 0.0,
+        "hyphen": true
+       },
+       {
+        "start": 11,
+        "end": 19,
+        "x": 12.5,
+        "baseline": 32.0,
+        "delta": 0.0,
+        "hyphen": false
+       }
+      ]
+     }
+    ]
+   }
   }
  ]
 }

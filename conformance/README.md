@@ -17,6 +17,7 @@ Each file in `tests/` is a JSON object `{ "section", "about", "cases": [ … ] }
 | `value` | `tokens` (dotted name → value), `value` | `kindOf` (`"formula"`, `"reference"` or `"value"`), `references` (the token names it reads, in order, each once), `expect` (a formula's number or colour, `null` when it has none) |
 | `scene` | `components` (name → component file), `modules` (name → source), `root`, `size`; then `steps`, a list of inputs | after each step that has one, `expect` (the root's state, as a subset) or `ops` (the draw list, as a subset) |
 | `drawlist` | `components`, `modules`, `styles`, `tokens` and `root` as for `scene`; `size` (the area, in host units), `zoom` (host units per design unit, default `1`; `0`: fitted), `scale` (device pixels per host unit, default `1`), `state` (a state patch from the host), `inputs` (a list of scene steps) | `expect`: the [draw list](https://ooidget.org/spec/draw-list) `{ spec, rect, zoom, ops, animating, skipped }` of the last frame, as a subset, numbers within 1e-4 |
+| `paragraph` | `runs` (each `{ text, advances }`: `advances` maps a character to its advance, `"*"` any other; a character outside the BMP gives each of its two units that advance), `width`, `options` (`breaking`, `align`, and any of the breaking's parameters; default `{}`) | `expect`: the [paragraph](https://ooidget.org/spec/layers#paragraph-layout)'s lines, each `{ start, end, width, delta, hyphen }` (UTF-16 positions in the runs' texts, one after another; its natural width; what each space grows by; whether it ends at a soft hyphen), numbers within 1e-4 |
 
 A step of a `scene` is one of: `{ "frame": true }`; `{ "down": [x, y] }`, `{ "move": [x, y] }`, `{ "up": [x, y] }`;
 `{ "wheel": [x, y, notches] }`; `{ "key": { key, code, vk, shift, ctrl, alt, meta } }` (`vk` the Windows virtual-key
@@ -31,6 +32,14 @@ given; then each input followed by a frame; then the frame whose draw list is co
 1e-4, not 1e-9, because a runtime may lay out and draw in single precision. Its cases, in `tests/draw-list.json`,
 check the core's output to a renderer, not pixels: an SVG op's markup and the glyphs a renderer shapes are not
 compared.
+
+A `paragraph` case, in `tests/paragraph.json`, measures each unit by its run's `advances` instead of a face, the units
+placed one after another by their advances, a soft hyphen with none: its answer depends on no face, and every runtime
+that lays out paragraphs is held to it exactly. Its numbers are compared within 1e-4, as a draw list's are. The
+draw-list cases of paragraphs (`tests/draw-list.json`, "a paragraph: …") assume what a runtime with no face of the
+layer's family measures in the reference core: every unit half the size wide. `tests/paragraph.json` is written by
+`tools/plref.py` (`python3 conformance/tools/plref.py`), a model of the Paragraph layout prose independent of any
+runtime that works its answers: a case is added there, never to the file by hand.
 
 Subsets: an expected object matches when every member it names is equal in the actual one (recursively; arrays
 element by element, of the same length). Numbers are equal within 1e-9.

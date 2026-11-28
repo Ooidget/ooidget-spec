@@ -1,0 +1,1314 @@
+{
+ "section": "layers",
+ "about": "Paragraph layout: break opportunities, greedy and optimal (Knuth-Plass) breaking with its parameters and TeX's final pass, justification, soft hyphens, surrogate pairs and forced breaks (Layers, Paragraph layout). Each run gives its advances: a table from a character to its advance, \"*\" any other, so the answers depend on no face. Written by tools/plref.py.",
+ "cases": [
+  {
+   "name": "greedy: each line takes the words that fit; the spaces at a break hang",
+   "kind": "paragraph",
+   "runs": [
+    {
+     "text": "the old sea and the wind",
+     "advances": {
+      "*": 10,
+      " ": 10
+     }
+    }
+   ],
+   "width": 120,
+   "expect": [
+    {
+     "start": 0,
+     "end": 11,
+     "width": 110.0,
+     "delta": 0.0,
+     "hyphen": false
+    },
+    {
+     "start": 12,
+     "end": 24,
+     "width": 120.0,
+     "delta": 0.0,
+     "hyphen": false
+    }
+   ]
+  },
+  {
+   "name": "greedy: a width within 0.01 of the box's fits",
+   "kind": "paragraph",
+   "runs": [
+    {
+     "text": "aaaa",
+     "advances": {
+      "*": 10.002
+     }
+    }
+   ],
+   "width": 40,
+   "expect": [
+    {
+     "start": 0,
+     "end": 4,
+     "width": 40.008,
+     "delta": 0.0,
+     "hyphen": false
+    }
+   ]
+  },
+  {
+   "name": "greedy: a width more than 0.01 over the box's does not fit",
+   "kind": "paragraph",
+   "runs": [
+    {
+     "text": "aaaa",
+     "advances": {
+      "*": 10.003
+     }
+    }
+   ],
+   "width": 40,
+   "expect": [
+    {
+     "start": 0,
+     "end": 3,
+     "width": 30.009,
+     "delta": 0.0,
+     "hyphen": false
+    },
+    {
+     "start": 3,
+     "end": 4,
+     "width": 10.003,
+     "delta": 0.0,
+     "hyphen": false
+    }
+   ]
+  },
+  {
+   "name": "greedy and justified: each line but the last widens its spaces by the same delta",
+   "kind": "paragraph",
+   "runs": [
+    {
+     "text": "the old sea and the red wind",
+     "advances": {
+      "*": 10,
+      " ": 10
+     }
+    }
+   ],
+   "width": 120,
+   "options": {
+    "align": "justify"
+   },
+   "expect": [
+    {
+     "start": 0,
+     "end": 11,
+     "width": 110.0,
+     "delta": 5.0,
+     "hyphen": false
+    },
+    {
+     "start": 12,
+     "end": 23,
+     "width": 110.0,
+     "delta": 5.0,
+     "hyphen": false
+    },
+    {
+     "start": 24,
+     "end": 28,
+     "width": 40.0,
+     "delta": 0.0,
+     "hyphen": false
+    }
+   ]
+  },
+  {
+   "name": "optimal: the breaks of least demerits, not greedy's (letters 10, spaces 6)",
+   "kind": "paragraph",
+   "runs": [
+    {
+     "text": "a to well the I of o brave a an in old I tender bright fair seven happy lines",
+     "advances": {
+      "*": 10,
+      " ": 6
+     }
+    }
+   ],
+   "width": 250,
+   "options": {
+    "breaking": "optimal",
+    "align": "justify"
+   },
+   "expect": [
+    {
+     "start": 0,
+     "end": 26,
+     "width": 232.0,
+     "delta": 2.571429,
+     "hyphen": false
+    },
+    {
+     "start": 27,
+     "end": 54,
+     "width": 246.0,
+     "delta": 0.666667,
+     "hyphen": false
+    },
+    {
+     "start": 55,
+     "end": 77,
+     "width": 208.0,
+     "delta": 0.0,
+     "hyphen": false
+    }
+   ],
+   "note": "Greedy fills the first line to 248 and leaves the second at 230; total fit takes 232 and 246, both decent."
+  },
+  {
+   "name": "optimal, greedy for comparison: the same paragraph broken first-fit",
+   "kind": "paragraph",
+   "runs": [
+    {
+     "text": "a to well the I of o brave a an in old I tender bright fair seven happy lines",
+     "advances": {
+      "*": 10,
+      " ": 6
+     }
+    }
+   ],
+   "width": 250,
+   "options": {
+    "align": "justify"
+   },
+   "expect": [
+    {
+     "start": 0,
+     "end": 28,
+     "width": 248.0,
+     "delta": 0.25,
+     "hyphen": false
+    },
+    {
+     "start": 29,
+     "end": 54,
+     "width": 230.0,
+     "delta": 4.0,
+     "hyphen": false
+    },
+    {
+     "start": 55,
+     "end": 77,
+     "width": 208.0,
+     "delta": 0.0,
+     "hyphen": false
+    }
+   ]
+  },
+  {
+   "name": "optimal: a line shrunk to take one more word, its delta negative",
+   "kind": "paragraph",
+   "runs": [
+    {
+     "text": "a I o to the a",
+     "advances": {
+      "*": 10,
+      " ": 10
+     }
+    }
+   ],
+   "width": 110,
+   "options": {
+    "breaking": "optimal",
+    "align": "justify"
+   },
+   "expect": [
+    {
+     "start": 0,
+     "end": 12,
+     "width": 120.0,
+     "delta": -2.5,
+     "hyphen": false
+    },
+    {
+     "start": 13,
+     "end": 14,
+     "width": 10.0,
+     "delta": 0.0,
+     "hyphen": false
+    }
+   ],
+   "note": "Greedy's first line would be 80 wide with 3 spaces, r = 2 (badness 800, over the tolerance); total fit sets 120 in 110 by shrinking its 4 spaces, r = -0.75."
+  },
+  {
+   "name": "optimal, not justified: a line wider than the box is still shrunk to it",
+   "kind": "paragraph",
+   "runs": [
+    {
+     "text": "a I o to the a",
+     "advances": {
+      "*": 10,
+      " ": 10
+     }
+    }
+   ],
+   "width": 110,
+   "options": {
+    "breaking": "optimal"
+   },
+   "expect": [
+    {
+     "start": 0,
+     "end": 12,
+     "width": 120.0,
+     "delta": -2.5,
+     "hyphen": false
+    },
+    {
+     "start": 13,
+     "end": 14,
+     "width": 10.0,
+     "delta": 0.0,
+     "hyphen": false
+    }
+   ]
+  },
+  {
+   "name": "justify: the last line is ragged, its spaces as they are",
+   "kind": "paragraph",
+   "runs": [
+    {
+     "text": "aa aa aa aa aa",
+     "advances": {
+      "*": 10,
+      " ": 10
+     }
+    }
+   ],
+   "width": 75,
+   "options": {
+    "align": "justify"
+   },
+   "expect": [
+    {
+     "start": 0,
+     "end": 5,
+     "width": 50.0,
+     "delta": 25.0,
+     "hyphen": false
+    },
+    {
+     "start": 6,
+     "end": 11,
+     "width": 50.0,
+     "delta": 25.0,
+     "hyphen": false
+    },
+    {
+     "start": 12,
+     "end": 14,
+     "width": 20.0,
+     "delta": 0.0,
+     "hyphen": false
+    }
+   ]
+  },
+  {
+   "name": "justify: a line that ends at a forced break is not justified",
+   "kind": "paragraph",
+   "runs": [
+    {
+     "text": "aa aa\naa aa aa aa",
+     "advances": {
+      "*": 10,
+      " ": 10
+     }
+    }
+   ],
+   "width": 75,
+   "options": {
+    "align": "justify"
+   },
+   "expect": [
+    {
+     "start": 0,
+     "end": 5,
+     "width": 50.0,
+     "delta": 0.0,
+     "hyphen": false
+    },
+    {
+     "start": 6,
+     "end": 11,
+     "width": 50.0,
+     "delta": 25.0,
+     "hyphen": false
+    },
+    {
+     "start": 12,
+     "end": 17,
+     "width": 50.0,
+     "delta": 0.0,
+     "hyphen": false
+    }
+   ]
+  },
+  {
+   "name": "a single word: one line",
+   "kind": "paragraph",
+   "runs": [
+    {
+     "text": "word",
+     "advances": {
+      "*": 10,
+      " ": 10
+     }
+    }
+   ],
+   "width": 100,
+   "options": {
+    "breaking": "optimal",
+    "align": "justify"
+   },
+   "expect": [
+    {
+     "start": 0,
+     "end": 4,
+     "width": 40.0,
+     "delta": 0.0,
+     "hyphen": false
+    }
+   ]
+  },
+  {
+   "name": "greedy: a single word wider than the box is broken inside it",
+   "kind": "paragraph",
+   "runs": [
+    {
+     "text": "abcdefghijkl",
+     "advances": {
+      "*": 10,
+      " ": 10
+     }
+    }
+   ],
+   "width": 50,
+   "options": {
+    "align": "justify"
+   },
+   "expect": [
+    {
+     "start": 0,
+     "end": 5,
+     "width": 50.0,
+     "delta": 0.0,
+     "hyphen": false
+    },
+    {
+     "start": 5,
+     "end": 10,
+     "width": 50.0,
+     "delta": 0.0,
+     "hyphen": false
+    },
+    {
+     "start": 10,
+     "end": 12,
+     "width": 20.0,
+     "delta": 0.0,
+     "hyphen": false
+    }
+   ]
+  },
+  {
+   "name": "optimal: a single word wider than the box stays whole on an overfull line (the final pass)",
+   "kind": "paragraph",
+   "runs": [
+    {
+     "text": "abcdefghijkl",
+     "advances": {
+      "*": 10,
+      " ": 10
+     }
+    }
+   ],
+   "width": 50,
+   "options": {
+    "breaking": "optimal",
+    "align": "justify"
+   },
+   "expect": [
+    {
+     "start": 0,
+     "end": 12,
+     "width": 120.0,
+     "delta": 0.0,
+     "hyphen": false
+    }
+   ]
+  },
+  {
+   "name": "optimal: an overfull word is a line of its own, the lines around it still total fit (the final pass)",
+   "kind": "paragraph",
+   "runs": [
+    {
+     "text": "an extraordinarily long word",
+     "advances": {
+      "*": 10,
+      " ": 10
+     }
+    }
+   ],
+   "width": 100,
+   "options": {
+    "breaking": "optimal",
+    "align": "justify"
+   },
+   "expect": [
+    {
+     "start": 0,
+     "end": 2,
+     "width": 20.0,
+     "delta": 0.0,
+     "hyphen": false
+    },
+    {
+     "start": 3,
+     "end": 18,
+     "width": 150.0,
+     "delta": 0.0,
+     "hyphen": false
+    },
+    {
+     "start": 19,
+     "end": 28,
+     "width": 90.0,
+     "delta": 0.0,
+     "hyphen": false
+    }
+   ],
+   "note": "No breaking is feasible: the first pass finds none; the final pass sets \"extraordinarily\" (150) on an overfull line from the latest start, where greedy would break it inside."
+  },
+  {
+   "name": "a surrogate pair is never split: it moves to the next line whole",
+   "kind": "paragraph",
+   "runs": [
+    {
+     "text": "a😀",
+     "advances": {
+      "*": 10,
+      "😀": 10
+     }
+    }
+   ],
+   "width": 25,
+   "expect": [
+    {
+     "start": 0,
+     "end": 1,
+     "width": 10.0,
+     "delta": 0.0,
+     "hyphen": false
+    },
+    {
+     "start": 1,
+     "end": 3,
+     "width": 20.0,
+     "delta": 0.0,
+     "hyphen": false
+    }
+   ]
+  },
+  {
+   "name": "a surrogate pair that begins a line and overflows it stays whole on it",
+   "kind": "paragraph",
+   "runs": [
+    {
+     "text": "😀😀",
+     "advances": {
+      "*": 10,
+      "😀": 10
+     }
+    }
+   ],
+   "width": 15,
+   "expect": [
+    {
+     "start": 0,
+     "end": 2,
+     "width": 20.0,
+     "delta": 0.0,
+     "hyphen": false
+    },
+    {
+     "start": 2,
+     "end": 4,
+     "width": 20.0,
+     "delta": 0.0,
+     "hyphen": false
+    }
+   ]
+  },
+  {
+   "name": "a soft hyphen taken: the line ends after it with a hyphen, counted in its width",
+   "kind": "paragraph",
+   "runs": [
+    {
+     "text": "hyph­enation of words",
+     "advances": {
+      "*": 10,
+      " ": 10,
+      "-": 10
+     }
+    }
+   ],
+   "width": 70,
+   "expect": [
+    {
+     "start": 0,
+     "end": 5,
+     "width": 50.0,
+     "delta": 0.0,
+     "hyphen": true
+    },
+    {
+     "start": 5,
+     "end": 12,
+     "width": 70.0,
+     "delta": 0.0,
+     "hyphen": false
+    },
+    {
+     "start": 13,
+     "end": 15,
+     "width": 20.0,
+     "delta": 0.0,
+     "hyphen": false
+    },
+    {
+     "start": 16,
+     "end": 21,
+     "width": 50.0,
+     "delta": 0.0,
+     "hyphen": false
+    }
+   ]
+  },
+  {
+   "name": "a soft hyphen not taken: no hyphen, no width",
+   "kind": "paragraph",
+   "runs": [
+    {
+     "text": "hyph­enation",
+     "advances": {
+      "*": 10,
+      " ": 10,
+      "-": 10
+     }
+    }
+   ],
+   "width": 200,
+   "expect": [
+    {
+     "start": 0,
+     "end": 12,
+     "width": 110.0,
+     "delta": 0.0,
+     "hyphen": false
+    }
+   ]
+  },
+  {
+   "name": "a soft hyphen whose hyphen does not fit is not taken",
+   "kind": "paragraph",
+   "runs": [
+    {
+     "text": "aaaa­bbbb",
+     "advances": {
+      "*": 10,
+      " ": 10,
+      "-": 10
+     }
+    }
+   ],
+   "width": 45,
+   "expect": [
+    {
+     "start": 0,
+     "end": 5,
+     "width": 40.0,
+     "delta": 0.0,
+     "hyphen": false
+    },
+    {
+     "start": 5,
+     "end": 9,
+     "width": 40.0,
+     "delta": 0.0,
+     "hyphen": false
+    }
+   ]
+  },
+  {
+   "name": "optimal: a break at a soft hyphen, found by the final pass",
+   "kind": "paragraph",
+   "runs": [
+    {
+     "text": "hyph­enation of words",
+     "advances": {
+      "*": 10,
+      " ": 10,
+      "-": 10
+     }
+    }
+   ],
+   "width": 70,
+   "options": {
+    "breaking": "optimal",
+    "align": "justify"
+   },
+   "expect": [
+    {
+     "start": 0,
+     "end": 5,
+     "width": 50.0,
+     "delta": 0.0,
+     "hyphen": true
+    },
+    {
+     "start": 5,
+     "end": 12,
+     "width": 70.0,
+     "delta": 0.0,
+     "hyphen": false
+    },
+    {
+     "start": 13,
+     "end": 15,
+     "width": 20.0,
+     "delta": 0.0,
+     "hyphen": false
+    },
+    {
+     "start": 16,
+     "end": 21,
+     "width": 50.0,
+     "delta": 0.0,
+     "hyphen": false
+    }
+   ]
+  },
+  {
+   "name": "optimal: two hyphenated lines in a row cost doubleHyphenDemerits",
+   "kind": "paragraph",
+   "runs": [
+    {
+     "text": "to bra­ve sev­en of the ha­ppy lines we­ll fa­ir bl­ue",
+     "advances": {
+      "*": 10,
+      " ": 10,
+      "-": 10
+     }
+    }
+   ],
+   "width": 140,
+   "options": {
+    "breaking": "optimal",
+    "doubleHyphenDemerits": 100000
+   },
+   "expect": [
+    {
+     "start": 0,
+     "end": 14,
+     "width": 130.0,
+     "delta": 0.0,
+     "hyphen": true
+    },
+    {
+     "start": 14,
+     "end": 30,
+     "width": 150.0,
+     "delta": -3.333333,
+     "hyphen": false
+    },
+    {
+     "start": 31,
+     "end": 46,
+     "width": 140.0,
+     "delta": 0.0,
+     "hyphen": true
+    },
+    {
+     "start": 46,
+     "end": 54,
+     "width": 70.0,
+     "delta": 0.0,
+     "hyphen": false
+    }
+   ]
+  },
+  {
+   "name": "optimal: the same paragraph with TeX's doubleHyphenDemerits",
+   "kind": "paragraph",
+   "runs": [
+    {
+     "text": "to bra­ve sev­en of the ha­ppy lines we­ll fa­ir bl­ue",
+     "advances": {
+      "*": 10,
+      " ": 10,
+      "-": 10
+     }
+    }
+   ],
+   "width": 140,
+   "options": {
+    "breaking": "optimal"
+   },
+   "expect": [
+    {
+     "start": 0,
+     "end": 14,
+     "width": 130.0,
+     "delta": 0.0,
+     "hyphen": true
+    },
+    {
+     "start": 14,
+     "end": 27,
+     "width": 130.0,
+     "delta": 0.0,
+     "hyphen": true
+    },
+    {
+     "start": 27,
+     "end": 42,
+     "width": 140.0,
+     "delta": 0.0,
+     "hyphen": false
+    },
+    {
+     "start": 43,
+     "end": 54,
+     "width": 90.0,
+     "delta": 0.0,
+     "hyphen": false
+    }
+   ]
+  },
+  {
+   "name": "optimal: a jump of fitness class costs fitnessDemerits",
+   "kind": "paragraph",
+   "runs": [
+    {
+     "text": "to of brave we­ll seven mor­ning fa­ir ha­ppy the an bl­ue lines",
+     "advances": {
+      "*": 10,
+      " ": 10,
+      "-": 10
+     }
+    }
+   ],
+   "width": 140,
+   "options": {
+    "breaking": "optimal"
+   },
+   "expect": [
+    {
+     "start": 0,
+     "end": 15,
+     "width": 150.0,
+     "delta": -3.333333,
+     "hyphen": true
+    },
+    {
+     "start": 15,
+     "end": 28,
+     "width": 130.0,
+     "delta": 0.0,
+     "hyphen": true
+    },
+    {
+     "start": 28,
+     "end": 42,
+     "width": 130.0,
+     "delta": 0.0,
+     "hyphen": true
+    },
+    {
+     "start": 42,
+     "end": 56,
+     "width": 140.0,
+     "delta": 0.0,
+     "hyphen": true
+    },
+    {
+     "start": 56,
+     "end": 64,
+     "width": 80.0,
+     "delta": 0.0,
+     "hyphen": false
+    }
+   ]
+  },
+  {
+   "name": "optimal: the same paragraph with no fitnessDemerits",
+   "kind": "paragraph",
+   "runs": [
+    {
+     "text": "to of brave we­ll seven mor­ning fa­ir ha­ppy the an bl­ue lines",
+     "advances": {
+      "*": 10,
+      " ": 10,
+      "-": 10
+     }
+    }
+   ],
+   "width": 140,
+   "options": {
+    "breaking": "optimal",
+    "fitnessDemerits": 0
+   },
+   "expect": [
+    {
+     "start": 0,
+     "end": 15,
+     "width": 150.0,
+     "delta": -3.333333,
+     "hyphen": true
+    },
+    {
+     "start": 15,
+     "end": 28,
+     "width": 130.0,
+     "delta": 0.0,
+     "hyphen": true
+    },
+    {
+     "start": 28,
+     "end": 42,
+     "width": 130.0,
+     "delta": 0.0,
+     "hyphen": true
+    },
+    {
+     "start": 42,
+     "end": 58,
+     "width": 150.0,
+     "delta": -3.333333,
+     "hyphen": false
+    },
+    {
+     "start": 59,
+     "end": 64,
+     "width": 50.0,
+     "delta": 0.0,
+     "hyphen": false
+    }
+   ]
+  },
+  {
+   "name": "optimal: nothing within the tolerance - the final pass at finalTolerance breaks it",
+   "kind": "paragraph",
+   "runs": [
+    {
+     "text": "aa aa aa aa aa aa aa",
+     "advances": {
+      "*": 10,
+      " ": 10
+     }
+    }
+   ],
+   "width": 75,
+   "options": {
+    "breaking": "optimal",
+    "align": "justify",
+    "tolerance": 10
+   },
+   "expect": [
+    {
+     "start": 0,
+     "end": 8,
+     "width": 80.0,
+     "delta": -2.5,
+     "hyphen": false
+    },
+    {
+     "start": 9,
+     "end": 17,
+     "width": 80.0,
+     "delta": -2.5,
+     "hyphen": false
+    },
+    {
+     "start": 18,
+     "end": 20,
+     "width": 20.0,
+     "delta": 0.0,
+     "hyphen": false
+    }
+   ]
+  },
+  {
+   "name": "optimal: the final pass at TeX's tolerances - no breaking within 200, one within 10000",
+   "kind": "paragraph",
+   "runs": [
+    {
+     "text": "a to well the I of o brave a an in old I tender bright fair seven happy lines",
+     "advances": {
+      "*": 10,
+      " ": 6
+     }
+    }
+   ],
+   "width": 130,
+   "options": {
+    "breaking": "optimal",
+    "align": "justify"
+   },
+   "expect": [
+    {
+     "start": 0,
+     "end": 13,
+     "width": 118.0,
+     "delta": 4.0,
+     "hyphen": false
+    },
+    {
+     "start": 14,
+     "end": 26,
+     "width": 108.0,
+     "delta": 7.333333,
+     "hyphen": false
+    },
+    {
+     "start": 27,
+     "end": 40,
+     "width": 114.0,
+     "delta": 4.0,
+     "hyphen": false
+    },
+    {
+     "start": 41,
+     "end": 54,
+     "width": 126.0,
+     "delta": 4.0,
+     "hyphen": false
+    },
+    {
+     "start": 55,
+     "end": 65,
+     "width": 96.0,
+     "delta": 34.0,
+     "hyphen": false
+    },
+    {
+     "start": 66,
+     "end": 77,
+     "width": 106.0,
+     "delta": 0.0,
+     "hyphen": false
+    }
+   ]
+  },
+  {
+   "name": "optimal: a looser tolerance accepts the same paragraph in the first pass",
+   "kind": "paragraph",
+   "runs": [
+    {
+     "text": "aa aa aa aa aa aa aa",
+     "advances": {
+      "*": 10,
+      " ": 10
+     }
+    }
+   ],
+   "width": 75,
+   "options": {
+    "breaking": "optimal",
+    "align": "justify",
+    "tolerance": 800
+   },
+   "expect": [
+    {
+     "start": 0,
+     "end": 8,
+     "width": 80.0,
+     "delta": -2.5,
+     "hyphen": false
+    },
+    {
+     "start": 9,
+     "end": 17,
+     "width": 80.0,
+     "delta": -2.5,
+     "hyphen": false
+    },
+    {
+     "start": 18,
+     "end": 20,
+     "width": 20.0,
+     "delta": 0.0,
+     "hyphen": false
+    }
+   ]
+  },
+  {
+   "name": "optimal: greedy, only when the final pass finds nothing within finalTolerance either",
+   "kind": "paragraph",
+   "runs": [
+    {
+     "text": "aaa aa",
+     "advances": {
+      "*": 10,
+      " ": 10
+     }
+    }
+   ],
+   "width": 58,
+   "options": {
+    "breaking": "optimal",
+    "tolerance": 10,
+    "finalTolerance": 10
+   },
+   "expect": [
+    {
+     "start": 0,
+     "end": 3,
+     "width": 30.0,
+     "delta": 0.0,
+     "hyphen": false
+    },
+    {
+     "start": 4,
+     "end": 6,
+     "width": 20.0,
+     "delta": 0.0,
+     "hyphen": false
+    }
+   ]
+  },
+  {
+   "name": "optimal: an overfull line's spaces shrink no further than their shrink (the final pass)",
+   "kind": "paragraph",
+   "runs": [
+    {
+     "text": "a b cccccccccccc",
+     "advances": {
+      "*": 10,
+      " ": 10
+     }
+    }
+   ],
+   "width": 50,
+   "options": {
+    "breaking": "optimal",
+    "tolerance": 10,
+    "finalTolerance": 10
+   },
+   "expect": [
+    {
+     "start": 0,
+     "end": 16,
+     "width": 160.0,
+     "delta": -3.333333,
+     "hyphen": false
+    }
+   ]
+  },
+  {
+   "name": "a forced break: each paragraph laid out on its own, positions counted across it",
+   "kind": "paragraph",
+   "runs": [
+    {
+     "text": "aa bb\ncc dd ee",
+     "advances": {
+      "*": 10,
+      " ": 10
+     }
+    }
+   ],
+   "width": 50,
+   "options": {
+    "breaking": "optimal",
+    "align": "justify"
+   },
+   "expect": [
+    {
+     "start": 0,
+     "end": 5,
+     "width": 50.0,
+     "delta": 0.0,
+     "hyphen": false
+    },
+    {
+     "start": 6,
+     "end": 11,
+     "width": 50.0,
+     "delta": 0.0,
+     "hyphen": false
+    },
+    {
+     "start": 12,
+     "end": 14,
+     "width": 20.0,
+     "delta": 0.0,
+     "hyphen": false
+    }
+   ]
+  },
+  {
+   "name": "each run measured in its own style: a bold run's wider advances",
+   "kind": "paragraph",
+   "runs": [
+    {
+     "text": "aa ",
+     "advances": {
+      "*": 10,
+      " ": 10
+     }
+    },
+    {
+     "text": "BBBB",
+     "advances": {
+      "*": 14,
+      " ": 12
+     }
+    },
+    {
+     "text": " cc dd",
+     "advances": {
+      "*": 10,
+      " ": 10
+     }
+    }
+   ],
+   "width": 100,
+   "expect": [
+    {
+     "start": 0,
+     "end": 7,
+     "width": 86.0,
+     "delta": 0.0,
+     "hyphen": false
+    },
+    {
+     "start": 8,
+     "end": 13,
+     "width": 50.0,
+     "delta": 0.0,
+     "hyphen": false
+    }
+   ]
+  },
+  {
+   "name": "a tab breaks a line as a space does",
+   "kind": "paragraph",
+   "runs": [
+    {
+     "text": "aaaa\tbbbbbbb",
+     "advances": {
+      "*": 10,
+      " ": 10
+     }
+    }
+   ],
+   "width": 100,
+   "expect": [
+    {
+     "start": 0,
+     "end": 4,
+     "width": 40.0,
+     "delta": 0.0,
+     "hyphen": false
+    },
+    {
+     "start": 5,
+     "end": 12,
+     "width": 70.0,
+     "delta": 0.0,
+     "hyphen": false
+    }
+   ]
+  },
+  {
+   "name": "trailing spaces are not counted in the last line's width",
+   "kind": "paragraph",
+   "runs": [
+    {
+     "text": "aa bb   ",
+     "advances": {
+      "*": 10,
+      " ": 10
+     }
+    }
+   ],
+   "width": 200,
+   "options": {
+    "align": "justify"
+   },
+   "expect": [
+    {
+     "start": 0,
+     "end": 5,
+     "width": 50.0,
+     "delta": 0.0,
+     "hyphen": false
+    }
+   ]
+  },
+  {
+   "name": "an empty paragraph is one empty line",
+   "kind": "paragraph",
+   "runs": [
+    {
+     "text": "",
+     "advances": {
+      "*": 10,
+      " ": 10
+     }
+    }
+   ],
+   "width": 100,
+   "options": {
+    "breaking": "optimal",
+    "align": "justify"
+   },
+   "expect": [
+    {
+     "start": 0,
+     "end": 0,
+     "width": 0.0,
+     "delta": 0.0,
+     "hyphen": false
+    }
+   ]
+  },
+  {
+   "name": "optimal: past the bound of 1024 starts the costliest are dropped, the paragraph's start kept: one line",
+   "kind": "paragraph",
+   "runs": [
+    {
+     "text": "a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a",
+     "advances": {
+      "*": 10,
+      " ": 10
+     }
+    }
+   ],
+   "width": 100000,
+   "options": {
+    "breaking": "optimal"
+   },
+   "expect": [
+    {
+     "start": 0,
+     "end": 9999,
+     "width": 99990.0,
+     "delta": 0.0,
+     "hyphen": false
+    }
+   ],
+   "note": "5 000 one-letter words, 99 990 wide: 1 025 starts are active at once. Dropping the earliest would drop the paragraph's start and give two lines; the costliest go instead, and the one line the unbounded search gives is kept. (Its model takes some 20 s.)"
+  }
+ ]
+}
