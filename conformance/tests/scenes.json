@@ -1,0 +1,1395 @@
+{
+ "section": "processing",
+ "about": "Components driven by scripted input: layers by state and pointer, children bound to their parent, repetition, events, state written back, commands, code modules and composed interactions.",
+ "cases": [
+  {
+   "name": "a toggle: a layer by state, a click flips it",
+   "kind": "scene",
+   "root": "toggle",
+   "size": [
+    40,
+    20
+   ],
+   "components": {
+    "toggle": {
+     "widget": {
+      "size": [
+       40,
+       20
+      ],
+      "state": {
+       "on": false
+      },
+      "layers": [
+       {
+        "shape": "rect",
+        "effects": [
+         {
+          "type": "fill",
+          "color": "#222222"
+         }
+        ]
+       },
+       {
+        "shape": "rect",
+        "effects": [
+         {
+          "type": "fill",
+          "color": "#4a78c0"
+         }
+        ],
+        "when": "s.on"
+       }
+      ],
+      "interaction": "({ click(s) { return { on: !s.on } } })"
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true,
+     "ops": [
+      {
+       "op": "shape"
+      }
+     ]
+    },
+    {
+     "down": [
+      10,
+      10
+     ]
+    },
+    {
+     "up": [
+      10,
+      10
+     ],
+     "expect": {
+      "on": true
+     }
+    },
+    {
+     "frame": true,
+     "ops": [
+      {
+       "op": "shape"
+      },
+      {
+       "op": "shape"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a drag reads the view as it was at the press",
+   "kind": "scene",
+   "root": "slider",
+   "size": [
+    100,
+    20
+   ],
+   "components": {
+    "slider": {
+     "widget": {
+      "size": [
+       100,
+       20
+      ],
+      "state": {
+       "v": 0.5
+      },
+      "interaction": "({ drag(s0, dx) { return { v: Math.min(1, Math.max(0, s0.v + dx / 100)) } } })"
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "down": [
+      50,
+      10
+     ]
+    },
+    {
+     "move": [
+      60,
+      10
+     ],
+     "expect": {
+      "v": 0.6
+     }
+    },
+    {
+     "move": [
+      70,
+      10
+     ],
+     "expect": {
+      "v": 0.7
+     }
+    },
+    {
+     "up": [
+      70,
+      10
+     ],
+     "expect": {
+      "v": 0.7
+     }
+    }
+   ]
+  },
+  {
+   "name": "a press that moves past the drag threshold is not a click",
+   "kind": "scene",
+   "root": "button",
+   "size": [
+    40,
+    20
+   ],
+   "components": {
+    "button": {
+     "widget": {
+      "size": [
+       40,
+       20
+      ],
+      "state": {
+       "clicks": 0
+      },
+      "interaction": "({ click(s) { return { clicks: s.clicks + 1 } } })"
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "down": [
+      10,
+      10
+     ]
+    },
+    {
+     "up": [
+      10,
+      10
+     ],
+     "expect": {
+      "clicks": 1
+     }
+    },
+    {
+     "down": [
+      10,
+      10
+     ]
+    },
+    {
+     "move": [
+      30,
+      10
+     ]
+    },
+    {
+     "up": [
+      30,
+      10
+     ],
+     "expect": {
+      "clicks": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "the wheel, as notches",
+   "kind": "scene",
+   "root": "dial",
+   "size": [
+    40,
+    40
+   ],
+   "components": {
+    "dial": {
+     "widget": {
+      "size": [
+       40,
+       40
+      ],
+      "state": {
+       "v": 0
+      },
+      "interaction": "({ wheel(s, n) { return { v: s.v + n } } })"
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "wheel": [
+      20,
+      20,
+      3
+     ],
+     "expect": {
+      "v": 3
+     }
+    },
+    {
+     "wheel": [
+      20,
+      20,
+      -1
+     ],
+     "expect": {
+      "v": 2
+     }
+    }
+   ]
+  },
+  {
+   "name": "a command goes to the host; the rest of the patch to state",
+   "kind": "scene",
+   "root": "save",
+   "size": [
+    40,
+    20
+   ],
+   "components": {
+    "save": {
+     "widget": {
+      "size": [
+       40,
+       20
+      ],
+      "state": {
+       "saved": false
+      },
+      "interaction": "({ click(s) { return { saved: true, $cmd: 'save', $args: { all: true } } } })"
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "down": [
+      5,
+      5
+     ]
+    },
+    {
+     "up": [
+      5,
+      5
+     ],
+     "expect": {
+      "saved": true
+     },
+     "commands": [
+      {
+       "method": "save",
+       "params": {
+        "all": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a child bound to its parent writes through bind",
+   "kind": "scene",
+   "root": "bar",
+   "size": [
+    100,
+    20
+   ],
+   "components": {
+    "toggle": {
+     "widget": {
+      "size": [
+       20,
+       20
+      ],
+      "state": {
+       "on": false
+      },
+      "interaction": "({ click(s) { return { on: !s.on } } })"
+     }
+    },
+    "bar": {
+     "widget": {
+      "size": [
+       100,
+       20
+      ],
+      "state": {
+       "loop": false
+      },
+      "children": [
+       {
+        "use": "toggle",
+        "x": 0,
+        "y": 0,
+        "bind": {
+         "on": "loop"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "down": [
+      10,
+      10
+     ]
+    },
+    {
+     "up": [
+      10,
+      10
+     ],
+     "expect": {
+      "loop": true
+     }
+    }
+   ]
+  },
+  {
+   "name": "repeated children: one per item, each writing its own item",
+   "kind": "scene",
+   "root": "list",
+   "size": [
+    100,
+    60
+   ],
+   "components": {
+    "row": {
+     "widget": {
+      "size": [
+       100,
+       20
+      ],
+      "state": {
+       "label": "",
+       "sel": false
+      },
+      "layers": [
+       {
+        "text": "s.label"
+       }
+      ],
+      "interaction": "({ click() { return { sel: true } } })"
+     }
+    },
+    "list": {
+     "widget": {
+      "size": [
+       100,
+       60
+      ],
+      "state": {
+       "items": [
+        {
+         "n": "a",
+         "s": false
+        },
+        {
+         "n": "b",
+         "s": false
+        },
+        {
+         "n": "c",
+         "s": false
+        }
+       ]
+      },
+      "layout": {
+       "dir": "column"
+      },
+      "children": [
+       {
+        "use": "row",
+        "each": "items",
+        "bindItem": {
+         "label": "n",
+         "sel": "s"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true,
+     "ops": [
+      {
+       "op": "group",
+       "ops": [
+        {
+         "op": "text",
+         "text": "a"
+        }
+       ]
+      },
+      {
+       "op": "group",
+       "ops": [
+        {
+         "op": "text",
+         "text": "b"
+        }
+       ]
+      },
+      {
+       "op": "group",
+       "ops": [
+        {
+         "op": "text",
+         "text": "c"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "down": [
+      50,
+      30
+     ]
+    },
+    {
+     "up": [
+      50,
+      30
+     ],
+     "expect": {
+      "items": [
+       {
+        "n": "a",
+        "s": false
+       },
+       {
+        "n": "b",
+        "s": true
+       },
+       {
+        "n": "c",
+        "s": false
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "a style's effects come before the layer's own",
+   "kind": "scene",
+   "root": "panel",
+   "size": [
+    40,
+    20
+   ],
+   "styles": {
+    "flat": {
+     "radius": 5,
+     "effects": [
+      {
+       "type": "fill",
+       "color": "#111111"
+      }
+     ]
+    }
+   },
+   "components": {
+    "panel": {
+     "widget": {
+      "size": [
+       40,
+       20
+      ],
+      "layers": [
+       {
+        "style": "flat",
+        "effects": [
+         {
+          "type": "stroke",
+          "width": 1,
+          "color": "#ffffff"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true,
+     "ops": [
+      {
+       "op": "shape",
+       "radius": 5,
+       "effects": [
+        {
+         "type": "fill",
+         "color": "#111111"
+        },
+        {
+         "type": "stroke",
+         "width": 1,
+         "color": "#ffffff"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a code module: a { fn } value and the module's interaction",
+   "kind": "scene",
+   "root": "knob",
+   "size": [
+    40,
+    40
+   ],
+   "modules": {
+    "knob": "export const label = (s) => `${Math.round(s.v * 100)}%`\nexport const interaction = { click(s) { return { v: 0 } } }"
+   },
+   "components": {
+    "knob": {
+     "widget": {
+      "size": [
+       40,
+       40
+      ],
+      "state": {
+       "v": 0.5
+      },
+      "layers": [
+       {
+        "text": {
+         "fn": "label"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true,
+     "ops": [
+      {
+       "op": "text",
+       "text": "50%"
+      }
+     ]
+    },
+    {
+     "down": [
+      20,
+      20
+     ]
+    },
+    {
+     "up": [
+      20,
+      20
+     ],
+     "expect": {
+      "v": 0
+     }
+    },
+    {
+     "frame": true,
+     "ops": [
+      {
+       "op": "text",
+       "text": "0%"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "shared interactions from modules that import a module, composed",
+   "kind": "scene",
+   "root": "knob",
+   "size": [
+    40,
+    40
+   ],
+   "modules": {
+    "clamp": "export const clamp = (v) => Math.min(1, Math.max(0, v))",
+    "drag.interaction": "import { clamp } from './clamp.js'\nexport default (o) => ({ drag(s0, dx, dy) { return { v: clamp(s0.v - dy / o.travel) } } })",
+    "wheel.interaction": "import { clamp } from './clamp.js'\nexport default (o) => ({ wheel(s, n) { return { v: clamp(s.v + n * o.step) } } })"
+   },
+   "components": {
+    "knob": {
+     "widget": {
+      "size": [
+       40,
+       40
+      ],
+      "state": {
+       "v": 0.5
+      },
+      "interaction": [
+       {
+        "use": "drag",
+        "travel": 100
+       },
+       {
+        "use": "wheel",
+        "step": 0.1
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "down": [
+      20,
+      20
+     ]
+    },
+    {
+     "move": [
+      20,
+      0
+     ]
+    },
+    {
+     "up": [
+      20,
+      0
+     ],
+     "expect": {
+      "v": 0.7
+     }
+    },
+    {
+     "wheel": [
+      20,
+      20,
+      2
+     ],
+     "expect": {
+      "v": 0.9
+     }
+    },
+    {
+     "wheel": [
+      20,
+      20,
+      5
+     ],
+     "expect": {
+      "v": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "a block in a layer's text",
+   "kind": "scene",
+   "root": "w",
+   "size": [
+    40,
+    20
+   ],
+   "components": {
+    "w": {
+     "widget": {
+      "size": [
+       40,
+       20
+      ],
+      "state": {
+       "n": 3
+      },
+      "layers": [
+       {
+        "text": "let o = ''\nfor (let i = 0; i < s.n; i++) o += '*'\no"
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true,
+     "ops": [
+      {
+       "op": "text",
+       "text": "***"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "the pointer's position inside the instance during a drag",
+   "kind": "scene",
+   "root": "pad",
+   "size": [
+    100,
+    100
+   ],
+   "components": {
+    "pad": {
+     "widget": {
+      "size": [
+       100,
+       100
+      ],
+      "state": {
+       "x": 0,
+       "y": 0
+      },
+      "interaction": "({ drag(s0, dx, dy, ui) { return { x: ui.x, y: ui.y } } })"
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "down": [
+      10,
+      10
+     ]
+    },
+    {
+     "move": [
+      40,
+      70
+     ],
+     "expect": {
+      "x": 40,
+      "y": 70
+     }
+    },
+    {
+     "up": [
+      40,
+      70
+     ]
+    }
+   ]
+  },
+  {
+   "name": "behaviour, interaction's earlier name: a widget's, read as it",
+   "kind": "scene",
+   "root": "toggle",
+   "size": [
+    20,
+    20
+   ],
+   "components": {
+    "toggle": {
+     "widget": {
+      "size": [
+       20,
+       20
+      ],
+      "state": {
+       "on": false
+      },
+      "behaviour": "({ click(s) { return { on: !s.on } } })"
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "down": [
+      10,
+      10
+     ]
+    },
+    {
+     "up": [
+      10,
+      10
+     ],
+     "expect": {
+      "on": true
+     }
+    }
+   ]
+  },
+  {
+   "name": "behaviour, interaction's earlier name: a module's export, read as it",
+   "kind": "scene",
+   "root": "knob",
+   "size": [
+    40,
+    40
+   ],
+   "modules": {
+    "knob": "export const behaviour = { click(s) { return { v: 0 } } }"
+   },
+   "components": {
+    "knob": {
+     "widget": {
+      "size": [
+       40,
+       40
+      ],
+      "state": {
+       "v": 0.5
+      }
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "down": [
+      20,
+      20
+     ]
+    },
+    {
+     "up": [
+      20,
+      20
+     ],
+     "expect": {
+      "v": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "behaviour, interaction's earlier name: a name.behaviour module, read as name.interaction",
+   "kind": "scene",
+   "root": "dial",
+   "size": [
+    40,
+    40
+   ],
+   "modules": {
+    "turn.behaviour": "export default (o) => ({ wheel(s, n) { return { w: s.w + n * o.step } } })"
+   },
+   "components": {
+    "dial": {
+     "widget": {
+      "size": [
+       40,
+       40
+      ],
+      "state": {
+       "w": 0
+      },
+      "interaction": {
+       "use": "turn",
+       "step": 2
+      }
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "wheel": [
+      20,
+      20,
+      3
+     ],
+     "expect": {
+      "w": 6
+     }
+    }
+   ]
+  },
+  {
+   "name": "constrain: a composed interaction adjusts what another makes of a drag, and of its release",
+   "kind": "scene",
+   "root": "c",
+   "size": [
+    100,
+    20
+   ],
+   "components": {
+    "c": {
+     "widget": {
+      "size": [
+       100,
+       20
+      ],
+      "state": {
+       "v": 0
+      },
+      "layers": [
+       {
+        "shape": "rect",
+        "effects": [
+         {
+          "type": "fill",
+          "color": "#222222"
+         }
+        ]
+       }
+      ],
+      "interaction": [
+       "({ drag(s0, dx) { return { v: s0.v + dx / 100 } }, release(s) { return { v: s.v } }, wheel(s, n) { return { v: s.v + 0.13 * n } } })",
+       "({ constrain(c, event) { if (!('v' in c)) return; const r = (x, q) => Math.round(x / q) * q; return { ...c, v: +r(c.v, event === 'drag' ? 0.1 : event === 'wheel' ? 0.25 : 0.5).toFixed(4) } } })"
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "down": [
+      10,
+      10
+     ]
+    },
+    {
+     "move": [
+      43,
+      10
+     ],
+     "expect": {
+      "v": 0.3
+     }
+    },
+    {
+     "up": [
+      43,
+      10
+     ],
+     "expect": {
+      "v": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "name": "constrain: and of a wheel notch",
+   "kind": "scene",
+   "root": "c",
+   "size": [
+    100,
+    20
+   ],
+   "components": {
+    "c": {
+     "widget": {
+      "size": [
+       100,
+       20
+      ],
+      "state": {
+       "v": 0
+      },
+      "layers": [
+       {
+        "shape": "rect",
+        "effects": [
+         {
+          "type": "fill",
+          "color": "#222222"
+         }
+        ]
+       }
+      ],
+      "interaction": [
+       "({ drag(s0, dx) { return { v: s0.v + dx / 100 } }, release(s) { return { v: s.v } }, wheel(s, n) { return { v: s.v + 0.13 * n } } })",
+       "({ constrain(c, event) { if (!('v' in c)) return; const r = (x, q) => Math.round(x / q) * q; return { ...c, v: +r(c.v, event === 'drag' ? 0.1 : event === 'wheel' ? 0.25 : 0.5).toFixed(4) } } })"
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "wheel": [
+      50,
+      10,
+      1
+     ],
+     "expect": {
+      "v": 0.25
+     }
+    }
+   ]
+  },
+  {
+   "name": "constrain: not called for an event that made no change",
+   "kind": "scene",
+   "root": "c",
+   "size": [
+    100,
+    20
+   ],
+   "components": {
+    "c": {
+     "widget": {
+      "size": [
+       100,
+       20
+      ],
+      "state": {
+       "v": 0,
+       "seen": false
+      },
+      "layers": [
+       {
+        "shape": "rect",
+        "effects": [
+         {
+          "type": "fill",
+          "color": "#222222"
+         }
+        ]
+       }
+      ],
+      "interaction": [
+       "({ click() {} })",
+       "({ constrain(c) { return { ...c, seen: true } } })"
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "down": [
+      10,
+      10
+     ]
+    },
+    {
+     "up": [
+      10,
+      10
+     ],
+     "expect": {
+      "seen": false
+     }
+    }
+   ]
+  },
+  {
+   "name": "constrain: several, in order, each on what the last made",
+   "kind": "scene",
+   "root": "c",
+   "size": [
+    100,
+    20
+   ],
+   "components": {
+    "c": {
+     "widget": {
+      "size": [
+       100,
+       20
+      ],
+      "state": {
+       "v": 0
+      },
+      "layers": [
+       {
+        "shape": "rect",
+        "effects": [
+         {
+          "type": "fill",
+          "color": "#222222"
+         }
+        ]
+       }
+      ],
+      "interaction": [
+       "({ drag(s0, dx) { return { v: s0.v + dx / 100 } }, release(s) { return { v: s.v } }, wheel(s, n) { return { v: s.v + 0.13 * n } } })",
+       "({ constrain(c) { return { ...c, v: c.v + 1 } } })",
+       "({ constrain(c) { return { ...c, v: c.v * 2 } } })"
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "wheel": [
+      50,
+      10,
+      1
+     ],
+     "expect": {
+      "v": 2.26
+     }
+    }
+   ]
+  },
+  {
+   "name": "a collapsing item takes input over its full box, not only what is drawn of it",
+   "kind": "scene",
+   "root": "row",
+   "size": [
+    180,
+    20
+   ],
+   "components": {
+    "row": {
+     "widget": {
+      "size": [
+       180,
+       20
+      ],
+      "layout": {
+       "dir": "row"
+      },
+      "children": [
+       {
+        "use": "shrinks",
+        "importance": 0,
+        "minScale": 0.5
+       },
+       {
+        "use": "stays"
+       }
+      ]
+     }
+    },
+    "shrinks": {
+     "widget": {
+      "size": [
+       100,
+       20
+      ],
+      "role": "button",
+      "layers": [],
+      "interaction": "({ click() { return { $cmd: 'pressed' } } })"
+     }
+    },
+    "stays": {
+     "widget": {
+      "size": [
+       100,
+       20
+      ],
+      "layers": []
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "down": [
+      40,
+      1
+     ]
+    },
+    {
+     "up": [
+      40,
+      1
+     ],
+     "commands": [
+      {
+       "method": "pressed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a frame's edges as expressions of the state: the layer's box follows it",
+   "kind": "scene",
+   "root": "fader",
+   "size": [
+    36,
+    150
+   ],
+   "components": {
+    "fader": {
+     "widget": {
+      "size": [
+       36,
+       150
+      ],
+      "state": {
+       "value": 0
+      },
+      "layers": [
+       {
+        "shape": "rect",
+        "frame": {
+         "l": 4,
+         "t": "4 + (1 - s.value) * 112",
+         "w": 28,
+         "h": 12
+        },
+        "effects": [
+         {
+          "type": "fill",
+          "color": "#ffffff"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true,
+     "ops": [
+      {
+       "op": "shape",
+       "rect": [
+        4,
+        116,
+        28,
+        12
+       ]
+      }
+     ]
+    },
+    {
+     "apply": {
+      "value": 1
+     }
+    },
+    {
+     "frame": true,
+     "ops": [
+      {
+       "op": "shape",
+       "rect": [
+        4,
+        4,
+        28,
+        12
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a colour \"$key\" is the view's member key: a text's colour as an effect's",
+   "kind": "scene",
+   "root": "card",
+   "size": [
+    120,
+    30
+   ],
+   "components": {
+    "card": {
+     "widget": {
+      "size": [
+       120,
+       30
+      ],
+      "state": {
+       "hue": "#5aa8ff"
+      },
+      "layers": [
+       {
+        "shape": "rect",
+        "effects": [
+         {
+          "type": "stroke",
+          "width": 1,
+          "color": "$hue"
+         }
+        ]
+       },
+       {
+        "text": "'Osc A'",
+        "color": "$hue"
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true,
+     "ops": [
+      {
+       "op": "shape",
+       "effects": [
+        {
+         "type": "stroke",
+         "color": "#5aa8ff"
+        }
+       ]
+      },
+      {
+       "op": "text",
+       "color": "#5aa8ff"
+      }
+     ]
+    },
+    {
+     "apply": {
+      "hue": "#f2a33a"
+     }
+    },
+    {
+     "frame": true,
+     "ops": [
+      {
+       "op": "shape",
+       "effects": [
+        {
+         "type": "stroke",
+         "color": "#f2a33a"
+        }
+       ]
+      },
+      {
+       "op": "text",
+       "color": "#f2a33a"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

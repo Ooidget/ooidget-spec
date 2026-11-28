@@ -1,0 +1,31 @@
+{
+ "section": "layout",
+ "about": "Presentations in an arranged row: chosen by cost, information against empty area, the least important first; orientation.",
+ "cases": [
+  { "name": "the less important item gives way to its smaller presentation", "kind": "arrange",
+    "layout": { "wrap": true, "align": "start", "arrange": { "target": { "weight": 0 } } }, "size": [100, 40],
+    "items": [
+      { "id": "a", "size": [60, 40], "importance": 2, "presentations": [{ "id": "full", "min": [60, 40], "prefer": [60, 40] }, { "id": "small", "info": 0.9, "min": [40, 20], "prefer": [40, 20] }] },
+      { "id": "b", "size": [60, 40], "importance": 1, "presentations": [{ "id": "full", "min": [60, 40], "prefer": [60, 40] }, { "id": "small", "info": 0.9, "min": [40, 20], "prefer": [40, 20] }] }],
+    "lines": [["a", "b"]], "shown": { "a": "full", "b": "small" },
+    "expect": [[0, 0, 60, 40], [60, 0, 40, 20]] },
+  { "name": "information worth more than a line: both full, on two lines", "kind": "arrange",
+    "layout": { "wrap": true, "align": "start", "arrange": { "target": { "weight": 0 } } }, "size": [100, 80],
+    "items": [
+      { "id": "a", "size": [60, 40], "importance": 2, "presentations": [{ "id": "full", "min": [60, 40], "prefer": [60, 40] }, { "id": "small", "info": 0.1, "min": [40, 20], "prefer": [40, 20] }] },
+      { "id": "b", "size": [60, 40], "importance": 1, "presentations": [{ "id": "full", "min": [60, 40], "prefer": [60, 40] }, { "id": "small", "info": 0.1, "min": [40, 20], "prefer": [40, 20] }] }],
+    "lines": [["a"], ["b"]], "shown": { "a": "full", "b": "full" } },
+  { "name": "a portrait presentation, in portrait", "kind": "arrange", "orientation": "portrait",
+    "layout": { "wrap": true, "align": "start", "arrange": { "target": { "weight": 0 } } }, "size": [40, 60],
+    "items": [
+      { "id": "a", "size": [60, 40], "importance": 2, "presentations": [{ "id": "full", "min": [60, 40] }, { "id": "small", "info": 0.9, "min": [40, 20] }, { "id": "tall", "info": 0.95, "min": [20, 40], "orientation": "portrait" }] },
+      { "id": "b", "size": [60, 40], "importance": 1, "presentations": [{ "id": "full", "min": [60, 40] }, { "id": "small", "info": 0.9, "min": [40, 20] }, { "id": "tall", "info": 0.95, "min": [20, 40], "orientation": "portrait" }] }],
+    "lines": [["a", "b"]], "shown": { "a": "tall", "b": "tall" } },
+  { "name": "the same, in landscape: not a candidate", "kind": "arrange", "orientation": "landscape",
+    "layout": { "wrap": true, "align": "start", "arrange": { "target": { "weight": 0 } } }, "size": [40, 60],
+    "items": [
+      { "id": "a", "size": [60, 40], "importance": 2, "presentations": [{ "id": "full", "min": [60, 40] }, { "id": "small", "info": 0.9, "min": [40, 20] }, { "id": "tall", "info": 0.95, "min": [20, 40], "orientation": "portrait" }] },
+      { "id": "b", "size": [60, 40], "importance": 1, "presentations": [{ "id": "full", "min": [60, 40] }, { "id": "small", "info": 0.9, "min": [40, 20] }, { "id": "tall", "info": 0.95, "min": [20, 40], "orientation": "portrait" }] }],
+    "lines": [["a"], ["b"]], "shown": { "a": "small", "b": "small" } }
+ ]
+}

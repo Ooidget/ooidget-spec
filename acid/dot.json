@@ -1,0 +1,20 @@
+{
+ "about": "A small green square, scaled up by a use layer.",
+ "widget": {
+  "size": [
+   11,
+   11
+  ],
+  "layers": [
+   {
+    "shape": "rect",
+    "effects": [
+     {
+      "type": "fill",
+      "color": "#2fb36b"
+     }
+    ]
+   }
+  ]
+ }
+}

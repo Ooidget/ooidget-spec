@@ -1,0 +1,71 @@
+{
+ "about": "The public registry of extension prefixes and names (https://ooidget.org/spec/registry). A proprietary extension is registered by its name, owner, dependencies and fallback; its definition need not be public. Checked, and the conformance cases it implies written, by tools/registry.mjs.",
+ "prefixes": [
+  { "prefix": "OOIDGET", "owner": "The Ooidget project", "domain": "ooidget.org", "contact": "https://github.com/Ooidget/spec/issues", "since": "2026-11-07", "tier": "ratified" },
+  { "prefix": "EXT", "owner": "The Ooidget project, for extensions of several vendors", "domain": "ooidget.org", "contact": "https://github.com/Ooidget/spec/issues", "since": "2026-11-07", "tier": "multi-vendor" },
+  { "prefix": "ACME", "owner": "Ooidget Contributors", "contact": "https://github.com/Ooidget/spec/issues", "since": "2026-11-07", "tier": "vendor" }
+ ],
+ "extensions": [
+  {
+   "name": "OOIDGET_APP",
+   "legacy": ["OOIDGET_app"],
+   "status": "draft",
+   "version": "0.1",
+   "licence": "open",
+   "definition": "https://ooidget.org/spec/conformance#profiles",
+   "requires": [],
+   "enhances": [],
+   "features": {},
+   "points": ["members"],
+   "fallback": "Windows, menus and chrome are left to the host; the component is drawn alone."
+  },
+  {
+   "name": "OOIDGET_VARIANTS",
+   "legacy": ["OOIDGET_variants"],
+   "status": "draft",
+   "version": "0.1",
+   "licence": "open",
+   "definition": "https://ooidget.org/spec/layout",
+   "requires": [],
+   "enhances": [],
+   "features": {},
+   "points": ["members"],
+   "fallback": "The component's own widget is used at every size class."
+  },
+  {
+   "name": "OOIDGET_EMBEDDED",
+   "legacy": ["OOIDGET_embedded"],
+   "status": "draft",
+   "version": "0.1",
+   "licence": "open",
+   "definition": "https://ooidget.org/spec/embedded",
+   "requires": [],
+   "enhances": [],
+   "features": {},
+   "points": ["members"],
+   "fallback": "The bounds and text sizes for microcontrollers are ignored; other runtimes draw the component as written."
+  },
+  {
+   "name": "ACME_SOLID",
+   "status": "vendor",
+   "version": "1.0",
+   "licence": "proprietary",
+   "requires": [],
+   "enhances": [],
+   "features": {},
+   "points": ["layers", "operations", "expressions", "points"],
+   "fallback": "Solid parts are not drawn; each layer draws its fallback (usually an image of the part)."
+  },
+  {
+   "name": "ACME_BAKE",
+   "status": "vendor",
+   "version": "1.0",
+   "licence": "proprietary",
+   "requires": [],
+   "enhances": [{ "name": "ACME_SOLID", "version": "1.0" }],
+   "features": { "ACME_BAKE.SOLID": ["ACME_SOLID"] },
+   "points": ["members", "renderers"],
+   "fallback": "The bake is ignored and the component is rendered from its source; where the source cannot be rendered, its layers' fallbacks are drawn."
+  }
+ ]
+}

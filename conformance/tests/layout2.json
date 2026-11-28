@@ -1,0 +1,348 @@
+{
+ "section": "layout",
+ "about": "More of CSS flexbox and CSS grid: item margins, row and column gaps, space-around and space-evenly, wrapping, and grid tracks and placement.",
+ "cases": [
+  {
+   "name": "item margins, as CSS margin",
+   "kind": "flex",
+   "layout": {
+    "dir": "row"
+   },
+   "size": [
+    100,
+    20
+   ],
+   "items": [
+    {
+     "size": [
+      20,
+      10
+     ],
+     "margin": [
+      2,
+      4,
+      2,
+      4
+     ]
+    },
+    {
+     "size": [
+      20,
+      10
+     ]
+    }
+   ],
+   "expect": [
+    [
+     4,
+     2,
+     20,
+     16
+    ],
+    [
+     28,
+     0,
+     20,
+     20
+    ]
+   ]
+  },
+  {
+   "name": "space-around",
+   "kind": "flex",
+   "layout": {
+    "dir": "row",
+    "justify": "space-around"
+   },
+   "size": [
+    100,
+    10
+   ],
+   "items": [
+    {
+     "size": [
+      20,
+      10
+     ]
+    },
+    {
+     "size": [
+      20,
+      10
+     ]
+    }
+   ],
+   "expect": [
+    [
+     15,
+     0,
+     20,
+     10
+    ],
+    [
+     65,
+     0,
+     20,
+     10
+    ]
+   ]
+  },
+  {
+   "name": "space-evenly",
+   "kind": "flex",
+   "layout": {
+    "dir": "row",
+    "justify": "space-evenly"
+   },
+   "size": [
+    100,
+    10
+   ],
+   "items": [
+    {
+     "size": [
+      20,
+      10
+     ]
+    },
+    {
+     "size": [
+      20,
+      10
+     ]
+    }
+   ],
+   "expect": [
+    [
+     20,
+     0,
+     20,
+     10
+    ],
+    [
+     60,
+     0,
+     20,
+     10
+    ]
+   ]
+  },
+  {
+   "name": "wrapping onto a second line, with a row gap and a column gap",
+   "kind": "flex",
+   "layout": {
+    "dir": "row",
+    "wrap": true,
+    "gap": [
+     6,
+     4
+    ],
+    "align": "start"
+   },
+   "size": [
+    50,
+    26
+   ],
+   "items": [
+    {
+     "size": [
+      20,
+      10
+     ]
+    },
+    {
+     "size": [
+      20,
+      10
+     ]
+    },
+    {
+     "size": [
+      20,
+      10
+     ]
+    }
+   ],
+   "expect": [
+    [
+     0,
+     0,
+     20,
+     10
+    ],
+    [
+     24,
+     0,
+     20,
+     10
+    ],
+    [
+     0,
+     16,
+     20,
+     10
+    ]
+   ]
+  },
+  {
+   "name": "a grid: fixed, flexible and auto tracks",
+   "kind": "flex",
+   "layout": {
+    "grid": {
+     "columns": [
+      40,
+      "1fr",
+      "2fr"
+     ],
+     "rows": [
+      20,
+      20
+     ]
+    },
+    "gap": 0
+   },
+   "size": [
+    130,
+    40
+   ],
+   "items": [
+    {
+     "size": [
+      10,
+      10
+     ]
+    },
+    {
+     "size": [
+      10,
+      10
+     ]
+    },
+    {
+     "size": [
+      10,
+      10
+     ]
+    },
+    {
+     "size": [
+      10,
+      10
+     ]
+    }
+   ],
+   "expect": [
+    [
+     0,
+     0,
+     40,
+     20
+    ],
+    [
+     40,
+     0,
+     30,
+     20
+    ],
+    [
+     70,
+     0,
+     60,
+     20
+    ],
+    [
+     0,
+     20,
+     40,
+     20
+    ]
+   ]
+  },
+  {
+   "name": "a grid item placed and spanning",
+   "kind": "flex",
+   "layout": {
+    "grid": {
+     "columns": [
+      "1fr",
+      "1fr",
+      "1fr"
+     ],
+     "rows": [
+      30
+     ]
+    },
+    "gap": [
+     0,
+     5
+    ]
+   },
+   "size": [
+    130,
+    30
+   ],
+   "items": [
+    {
+     "size": [
+      10,
+      10
+     ],
+     "cell": {
+      "column": 2,
+      "columnSpan": 2
+     }
+    }
+   ],
+   "expect": [
+    [
+     45,
+     0,
+     85,
+     30
+    ]
+   ]
+  },
+  {
+   "name": "aspect: square items in a row take their width from its height",
+   "kind": "flex",
+   "layout": {
+    "dir": "row",
+    "gap": 4
+   },
+   "size": [
+    100,
+    20
+   ],
+   "items": [
+    {
+     "size": [
+      10,
+      10
+     ],
+     "aspect": 1
+    },
+    {
+     "size": [
+      10,
+      10
+     ],
+     "aspect": 2
+    }
+   ],
+   "expect": [
+    [
+     0,
+     0,
+     20,
+     20
+    ],
+    [
+     24,
+     0,
+     40,
+     20
+    ]
+   ]
+  }
+ ]
+}

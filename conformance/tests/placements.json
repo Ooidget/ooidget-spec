@@ -1,0 +1,32 @@
+{
+ "section": "layout",
+ "about": "Placements in an arranged row: inline or docked in an edge track, chosen by cost or pinned.",
+ "cases": [
+  { "name": "docked at the bottom beats a second line and a column at the side", "kind": "arrange",
+    "layout": { "wrap": true, "align": "start", "arrange": true }, "size": [400, 200],
+    "items": [
+      { "id": "a", "size": [300, 100] },
+      { "id": "m", "size": [200, 60],
+        "presentations": [{ "id": "strip", "min": [200, 60], "prefer": [200, 60] }, { "id": "column", "info": 0.9, "min": [60, 150], "prefer": [60, 190] }],
+        "placements": [{ "id": "inline", "presentation": "strip" }, { "id": "bottom", "edge": "bottom", "presentation": "strip", "prefer": 1 }, { "id": "right", "edge": "right", "presentation": "column", "prefer": 2 }] }],
+    "lines": [["a"]], "placed": { "m": "bottom" }, "shown": { "m": "strip" },
+    "expect": [[0, 0, 300, 100], [0, 140, 400, 60]] },
+  { "name": "pinned to the right: a column the height of the box", "kind": "arrange",
+    "layout": { "wrap": true, "align": "start", "arrange": true }, "size": [400, 200],
+    "items": [
+      { "id": "a", "size": [300, 100] },
+      { "id": "m", "size": [200, 60], "placement": "right",
+        "presentations": [{ "id": "strip", "min": [200, 60], "prefer": [200, 60] }, { "id": "column", "info": 0.9, "min": [60, 150], "prefer": [60, 190] }],
+        "placements": [{ "id": "inline", "presentation": "strip" }, { "id": "bottom", "edge": "bottom", "presentation": "strip", "prefer": 1 }, { "id": "right", "edge": "right", "presentation": "column", "prefer": 2 }] }],
+    "lines": [["a"]], "placed": { "m": "right" }, "shown": { "m": "column" },
+    "expect": [[0, 0, 300, 100], [340, 0, 60, 200]] },
+  { "name": "a candidate of another orientation is not considered", "kind": "arrange", "orientation": "portrait",
+    "layout": { "wrap": true, "align": "start", "arrange": true }, "size": [400, 200],
+    "items": [
+      { "id": "a", "size": [300, 100] },
+      { "id": "m", "size": [200, 60],
+        "presentations": [{ "id": "strip", "min": [100, 60], "prefer": [200, 60] }],
+        "placements": [{ "id": "inline" }, { "id": "bottom", "edge": "bottom", "presentation": "strip", "orientation": "landscape" }] }],
+    "lines": [["a", "m"]], "placed": { "m": "inline" }, "expect": [[0, 0, 300, 100], [300, 0, 100, 60]] }
+ ]
+}

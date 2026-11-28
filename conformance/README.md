@@ -1,0 +1,47 @@
+# Ooidget conformance suite
+
+Tests a runtime against the [specification](https://ooidget.org/spec), headless: no drawing surface, no pixels.
+Each file in `tests/` is a JSON object `{ "section", "about", "cases": [ … ] }`; each case has a `name` and a `kind`:
+
+| `kind` | Given | Expected |
+|---|---|---|
+| `expr` | `src` (an expression or a block), and `s`, `ui`, `env` (default `{}`) | `expect`: the value as JSON; or `"error": true` when evaluation must fail (syntax, the sandbox, the budget) |
+| `frame` | `frame` (a frame object), `parent` `[w, h]` | `expect`: `[x, y, w, h]` |
+| `flex` | `layout` (a widget's layout), `size` `[w, h]`, `items` (each `{ size: [w, h], basis?, flex?, min?, max?, align?, importance?, yield? }`) | `expect`: each item's box `[x, y, w, h]` as drawn, relative to the container; `fade` (when given): each item's share of its room, 0 to 1 |
+| `arrange` | `layout` (with `wrap` and `arrange`), `size` `[w, h]`, `items` (as for `flex`, each with an `id`, and `group`, `place`, `prefer`) | `lines`: each line's item ids, in order; `expect` (when given): each item's box, in array order; `widths` (when given): boxes' widths by id; `fade`, `scale` (the container's, when nothing fits) and `fits` (false: it scrolls), when given; `shown`: each item's presentation by id; `placed`: each item's placement candidate by id. A case may give `orientation`, the root's, as the host would, and `held`: `{ lines }` by ids, the arrangement shown while the host resizes |
+| `fit` | `widget` (its `size`, `minSize`, `maxSize`, `scaling`, `aspect`), `area` `[w, h]` | `expect`: `{ w, h, scale }`, the layout size in design units and the factor it is shown at |
+| `extensions` | `definitions` (name → `{ requires, enhances, features }`, as the [registry](../registry/extensions.json) gives them), `runtime` (name → the version it provides), `document` (`extensionsUsed`, `extensionsRequired`) | `expect`: `{ refused, missing, extensions }`, each used extension `{ supported, required, features }` (its active features), as the spec's resolution steps give |
+| `motion` | `spec` (a motion: `duration`, `easing` or `spring`), `steps`: each `[time in ms, target]` | `expect`: after each step, `[value, still moving]`, the value rounded to 6 decimals |
+| `presence` | `spec` (a motion, when given), `steps`: each `[time in ms, shown]` | `expect`: after each step, `[presence, still moving]`, the presence rounded to 6 decimals |
+| `tokens` | `tokens`: token sets in the DTCG format, the later over the earlier; `value` (any JSON) or `markup` (text) | `expect`: the value with its references resolved, `null` when it resolves to nothing (a member or list item that resolves to nothing is left out); or the markup with each reference that resolves replaced |
+| `value` | `tokens` (dotted name → value), `value` | `kindOf` (`"formula"`, `"reference"` or `"value"`), `references` (the token names it reads, in order, each once), `expect` (a formula's number or colour, `null` when it has none) |
+| `scene` | `components` (name → component file), `modules` (name → source), `root`, `size`; then `steps`, a list of inputs | after each step that has one, `expect` (the root's state, as a subset) or `ops` (the draw list, as a subset) |
+
+A step of a `scene` is one of: `{ "frame": true }`; `{ "down": [x, y] }`, `{ "move": [x, y] }`, `{ "up": [x, y] }`;
+`{ "wheel": [x, y, notches] }`; `{ "key": { key, … } }`; `{ "apply": { … } }` (a state patch from the host). A step
+may also expect `commands`: the commands the host received from it.
+
+Subsets: an expected object matches when every member it names is equal in the actual one (recursively; arrays
+element by element, of the same length). Numbers are equal within 1e-9.
+
+Every case is data. Its answer is what the [specification](https://ooidget.org/spec)'s prose gives (the Layout,
+Motion and Styles and design tokens chapters state their steps in full); no implementation defines it. The cases in
+`tests/layout-random.json` are a thousand random containers and a hundred random fits, so that a runtime that follows
+the layout steps is held to them everywhere, not only at the cases written by hand; those in `tests/layout-edges.json`
+cover features that the other files leave out. A new case is added with its answer worked from the prose, and checked
+against more than one runtime before it is merged: a runtime that disagrees is a question for the prose, not a new
+answer.
+
+The cases in `tests/extensions.json` are written by `tools/registry.mjs` from `registry/extensions.json`: the
+resolution cases, and for every registered extension the cases a runtime without it must pass. An extension's own
+cases, in this format, are kept with its definition: here for `OOIDGET_` and `EXT_` extensions, by their vendor for
+the others.
+
+## Running it
+
+- The reference core (C++): its test executable, `OOIDGET_CONFORMANCE=path/to/conformance ooidget_core_tests "[conformance]"`,
+  from a Release build of the core; the core also runs the cases compiled to WebAssembly.
+- The web runtime, [Ooidget/ooidget-web](https://github.com/Ooidget/ooidget-web), runs the same core compiled to WebAssembly.
+
+A runtime reports each case passed, failed (with what it got) or not supported (a `kind` or feature outside its
+profile). The suite and its cases are MIT licensed, so any implementation may run it.

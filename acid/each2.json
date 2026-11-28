@@ -1,0 +1,24 @@
+{
+ "about": "One half per item of its list.",
+ "widget": {
+  "size": [
+   44,
+   44
+  ],
+  "state": {
+   "items": [
+    1,
+    2
+   ]
+  },
+  "layout": {
+   "dir": "row"
+  },
+  "children": [
+   {
+    "use": "half",
+    "each": "items"
+   }
+  ]
+ }
+}

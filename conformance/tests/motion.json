@@ -1,0 +1,1588 @@
+{
+ "section": "motion",
+ "about": "Motions stepped on a fixed clock, as the Motion chapter defines them: CSS easing functions, a new target continuing from the current value, springs in 1 ms steps. Each step: [time in ms, target]; each expectation: [value, rounded to 6 decimals, still moving]. Presence cases: a part shown or hidden by its when, steps [time in ms, on], expectations [presence, rounded to 6 decimals, still moving].",
+ "cases": [
+  {
+   "name": "a new motion starts at its target",
+   "kind": "motion",
+   "spec": {
+    "duration": 200
+   },
+   "steps": [
+    [
+     0,
+     5
+    ],
+    [
+     50,
+     5
+    ]
+   ],
+   "expect": [
+    [
+     5,
+     false
+    ],
+    [
+     5,
+     true
+    ]
+   ]
+  },
+  {
+   "name": "linear",
+   "kind": "motion",
+   "spec": {
+    "duration": 200,
+    "easing": "linear"
+   },
+   "steps": [
+    [
+     0,
+     0
+    ],
+    [
+     10,
+     1
+    ],
+    [
+     60,
+     1
+    ],
+    [
+     110,
+     1
+    ],
+    [
+     160,
+     1
+    ],
+    [
+     210,
+     1
+    ],
+    [
+     310,
+     1
+    ],
+    [
+     400,
+     1
+    ]
+   ],
+   "expect": [
+    [
+     0,
+     false
+    ],
+    [
+     0,
+     true
+    ],
+    [
+     0.25,
+     true
+    ],
+    [
+     0.5,
+     true
+    ],
+    [
+     0.75,
+     true
+    ],
+    [
+     1,
+     false
+    ],
+    [
+     1,
+     false
+    ],
+    [
+     1,
+     false
+    ]
+   ]
+  },
+  {
+   "name": "ease (the default)",
+   "kind": "motion",
+   "spec": {
+    "duration": 200
+   },
+   "steps": [
+    [
+     0,
+     0
+    ],
+    [
+     10,
+     1
+    ],
+    [
+     60,
+     1
+    ],
+    [
+     110,
+     1
+    ],
+    [
+     160,
+     1
+    ],
+    [
+     210,
+     1
+    ],
+    [
+     310,
+     1
+    ],
+    [
+     400,
+     1
+    ]
+   ],
+   "expect": [
+    [
+     0,
+     false
+    ],
+    [
+     0,
+     true
+    ],
+    [
+     0.408511,
+     true
+    ],
+    [
+     0.802403,
+     true
+    ],
+    [
+     0.960459,
+     true
+    ],
+    [
+     1,
+     false
+    ],
+    [
+     1,
+     false
+    ],
+    [
+     1,
+     false
+    ]
+   ]
+  },
+  {
+   "name": "ease-in",
+   "kind": "motion",
+   "spec": {
+    "duration": 200,
+    "easing": "ease-in"
+   },
+   "steps": [
+    [
+     0,
+     0
+    ],
+    [
+     10,
+     1
+    ],
+    [
+     60,
+     1
+    ],
+    [
+     110,
+     1
+    ],
+    [
+     160,
+     1
+    ],
+    [
+     210,
+     1
+    ],
+    [
+     310,
+     1
+    ],
+    [
+     400,
+     1
+    ]
+   ],
+   "expect": [
+    [
+     0,
+     false
+    ],
+    [
+     0,
+     true
+    ],
+    [
+     0.093465,
+     true
+    ],
+    [
+     0.315357,
+     true
+    ],
+    [
+     0.621862,
+     true
+    ],
+    [
+     1,
+     false
+    ],
+    [
+     1,
+     false
+    ],
+    [
+     1,
+     false
+    ]
+   ]
+  },
+  {
+   "name": "ease-out",
+   "kind": "motion",
+   "spec": {
+    "duration": 200,
+    "easing": "ease-out"
+   },
+   "steps": [
+    [
+     0,
+     0
+    ],
+    [
+     10,
+     1
+    ],
+    [
+     60,
+     1
+    ],
+    [
+     110,
+     1
+    ],
+    [
+     160,
+     1
+    ],
+    [
+     210,
+     1
+    ],
+    [
+     310,
+     1
+    ],
+    [
+     400,
+     1
+    ]
+   ],
+   "expect": [
+    [
+     0,
+     false
+    ],
+    [
+     0,
+     true
+    ],
+    [
+     0.378138,
+     true
+    ],
+    [
+     0.684643,
+     true
+    ],
+    [
+     0.906535,
+     true
+    ],
+    [
+     1,
+     false
+    ],
+    [
+     1,
+     false
+    ],
+    [
+     1,
+     false
+    ]
+   ]
+  },
+  {
+   "name": "ease-in-out",
+   "kind": "motion",
+   "spec": {
+    "duration": 200,
+    "easing": "ease-in-out"
+   },
+   "steps": [
+    [
+     0,
+     0
+    ],
+    [
+     10,
+     1
+    ],
+    [
+     60,
+     1
+    ],
+    [
+     110,
+     1
+    ],
+    [
+     160,
+     1
+    ],
+    [
+     210,
+     1
+    ],
+    [
+     310,
+     1
+    ],
+    [
+     400,
+     1
+    ]
+   ],
+   "expect": [
+    [
+     0,
+     false
+    ],
+    [
+     0,
+     true
+    ],
+    [
+     0.129162,
+     true
+    ],
+    [
+     0.5,
+     true
+    ],
+    [
+     0.870838,
+     true
+    ],
+    [
+     1,
+     false
+    ],
+    [
+     1,
+     false
+    ],
+    [
+     1,
+     false
+    ]
+   ]
+  },
+  {
+   "name": "cubic-bezier",
+   "kind": "motion",
+   "spec": {
+    "duration": 200,
+    "easing": "cubic-bezier(0.33, 1, 0.68, 1)"
+   },
+   "steps": [
+    [
+     0,
+     0
+    ],
+    [
+     10,
+     1
+    ],
+    [
+     60,
+     1
+    ],
+    [
+     110,
+     1
+    ],
+    [
+     160,
+     1
+    ],
+    [
+     210,
+     1
+    ],
+    [
+     310,
+     1
+    ],
+    [
+     400,
+     1
+    ]
+   ],
+   "expect": [
+    [
+     0,
+     false
+    ],
+    [
+     0,
+     true
+    ],
+    [
+     0.577342,
+     true
+    ],
+    [
+     0.872202,
+     true
+    ],
+    [
+     0.983384,
+     true
+    ],
+    [
+     1,
+     false
+    ],
+    [
+     1,
+     false
+    ],
+    [
+     1,
+     false
+    ]
+   ]
+  },
+  {
+   "name": "a new target mid-motion: from where it is",
+   "kind": "motion",
+   "spec": {
+    "duration": 200,
+    "easing": "linear"
+   },
+   "steps": [
+    [
+     0,
+     0
+    ],
+    [
+     10,
+     1
+    ],
+    [
+     110,
+     1
+    ],
+    [
+     110,
+     -1
+    ],
+    [
+     210,
+     -1
+    ],
+    [
+     310,
+     -1
+    ]
+   ],
+   "expect": [
+    [
+     0,
+     false
+    ],
+    [
+     0,
+     true
+    ],
+    [
+     0.5,
+     true
+    ],
+    [
+     0.5,
+     true
+    ],
+    [
+     -0.25,
+     true
+    ],
+    [
+     -1,
+     false
+    ]
+   ]
+  },
+  {
+   "name": "an easing it does not know: ease",
+   "kind": "motion",
+   "spec": {
+    "duration": 200,
+    "easing": "steps(4)"
+   },
+   "steps": [
+    [
+     0,
+     0
+    ],
+    [
+     10,
+     1
+    ],
+    [
+     60,
+     1
+    ],
+    [
+     110,
+     1
+    ],
+    [
+     160,
+     1
+    ],
+    [
+     210,
+     1
+    ],
+    [
+     310,
+     1
+    ],
+    [
+     400,
+     1
+    ]
+   ],
+   "expect": [
+    [
+     0,
+     false
+    ],
+    [
+     0,
+     true
+    ],
+    [
+     0.408511,
+     true
+    ],
+    [
+     0.802403,
+     true
+    ],
+    [
+     0.960459,
+     true
+    ],
+    [
+     1,
+     false
+    ],
+    [
+     1,
+     false
+    ],
+    [
+     1,
+     false
+    ]
+   ]
+  },
+  {
+   "name": "a spring",
+   "kind": "motion",
+   "spec": {
+    "spring": {
+     "stiffness": 300,
+     "damping": 30
+    }
+   },
+   "steps": [
+    [
+     0,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     50,
+     1
+    ],
+    [
+     100,
+     1
+    ],
+    [
+     200,
+     1
+    ],
+    [
+     400,
+     1
+    ],
+    [
+     800,
+     1
+    ],
+    [
+     1600,
+     1
+    ]
+   ],
+   "expect": [
+    [
+     0,
+     false
+    ],
+    [
+     0.004321,
+     true
+    ],
+    [
+     0.233308,
+     true
+    ],
+    [
+     0.566069,
+     true
+    ],
+    [
+     0.922992,
+     true
+    ],
+    [
+     1.00324,
+     true
+    ],
+    [
+     1,
+     false
+    ],
+    [
+     1,
+     false
+    ]
+   ]
+  },
+  {
+   "name": "a spring turned mid-way keeps its velocity",
+   "kind": "motion",
+   "spec": {
+    "spring": {
+     "stiffness": 300,
+     "damping": 20
+    }
+   },
+   "steps": [
+    [
+     0,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     80,
+     1
+    ],
+    [
+     80,
+     0
+    ],
+    [
+     120,
+     0
+    ],
+    [
+     300,
+     0
+    ],
+    [
+     1200,
+     0
+    ]
+   ],
+   "expect": [
+    [
+     0,
+     false
+    ],
+    [
+     0.004379,
+     true
+    ],
+    [
+     0.528079,
+     true
+    ],
+    [
+     0.528079,
+     true
+    ],
+    [
+     0.646479,
+     true
+    ],
+    [
+     -0.054838,
+     true
+    ],
+    [
+     0,
+     false
+    ]
+   ]
+  },
+  {
+   "name": "shown at once the first time",
+   "kind": "presence",
+   "steps": [
+    [
+     0,
+     true
+    ],
+    [
+     50,
+     true
+    ]
+   ],
+   "expect": [
+    [
+     1,
+     false
+    ],
+    [
+     1,
+     false
+    ]
+   ]
+  },
+  {
+   "name": "hidden at once the first time",
+   "kind": "presence",
+   "steps": [
+    [
+     0,
+     false
+    ],
+    [
+     50,
+     false
+    ]
+   ],
+   "expect": [
+    [
+     0,
+     false
+    ],
+    [
+     0,
+     false
+    ]
+   ]
+  },
+  {
+   "name": "coming: eased in over 220 ms",
+   "kind": "presence",
+   "steps": [
+    [
+     0,
+     false
+    ],
+    [
+     100,
+     true
+    ],
+    [
+     155,
+     true
+    ],
+    [
+     210,
+     true
+    ],
+    [
+     265,
+     true
+    ],
+    [
+     320,
+     true
+    ],
+    [
+     400,
+     true
+    ]
+   ],
+   "expect": [
+    [
+     0,
+     false
+    ],
+    [
+     0,
+     true
+    ],
+    [
+     0.0625,
+     true
+    ],
+    [
+     0.5,
+     true
+    ],
+    [
+     0.9375,
+     true
+    ],
+    [
+     1,
+     false
+    ],
+    [
+     1,
+     false
+    ]
+   ]
+  },
+  {
+   "name": "going: eased out",
+   "kind": "presence",
+   "steps": [
+    [
+     0,
+     true
+    ],
+    [
+     100,
+     false
+    ],
+    [
+     210,
+     false
+    ],
+    [
+     320,
+     false
+    ]
+   ],
+   "expect": [
+    [
+     1,
+     false
+    ],
+    [
+     1,
+     true
+    ],
+    [
+     0.5,
+     true
+    ],
+    [
+     0,
+     false
+    ]
+   ]
+  },
+  {
+   "name": "turned back half-way: from where it was",
+   "kind": "presence",
+   "steps": [
+    [
+     0,
+     false
+    ],
+    [
+     100,
+     true
+    ],
+    [
+     210,
+     true
+    ],
+    [
+     210,
+     false
+    ],
+    [
+     265,
+     false
+    ],
+    [
+     320,
+     false
+    ],
+    [
+     500,
+     false
+    ]
+   ],
+   "expect": [
+    [
+     0,
+     false
+    ],
+    [
+     0,
+     true
+    ],
+    [
+     0.5,
+     true
+    ],
+    [
+     0.5,
+     true
+    ],
+    [
+     0.0625,
+     true
+    ],
+    [
+     0,
+     false
+    ],
+    [
+     0,
+     false
+    ]
+   ]
+  },
+  {
+   "name": "after sitting still: timed from the turn",
+   "kind": "presence",
+   "steps": [
+    [
+     0,
+     true
+    ],
+    [
+     5000,
+     true
+    ],
+    [
+     9000,
+     false
+    ],
+    [
+     9110,
+     false
+    ],
+    [
+     9220,
+     false
+    ]
+   ],
+   "expect": [
+    [
+     1,
+     false
+    ],
+    [
+     1,
+     false
+    ],
+    [
+     1,
+     true
+    ],
+    [
+     0.5,
+     true
+    ],
+    [
+     0,
+     false
+    ]
+   ]
+  },
+  {
+   "name": "linear(): through its points, past the target and back (CSS linear() easing)",
+   "kind": "motion",
+   "spec": {
+    "duration": 100,
+    "easing": "linear(0, 0.05 35%, 0.3 65%, 1.03 88%, 1)"
+   },
+   "steps": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     10
+    ],
+    [
+     35,
+     10
+    ],
+    [
+     65,
+     10
+    ],
+    [
+     88,
+     10
+    ],
+    [
+     94,
+     10
+    ],
+    [
+     100,
+     10
+    ]
+   ],
+   "expect": [
+    [
+     0,
+     false
+    ],
+    [
+     0,
+     true
+    ],
+    [
+     0.5,
+     true
+    ],
+    [
+     3,
+     true
+    ],
+    [
+     10.3,
+     true
+    ],
+    [
+     10.15,
+     true
+    ],
+    [
+     10,
+     false
+    ]
+   ]
+  },
+  {
+   "name": "linear(): points without places spread evenly",
+   "kind": "motion",
+   "spec": {
+    "duration": 100,
+    "easing": "linear(0, 0.25, 1)"
+   },
+   "steps": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     25,
+     4
+    ],
+    [
+     50,
+     4
+    ],
+    [
+     75,
+     4
+    ],
+    [
+     100,
+     4
+    ]
+   ],
+   "expect": [
+    [
+     0,
+     false
+    ],
+    [
+     0,
+     true
+    ],
+    [
+     0.5,
+     true
+    ],
+    [
+     1,
+     true
+    ],
+    [
+     2.5,
+     true
+    ],
+    [
+     4,
+     false
+    ]
+   ]
+  },
+  {
+   "name": "the duration's default: 300 ms",
+   "kind": "motion",
+   "spec": {
+    "easing": "linear"
+   },
+   "steps": [
+    [
+     0,
+     0
+    ],
+    [
+     10,
+     1
+    ],
+    [
+     160,
+     1
+    ],
+    [
+     310,
+     1
+    ]
+   ],
+   "expect": [
+    [
+     0,
+     false
+    ],
+    [
+     0,
+     true
+    ],
+    [
+     0.5,
+     true
+    ],
+    [
+     1,
+     false
+    ]
+   ]
+  },
+  {
+   "name": "a duration under 1 ms is 1 ms",
+   "kind": "motion",
+   "spec": {
+    "duration": 0,
+    "easing": "linear"
+   },
+   "steps": [
+    [
+     0,
+     0
+    ],
+    [
+     10,
+     1
+    ],
+    [
+     10.5,
+     1
+    ],
+    [
+     11,
+     1
+    ]
+   ],
+   "expect": [
+    [
+     0,
+     false
+    ],
+    [
+     0,
+     true
+    ],
+    [
+     0.5,
+     true
+    ],
+    [
+     1,
+     false
+    ]
+   ]
+  },
+  {
+   "name": "a spring's defaults: stiffness 170, damping 26",
+   "kind": "motion",
+   "spec": {
+    "spring": {}
+   },
+   "steps": [
+    [
+     0,
+     0
+    ],
+    [
+     5,
+     1
+    ],
+    [
+     50,
+     1
+    ],
+    [
+     100,
+     1
+    ],
+    [
+     200,
+     1
+    ],
+    [
+     400,
+     1
+    ],
+    [
+     1600,
+     1
+    ]
+   ],
+   "expect": [
+    [
+     0,
+     false
+    ],
+    [
+     0.002462,
+     true
+    ],
+    [
+     0.142783,
+     true
+    ],
+    [
+     0.379149,
+     true
+    ],
+    [
+     0.737049,
+     true
+    ],
+    [
+     0.966463,
+     true
+    ],
+    [
+     1,
+     false
+    ]
+   ]
+  },
+  {
+   "name": "a spring steps in whole milliseconds: a fraction waits",
+   "kind": "motion",
+   "spec": {
+    "spring": {
+     "stiffness": 300,
+     "damping": 30
+    }
+   },
+   "steps": [
+    [
+     0,
+     0
+    ],
+    [
+     0.5,
+     1
+    ],
+    [
+     1.7,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "expect": [
+    [
+     0,
+     false
+    ],
+    [
+     0,
+     true
+    ],
+    [
+     0.0003,
+     true
+    ],
+    [
+     0.000891,
+     true
+    ]
+   ]
+  },
+  {
+   "name": "linear(): a point with two places holds its value between them",
+   "kind": "motion",
+   "spec": {
+    "duration": 100,
+    "easing": "linear(0, 0.5 20% 60%, 1)"
+   },
+   "steps": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     10,
+     1
+    ],
+    [
+     40,
+     1
+    ],
+    [
+     80,
+     1
+    ],
+    [
+     100,
+     1
+    ]
+   ],
+   "expect": [
+    [
+     0,
+     false
+    ],
+    [
+     0,
+     true
+    ],
+    [
+     0.25,
+     true
+    ],
+    [
+     0.5,
+     true
+    ],
+    [
+     0.75,
+     true
+    ],
+    [
+     1,
+     false
+    ]
+   ]
+  },
+  {
+   "name": "linear(): a place before the one before it is raised to it",
+   "kind": "motion",
+   "spec": {
+    "duration": 100,
+    "easing": "linear(0, 1 60%, 0.5 30%, 1)"
+   },
+   "steps": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     30,
+     1
+    ],
+    [
+     60,
+     1
+    ],
+    [
+     80,
+     1
+    ]
+   ],
+   "expect": [
+    [
+     0,
+     false
+    ],
+    [
+     0,
+     true
+    ],
+    [
+     0.5,
+     true
+    ],
+    [
+     1,
+     true
+    ],
+    [
+     0.75,
+     true
+    ]
+   ]
+  },
+  {
+   "name": "linear() with one point is not an easing: ease",
+   "kind": "motion",
+   "spec": {
+    "duration": 200,
+    "easing": "linear(0.5)"
+   },
+   "steps": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     50,
+     1
+    ],
+    [
+     100,
+     1
+    ],
+    [
+     150,
+     1
+    ]
+   ],
+   "expect": [
+    [
+     0,
+     false
+    ],
+    [
+     0,
+     true
+    ],
+    [
+     0.408511,
+     true
+    ],
+    [
+     0.802403,
+     true
+    ],
+    [
+     0.960459,
+     true
+    ]
+   ]
+  },
+  {
+   "name": "cubic-bezier past 1: the value passes its target",
+   "kind": "motion",
+   "spec": {
+    "duration": 200,
+    "easing": "cubic-bezier(0.3, 1.6, 0.7, 1.4)"
+   },
+   "steps": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     50,
+     1
+    ],
+    [
+     100,
+     1
+    ],
+    [
+     150,
+     1
+    ],
+    [
+     200,
+     1
+    ]
+   ],
+   "expect": [
+    [
+     0,
+     false
+    ],
+    [
+     0,
+     true
+    ],
+    [
+     0.909334,
+     true
+    ],
+    [
+     1.25,
+     true
+    ],
+    [
+     1.242893,
+     true
+    ],
+    [
+     1,
+     false
+    ]
+   ]
+  }
+ ]
+}

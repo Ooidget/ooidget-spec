@@ -1,0 +1,20 @@
+{
+ "about": "Two halves in a flex row.",
+ "widget": {
+  "size": [
+   44,
+   44
+  ],
+  "layout": {
+   "dir": "row"
+  },
+  "children": [
+   {
+    "use": "half"
+   },
+   {
+    "use": "half"
+   }
+  ]
+ }
+}

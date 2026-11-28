@@ -1,0 +1,1655 @@
+{
+ "section": "extensions",
+ "about": "Resolving a document's extensions against what a runtime provides, as the Extensions page specifies: versions, requires and enhances, features, and the cases a runtime without each registered extension must pass. Written by tools/registry.mjs from registry/extensions.json.",
+ "cases": [
+  {
+   "name": "both present: the baker gains its Solid feature",
+   "kind": "extensions",
+   "definitions": {
+    "ACME_SOLID": {
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "ACME_BAKE": {
+     "legacy": [
+      "ACME_bake"
+     ],
+     "requires": [],
+     "enhances": [
+      {
+       "name": "ACME_SOLID",
+       "version": "1.0"
+      }
+     ],
+     "features": {
+      "ACME_BAKE.SOLID": [
+       "ACME_SOLID"
+      ]
+     }
+    },
+    "ACME_PAINT": {
+     "requires": [
+      {
+       "name": "ACME_SOLID",
+       "version": "1.2"
+      }
+     ],
+     "enhances": [],
+     "features": {}
+    }
+   },
+   "runtime": {
+    "ACME_SOLID": "1.3",
+    "ACME_BAKE": "1.0"
+   },
+   "document": {
+    "extensionsUsed": [
+     {
+      "name": "ACME_SOLID",
+      "version": "1.0"
+     },
+     {
+      "name": "ACME_BAKE",
+      "version": "1.0"
+     }
+    ]
+   },
+   "expect": {
+    "refused": false,
+    "missing": [],
+    "extensions": {
+     "ACME_SOLID": {
+      "supported": true,
+      "required": false,
+      "features": []
+     },
+     "ACME_BAKE": {
+      "supported": true,
+      "required": false,
+      "features": [
+       "ACME_BAKE.SOLID"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "name": "a legacy spelling is the same extension",
+   "kind": "extensions",
+   "definitions": {
+    "ACME_SOLID": {
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "ACME_BAKE": {
+     "legacy": [
+      "ACME_bake"
+     ],
+     "requires": [],
+     "enhances": [
+      {
+       "name": "ACME_SOLID",
+       "version": "1.0"
+      }
+     ],
+     "features": {
+      "ACME_BAKE.SOLID": [
+       "ACME_SOLID"
+      ]
+     }
+    },
+    "ACME_PAINT": {
+     "requires": [
+      {
+       "name": "ACME_SOLID",
+       "version": "1.2"
+      }
+     ],
+     "enhances": [],
+     "features": {}
+    }
+   },
+   "runtime": {
+    "ACME_BAKE": "1.0"
+   },
+   "document": {
+    "extensionsRequired": [
+     "ACME_bake"
+    ]
+   },
+   "expect": {
+    "refused": false,
+    "missing": [],
+    "extensions": {
+     "ACME_BAKE": {
+      "supported": true,
+      "required": true,
+      "features": []
+     }
+    }
+   }
+  },
+  {
+   "name": "The baker alone works, without its Solid feature",
+   "kind": "extensions",
+   "definitions": {
+    "ACME_SOLID": {
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "ACME_BAKE": {
+     "legacy": [
+      "ACME_bake"
+     ],
+     "requires": [],
+     "enhances": [
+      {
+       "name": "ACME_SOLID",
+       "version": "1.0"
+      }
+     ],
+     "features": {
+      "ACME_BAKE.SOLID": [
+       "ACME_SOLID"
+      ]
+     }
+    },
+    "ACME_PAINT": {
+     "requires": [
+      {
+       "name": "ACME_SOLID",
+       "version": "1.2"
+      }
+     ],
+     "enhances": [],
+     "features": {}
+    }
+   },
+   "runtime": {
+    "ACME_BAKE": "1.0"
+   },
+   "document": {
+    "extensionsUsed": [
+     {
+      "name": "ACME_SOLID",
+      "version": "1.0"
+     },
+     {
+      "name": "ACME_BAKE",
+      "version": "1.0"
+     }
+    ]
+   },
+   "expect": {
+    "refused": false,
+    "missing": [],
+    "extensions": {
+     "ACME_SOLID": {
+      "supported": false,
+      "required": false,
+      "features": []
+     },
+     "ACME_BAKE": {
+      "supported": true,
+      "required": false,
+      "features": []
+     }
+    }
+   }
+  },
+  {
+   "name": "a required feature that is inactive refuses the document",
+   "kind": "extensions",
+   "definitions": {
+    "ACME_SOLID": {
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "ACME_BAKE": {
+     "legacy": [
+      "ACME_bake"
+     ],
+     "requires": [],
+     "enhances": [
+      {
+       "name": "ACME_SOLID",
+       "version": "1.0"
+      }
+     ],
+     "features": {
+      "ACME_BAKE.SOLID": [
+       "ACME_SOLID"
+      ]
+     }
+    },
+    "ACME_PAINT": {
+     "requires": [
+      {
+       "name": "ACME_SOLID",
+       "version": "1.2"
+      }
+     ],
+     "enhances": [],
+     "features": {}
+    }
+   },
+   "runtime": {
+    "ACME_BAKE": "1.0"
+   },
+   "document": {
+    "extensionsUsed": [
+     "ACME_SOLID"
+    ],
+    "extensionsRequired": [
+     {
+      "name": "ACME_BAKE",
+      "version": "1.0",
+      "features": [
+       "ACME_BAKE.SOLID"
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "refused": true,
+    "missing": [
+     "ACME_BAKE.SOLID"
+    ],
+    "extensions": {
+     "ACME_SOLID": {
+      "supported": false,
+      "required": false,
+      "features": []
+     },
+     "ACME_BAKE": {
+      "supported": true,
+      "required": true,
+      "features": []
+     }
+    }
+   }
+  },
+  {
+   "name": "a missing requirement makes its dependant unsupported",
+   "kind": "extensions",
+   "definitions": {
+    "ACME_SOLID": {
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "ACME_BAKE": {
+     "legacy": [
+      "ACME_bake"
+     ],
+     "requires": [],
+     "enhances": [
+      {
+       "name": "ACME_SOLID",
+       "version": "1.0"
+      }
+     ],
+     "features": {
+      "ACME_BAKE.SOLID": [
+       "ACME_SOLID"
+      ]
+     }
+    },
+    "ACME_PAINT": {
+     "requires": [
+      {
+       "name": "ACME_SOLID",
+       "version": "1.2"
+      }
+     ],
+     "enhances": [],
+     "features": {}
+    }
+   },
+   "runtime": {
+    "ACME_PAINT": "1.0"
+   },
+   "document": {
+    "extensionsUsed": [
+     "ACME_PAINT"
+    ]
+   },
+   "expect": {
+    "refused": false,
+    "missing": [],
+    "extensions": {
+     "ACME_PAINT": {
+      "supported": false,
+      "required": false,
+      "features": []
+     },
+     "ACME_SOLID": {
+      "supported": false,
+      "required": false,
+      "features": []
+     }
+    }
+   }
+  },
+  {
+   "name": "a requirement below its minimum version is missing",
+   "kind": "extensions",
+   "definitions": {
+    "ACME_SOLID": {
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "ACME_BAKE": {
+     "legacy": [
+      "ACME_bake"
+     ],
+     "requires": [],
+     "enhances": [
+      {
+       "name": "ACME_SOLID",
+       "version": "1.0"
+      }
+     ],
+     "features": {
+      "ACME_BAKE.SOLID": [
+       "ACME_SOLID"
+      ]
+     }
+    },
+    "ACME_PAINT": {
+     "requires": [
+      {
+       "name": "ACME_SOLID",
+       "version": "1.2"
+      }
+     ],
+     "enhances": [],
+     "features": {}
+    }
+   },
+   "runtime": {
+    "ACME_PAINT": "1.0",
+    "ACME_SOLID": "1.1"
+   },
+   "document": {
+    "extensionsUsed": [
+     "ACME_PAINT"
+    ]
+   },
+   "expect": {
+    "refused": false,
+    "missing": [],
+    "extensions": {
+     "ACME_PAINT": {
+      "supported": false,
+      "required": false,
+      "features": []
+     },
+     "ACME_SOLID": {
+      "supported": false,
+      "required": false,
+      "features": []
+     }
+    }
+   }
+  },
+  {
+   "name": "required propagates through requires",
+   "kind": "extensions",
+   "definitions": {
+    "ACME_SOLID": {
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "ACME_BAKE": {
+     "legacy": [
+      "ACME_bake"
+     ],
+     "requires": [],
+     "enhances": [
+      {
+       "name": "ACME_SOLID",
+       "version": "1.0"
+      }
+     ],
+     "features": {
+      "ACME_BAKE.SOLID": [
+       "ACME_SOLID"
+      ]
+     }
+    },
+    "ACME_PAINT": {
+     "requires": [
+      {
+       "name": "ACME_SOLID",
+       "version": "1.2"
+      }
+     ],
+     "enhances": [],
+     "features": {}
+    }
+   },
+   "runtime": {
+    "ACME_PAINT": "1.0"
+   },
+   "document": {
+    "extensionsRequired": [
+     "ACME_PAINT"
+    ]
+   },
+   "expect": {
+    "refused": true,
+    "missing": [
+     "ACME_PAINT",
+     "ACME_SOLID"
+    ],
+    "extensions": {
+     "ACME_PAINT": {
+      "supported": false,
+      "required": true,
+      "features": []
+     },
+     "ACME_SOLID": {
+      "supported": false,
+      "required": true,
+      "features": []
+     }
+    }
+   }
+  },
+  {
+   "name": "required does not propagate through enhances",
+   "kind": "extensions",
+   "definitions": {
+    "ACME_SOLID": {
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "ACME_BAKE": {
+     "legacy": [
+      "ACME_bake"
+     ],
+     "requires": [],
+     "enhances": [
+      {
+       "name": "ACME_SOLID",
+       "version": "1.0"
+      }
+     ],
+     "features": {
+      "ACME_BAKE.SOLID": [
+       "ACME_SOLID"
+      ]
+     }
+    },
+    "ACME_PAINT": {
+     "requires": [
+      {
+       "name": "ACME_SOLID",
+       "version": "1.2"
+      }
+     ],
+     "enhances": [],
+     "features": {}
+    }
+   },
+   "runtime": {
+    "ACME_BAKE": "1.0"
+   },
+   "document": {
+    "extensionsRequired": [
+     "ACME_BAKE"
+    ]
+   },
+   "expect": {
+    "refused": false,
+    "missing": [],
+    "extensions": {
+     "ACME_BAKE": {
+      "supported": true,
+      "required": true,
+      "features": []
+     }
+    }
+   }
+  },
+  {
+   "name": "another major version is unsupported",
+   "kind": "extensions",
+   "definitions": {
+    "ACME_SOLID": {
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "ACME_BAKE": {
+     "legacy": [
+      "ACME_bake"
+     ],
+     "requires": [],
+     "enhances": [
+      {
+       "name": "ACME_SOLID",
+       "version": "1.0"
+      }
+     ],
+     "features": {
+      "ACME_BAKE.SOLID": [
+       "ACME_SOLID"
+      ]
+     }
+    },
+    "ACME_PAINT": {
+     "requires": [
+      {
+       "name": "ACME_SOLID",
+       "version": "1.2"
+      }
+     ],
+     "enhances": [],
+     "features": {}
+    }
+   },
+   "runtime": {
+    "ACME_SOLID": "2.0"
+   },
+   "document": {
+    "extensionsUsed": [
+     {
+      "name": "ACME_SOLID",
+      "version": "1.0"
+     }
+    ]
+   },
+   "expect": {
+    "refused": false,
+    "missing": [],
+    "extensions": {
+     "ACME_SOLID": {
+      "supported": false,
+      "required": false,
+      "features": []
+     }
+    }
+   }
+  },
+  {
+   "name": "a lower minor version is unsupported",
+   "kind": "extensions",
+   "definitions": {
+    "ACME_SOLID": {
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "ACME_BAKE": {
+     "legacy": [
+      "ACME_bake"
+     ],
+     "requires": [],
+     "enhances": [
+      {
+       "name": "ACME_SOLID",
+       "version": "1.0"
+      }
+     ],
+     "features": {
+      "ACME_BAKE.SOLID": [
+       "ACME_SOLID"
+      ]
+     }
+    },
+    "ACME_PAINT": {
+     "requires": [
+      {
+       "name": "ACME_SOLID",
+       "version": "1.2"
+      }
+     ],
+     "enhances": [],
+     "features": {}
+    }
+   },
+   "runtime": {
+    "ACME_SOLID": "1.1"
+   },
+   "document": {
+    "extensionsRequired": [
+     {
+      "name": "ACME_SOLID",
+      "version": "1.2"
+     }
+    ]
+   },
+   "expect": {
+    "refused": true,
+    "missing": [
+     "ACME_SOLID"
+    ],
+    "extensions": {
+     "ACME_SOLID": {
+      "supported": false,
+      "required": true,
+      "features": []
+     }
+    }
+   }
+  },
+  {
+   "name": "a name alone means any version",
+   "kind": "extensions",
+   "definitions": {
+    "ACME_SOLID": {
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "ACME_BAKE": {
+     "legacy": [
+      "ACME_bake"
+     ],
+     "requires": [],
+     "enhances": [
+      {
+       "name": "ACME_SOLID",
+       "version": "1.0"
+      }
+     ],
+     "features": {
+      "ACME_BAKE.SOLID": [
+       "ACME_SOLID"
+      ]
+     }
+    },
+    "ACME_PAINT": {
+     "requires": [
+      {
+       "name": "ACME_SOLID",
+       "version": "1.2"
+      }
+     ],
+     "enhances": [],
+     "features": {}
+    }
+   },
+   "runtime": {
+    "ACME_SOLID": "7.4"
+   },
+   "document": {
+    "extensionsRequired": [
+     "ACME_SOLID"
+    ]
+   },
+   "expect": {
+    "refused": false,
+    "missing": [],
+    "extensions": {
+     "ACME_SOLID": {
+      "supported": true,
+      "required": true,
+      "features": []
+     }
+    }
+   }
+  },
+  {
+   "name": "an extension the runtime has never heard of, used only, is skipped",
+   "kind": "extensions",
+   "definitions": {},
+   "runtime": {},
+   "document": {
+    "extensionsUsed": [
+     "ACME_UNKNOWN"
+    ]
+   },
+   "expect": {
+    "refused": false,
+    "missing": [],
+    "extensions": {
+     "ACME_UNKNOWN": {
+      "supported": false,
+      "required": false,
+      "features": []
+     }
+    }
+   }
+  },
+  {
+   "name": "OOIDGET_APP absent, used",
+   "kind": "extensions",
+   "definitions": {
+    "OOIDGET_APP": {
+     "legacy": [
+      "OOIDGET_app"
+     ],
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "OOIDGET_VARIANTS": {
+     "legacy": [
+      "OOIDGET_variants"
+     ],
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "OOIDGET_EMBEDDED": {
+     "legacy": [
+      "OOIDGET_embedded"
+     ],
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "ACME_SOLID": {
+     "legacy": [],
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "ACME_BAKE": {
+     "legacy": [],
+     "requires": [],
+     "enhances": [
+      {
+       "name": "ACME_SOLID",
+       "version": "1.0"
+      }
+     ],
+     "features": {
+      "ACME_BAKE.SOLID": [
+       "ACME_SOLID"
+      ]
+     }
+    }
+   },
+   "runtime": {},
+   "document": {
+    "extensionsUsed": [
+     {
+      "name": "OOIDGET_APP",
+      "version": "0.1"
+     }
+    ]
+   },
+   "expect": {
+    "refused": false,
+    "missing": [],
+    "extensions": {
+     "OOIDGET_APP": {
+      "supported": false,
+      "required": false,
+      "features": []
+     }
+    }
+   }
+  },
+  {
+   "name": "OOIDGET_APP absent, required",
+   "kind": "extensions",
+   "definitions": {
+    "OOIDGET_APP": {
+     "legacy": [
+      "OOIDGET_app"
+     ],
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "OOIDGET_VARIANTS": {
+     "legacy": [
+      "OOIDGET_variants"
+     ],
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "OOIDGET_EMBEDDED": {
+     "legacy": [
+      "OOIDGET_embedded"
+     ],
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "ACME_SOLID": {
+     "legacy": [],
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "ACME_BAKE": {
+     "legacy": [],
+     "requires": [],
+     "enhances": [
+      {
+       "name": "ACME_SOLID",
+       "version": "1.0"
+      }
+     ],
+     "features": {
+      "ACME_BAKE.SOLID": [
+       "ACME_SOLID"
+      ]
+     }
+    }
+   },
+   "runtime": {},
+   "document": {
+    "extensionsRequired": [
+     {
+      "name": "OOIDGET_APP",
+      "version": "0.1"
+     }
+    ]
+   },
+   "expect": {
+    "refused": true,
+    "missing": [
+     "OOIDGET_APP"
+    ],
+    "extensions": {
+     "OOIDGET_APP": {
+      "supported": false,
+      "required": true,
+      "features": []
+     }
+    }
+   }
+  },
+  {
+   "name": "OOIDGET_app, the legacy spelling, is OOIDGET_APP",
+   "kind": "extensions",
+   "definitions": {
+    "OOIDGET_APP": {
+     "legacy": [
+      "OOIDGET_app"
+     ],
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "OOIDGET_VARIANTS": {
+     "legacy": [
+      "OOIDGET_variants"
+     ],
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "OOIDGET_EMBEDDED": {
+     "legacy": [
+      "OOIDGET_embedded"
+     ],
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "ACME_SOLID": {
+     "legacy": [],
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "ACME_BAKE": {
+     "legacy": [],
+     "requires": [],
+     "enhances": [
+      {
+       "name": "ACME_SOLID",
+       "version": "1.0"
+      }
+     ],
+     "features": {
+      "ACME_BAKE.SOLID": [
+       "ACME_SOLID"
+      ]
+     }
+    }
+   },
+   "runtime": {
+    "OOIDGET_APP": "0.1"
+   },
+   "document": {
+    "extensionsRequired": [
+     "OOIDGET_app"
+    ]
+   },
+   "expect": {
+    "refused": false,
+    "missing": [],
+    "extensions": {
+     "OOIDGET_APP": {
+      "supported": true,
+      "required": true,
+      "features": []
+     }
+    }
+   }
+  },
+  {
+   "name": "OOIDGET_VARIANTS absent, used",
+   "kind": "extensions",
+   "definitions": {
+    "OOIDGET_APP": {
+     "legacy": [
+      "OOIDGET_app"
+     ],
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "OOIDGET_VARIANTS": {
+     "legacy": [
+      "OOIDGET_variants"
+     ],
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "OOIDGET_EMBEDDED": {
+     "legacy": [
+      "OOIDGET_embedded"
+     ],
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "ACME_SOLID": {
+     "legacy": [],
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "ACME_BAKE": {
+     "legacy": [],
+     "requires": [],
+     "enhances": [
+      {
+       "name": "ACME_SOLID",
+       "version": "1.0"
+      }
+     ],
+     "features": {
+      "ACME_BAKE.SOLID": [
+       "ACME_SOLID"
+      ]
+     }
+    }
+   },
+   "runtime": {},
+   "document": {
+    "extensionsUsed": [
+     {
+      "name": "OOIDGET_VARIANTS",
+      "version": "0.1"
+     }
+    ]
+   },
+   "expect": {
+    "refused": false,
+    "missing": [],
+    "extensions": {
+     "OOIDGET_VARIANTS": {
+      "supported": false,
+      "required": false,
+      "features": []
+     }
+    }
+   }
+  },
+  {
+   "name": "OOIDGET_VARIANTS absent, required",
+   "kind": "extensions",
+   "definitions": {
+    "OOIDGET_APP": {
+     "legacy": [
+      "OOIDGET_app"
+     ],
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "OOIDGET_VARIANTS": {
+     "legacy": [
+      "OOIDGET_variants"
+     ],
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "OOIDGET_EMBEDDED": {
+     "legacy": [
+      "OOIDGET_embedded"
+     ],
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "ACME_SOLID": {
+     "legacy": [],
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "ACME_BAKE": {
+     "legacy": [],
+     "requires": [],
+     "enhances": [
+      {
+       "name": "ACME_SOLID",
+       "version": "1.0"
+      }
+     ],
+     "features": {
+      "ACME_BAKE.SOLID": [
+       "ACME_SOLID"
+      ]
+     }
+    }
+   },
+   "runtime": {},
+   "document": {
+    "extensionsRequired": [
+     {
+      "name": "OOIDGET_VARIANTS",
+      "version": "0.1"
+     }
+    ]
+   },
+   "expect": {
+    "refused": true,
+    "missing": [
+     "OOIDGET_VARIANTS"
+    ],
+    "extensions": {
+     "OOIDGET_VARIANTS": {
+      "supported": false,
+      "required": true,
+      "features": []
+     }
+    }
+   }
+  },
+  {
+   "name": "OOIDGET_variants, the legacy spelling, is OOIDGET_VARIANTS",
+   "kind": "extensions",
+   "definitions": {
+    "OOIDGET_APP": {
+     "legacy": [
+      "OOIDGET_app"
+     ],
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "OOIDGET_VARIANTS": {
+     "legacy": [
+      "OOIDGET_variants"
+     ],
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "OOIDGET_EMBEDDED": {
+     "legacy": [
+      "OOIDGET_embedded"
+     ],
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "ACME_SOLID": {
+     "legacy": [],
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "ACME_BAKE": {
+     "legacy": [],
+     "requires": [],
+     "enhances": [
+      {
+       "name": "ACME_SOLID",
+       "version": "1.0"
+      }
+     ],
+     "features": {
+      "ACME_BAKE.SOLID": [
+       "ACME_SOLID"
+      ]
+     }
+    }
+   },
+   "runtime": {
+    "OOIDGET_VARIANTS": "0.1"
+   },
+   "document": {
+    "extensionsRequired": [
+     "OOIDGET_variants"
+    ]
+   },
+   "expect": {
+    "refused": false,
+    "missing": [],
+    "extensions": {
+     "OOIDGET_VARIANTS": {
+      "supported": true,
+      "required": true,
+      "features": []
+     }
+    }
+   }
+  },
+  {
+   "name": "OOIDGET_EMBEDDED absent, used",
+   "kind": "extensions",
+   "definitions": {
+    "OOIDGET_APP": {
+     "legacy": [
+      "OOIDGET_app"
+     ],
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "OOIDGET_VARIANTS": {
+     "legacy": [
+      "OOIDGET_variants"
+     ],
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "OOIDGET_EMBEDDED": {
+     "legacy": [
+      "OOIDGET_embedded"
+     ],
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "ACME_SOLID": {
+     "legacy": [],
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "ACME_BAKE": {
+     "legacy": [],
+     "requires": [],
+     "enhances": [
+      {
+       "name": "ACME_SOLID",
+       "version": "1.0"
+      }
+     ],
+     "features": {
+      "ACME_BAKE.SOLID": [
+       "ACME_SOLID"
+      ]
+     }
+    }
+   },
+   "runtime": {},
+   "document": {
+    "extensionsUsed": [
+     {
+      "name": "OOIDGET_EMBEDDED",
+      "version": "0.1"
+     }
+    ]
+   },
+   "expect": {
+    "refused": false,
+    "missing": [],
+    "extensions": {
+     "OOIDGET_EMBEDDED": {
+      "supported": false,
+      "required": false,
+      "features": []
+     }
+    }
+   }
+  },
+  {
+   "name": "OOIDGET_EMBEDDED absent, required",
+   "kind": "extensions",
+   "definitions": {
+    "OOIDGET_APP": {
+     "legacy": [
+      "OOIDGET_app"
+     ],
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "OOIDGET_VARIANTS": {
+     "legacy": [
+      "OOIDGET_variants"
+     ],
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "OOIDGET_EMBEDDED": {
+     "legacy": [
+      "OOIDGET_embedded"
+     ],
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "ACME_SOLID": {
+     "legacy": [],
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "ACME_BAKE": {
+     "legacy": [],
+     "requires": [],
+     "enhances": [
+      {
+       "name": "ACME_SOLID",
+       "version": "1.0"
+      }
+     ],
+     "features": {
+      "ACME_BAKE.SOLID": [
+       "ACME_SOLID"
+      ]
+     }
+    }
+   },
+   "runtime": {},
+   "document": {
+    "extensionsRequired": [
+     {
+      "name": "OOIDGET_EMBEDDED",
+      "version": "0.1"
+     }
+    ]
+   },
+   "expect": {
+    "refused": true,
+    "missing": [
+     "OOIDGET_EMBEDDED"
+    ],
+    "extensions": {
+     "OOIDGET_EMBEDDED": {
+      "supported": false,
+      "required": true,
+      "features": []
+     }
+    }
+   }
+  },
+  {
+   "name": "OOIDGET_embedded, the legacy spelling, is OOIDGET_EMBEDDED",
+   "kind": "extensions",
+   "definitions": {
+    "OOIDGET_APP": {
+     "legacy": [
+      "OOIDGET_app"
+     ],
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "OOIDGET_VARIANTS": {
+     "legacy": [
+      "OOIDGET_variants"
+     ],
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "OOIDGET_EMBEDDED": {
+     "legacy": [
+      "OOIDGET_embedded"
+     ],
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "ACME_SOLID": {
+     "legacy": [],
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "ACME_BAKE": {
+     "legacy": [],
+     "requires": [],
+     "enhances": [
+      {
+       "name": "ACME_SOLID",
+       "version": "1.0"
+      }
+     ],
+     "features": {
+      "ACME_BAKE.SOLID": [
+       "ACME_SOLID"
+      ]
+     }
+    }
+   },
+   "runtime": {
+    "OOIDGET_EMBEDDED": "0.1"
+   },
+   "document": {
+    "extensionsRequired": [
+     "OOIDGET_embedded"
+    ]
+   },
+   "expect": {
+    "refused": false,
+    "missing": [],
+    "extensions": {
+     "OOIDGET_EMBEDDED": {
+      "supported": true,
+      "required": true,
+      "features": []
+     }
+    }
+   }
+  },
+  {
+   "name": "ACME_SOLID absent, used",
+   "kind": "extensions",
+   "definitions": {
+    "OOIDGET_APP": {
+     "legacy": [
+      "OOIDGET_app"
+     ],
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "OOIDGET_VARIANTS": {
+     "legacy": [
+      "OOIDGET_variants"
+     ],
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "OOIDGET_EMBEDDED": {
+     "legacy": [
+      "OOIDGET_embedded"
+     ],
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "ACME_SOLID": {
+     "legacy": [],
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "ACME_BAKE": {
+     "legacy": [],
+     "requires": [],
+     "enhances": [
+      {
+       "name": "ACME_SOLID",
+       "version": "1.0"
+      }
+     ],
+     "features": {
+      "ACME_BAKE.SOLID": [
+       "ACME_SOLID"
+      ]
+     }
+    }
+   },
+   "runtime": {},
+   "document": {
+    "extensionsUsed": [
+     {
+      "name": "ACME_SOLID",
+      "version": "1.0"
+     }
+    ]
+   },
+   "expect": {
+    "refused": false,
+    "missing": [],
+    "extensions": {
+     "ACME_SOLID": {
+      "supported": false,
+      "required": false,
+      "features": []
+     }
+    }
+   }
+  },
+  {
+   "name": "ACME_SOLID absent, required",
+   "kind": "extensions",
+   "definitions": {
+    "OOIDGET_APP": {
+     "legacy": [
+      "OOIDGET_app"
+     ],
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "OOIDGET_VARIANTS": {
+     "legacy": [
+      "OOIDGET_variants"
+     ],
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "OOIDGET_EMBEDDED": {
+     "legacy": [
+      "OOIDGET_embedded"
+     ],
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "ACME_SOLID": {
+     "legacy": [],
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "ACME_BAKE": {
+     "legacy": [],
+     "requires": [],
+     "enhances": [
+      {
+       "name": "ACME_SOLID",
+       "version": "1.0"
+      }
+     ],
+     "features": {
+      "ACME_BAKE.SOLID": [
+       "ACME_SOLID"
+      ]
+     }
+    }
+   },
+   "runtime": {},
+   "document": {
+    "extensionsRequired": [
+     {
+      "name": "ACME_SOLID",
+      "version": "1.0"
+     }
+    ]
+   },
+   "expect": {
+    "refused": true,
+    "missing": [
+     "ACME_SOLID"
+    ],
+    "extensions": {
+     "ACME_SOLID": {
+      "supported": false,
+      "required": true,
+      "features": []
+     }
+    }
+   }
+  },
+  {
+   "name": "ACME_BAKE absent, used",
+   "kind": "extensions",
+   "definitions": {
+    "OOIDGET_APP": {
+     "legacy": [
+      "OOIDGET_app"
+     ],
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "OOIDGET_VARIANTS": {
+     "legacy": [
+      "OOIDGET_variants"
+     ],
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "OOIDGET_EMBEDDED": {
+     "legacy": [
+      "OOIDGET_embedded"
+     ],
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "ACME_SOLID": {
+     "legacy": [],
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "ACME_BAKE": {
+     "legacy": [],
+     "requires": [],
+     "enhances": [
+      {
+       "name": "ACME_SOLID",
+       "version": "1.0"
+      }
+     ],
+     "features": {
+      "ACME_BAKE.SOLID": [
+       "ACME_SOLID"
+      ]
+     }
+    }
+   },
+   "runtime": {},
+   "document": {
+    "extensionsUsed": [
+     {
+      "name": "ACME_BAKE",
+      "version": "1.0"
+     }
+    ]
+   },
+   "expect": {
+    "refused": false,
+    "missing": [],
+    "extensions": {
+     "ACME_BAKE": {
+      "supported": false,
+      "required": false,
+      "features": []
+     }
+    }
+   }
+  },
+  {
+   "name": "ACME_BAKE absent, required",
+   "kind": "extensions",
+   "definitions": {
+    "OOIDGET_APP": {
+     "legacy": [
+      "OOIDGET_app"
+     ],
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "OOIDGET_VARIANTS": {
+     "legacy": [
+      "OOIDGET_variants"
+     ],
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "OOIDGET_EMBEDDED": {
+     "legacy": [
+      "OOIDGET_embedded"
+     ],
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "ACME_SOLID": {
+     "legacy": [],
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "ACME_BAKE": {
+     "legacy": [],
+     "requires": [],
+     "enhances": [
+      {
+       "name": "ACME_SOLID",
+       "version": "1.0"
+      }
+     ],
+     "features": {
+      "ACME_BAKE.SOLID": [
+       "ACME_SOLID"
+      ]
+     }
+    }
+   },
+   "runtime": {},
+   "document": {
+    "extensionsRequired": [
+     {
+      "name": "ACME_BAKE",
+      "version": "1.0"
+     }
+    ]
+   },
+   "expect": {
+    "refused": true,
+    "missing": [
+     "ACME_BAKE"
+    ],
+    "extensions": {
+     "ACME_BAKE": {
+      "supported": false,
+      "required": true,
+      "features": []
+     }
+    }
+   }
+  }
+ ]
+}

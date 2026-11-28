@@ -1,0 +1,22 @@
+{
+ "about": "Two halves in a flex column, each as tall as half.",
+ "widget": {
+  "size": [
+   44,
+   44
+  ],
+  "layout": {
+   "dir": "column"
+  },
+  "children": [
+   {
+    "use": "half",
+    "basis": 22
+   },
+   {
+    "use": "half",
+    "basis": 22
+   }
+  ]
+ }
+}

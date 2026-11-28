@@ -1,0 +1,892 @@
+{
+ "section": "values",
+ "about": "A property's value: a value, a reference to a design token, or a formula - a CSS function (calc, min, max, clamp, color-mix, oklch, oklab, rgb) over values and references - evaluated as the Formulas section of the Styles and design tokens chapter defines.",
+ "cases": [
+  {
+   "name": "arithmetic over a size",
+   "kind": "value",
+   "tokens": {
+    "color.accent": "#67f2ff",
+    "color.ink": "#1d1730",
+    "size.arc": 3.6,
+    "size.base": 4,
+    "color.deep": "color-mix(in oklab, {color.accent} 50%, black)",
+    "color.half": "#67f2ff80"
+   },
+   "value": "calc({size.arc} * 1.5)",
+   "kindOf": "formula",
+   "references": [
+    "size.arc"
+   ],
+   "expect": 5.4
+  },
+  {
+   "name": "precedence and parentheses",
+   "kind": "value",
+   "tokens": {
+    "color.accent": "#67f2ff",
+    "color.ink": "#1d1730",
+    "size.arc": 3.6,
+    "size.base": 4,
+    "color.deep": "color-mix(in oklab, {color.accent} 50%, black)",
+    "color.half": "#67f2ff80"
+   },
+   "value": "calc(({size.base} + 2) * 3 - 4 / 2)",
+   "kindOf": "formula",
+   "references": [
+    "size.base"
+   ],
+   "expect": 16
+  },
+  {
+   "name": "a negative term",
+   "kind": "value",
+   "tokens": {
+    "color.accent": "#67f2ff",
+    "color.ink": "#1d1730",
+    "size.arc": 3.6,
+    "size.base": 4,
+    "color.deep": "color-mix(in oklab, {color.accent} 50%, black)",
+    "color.half": "#67f2ff80"
+   },
+   "value": "calc(-{size.base} + 10)",
+   "kindOf": "formula",
+   "references": [
+    "size.base"
+   ],
+   "expect": 6
+  },
+  {
+   "name": "the least",
+   "kind": "value",
+   "tokens": {
+    "color.accent": "#67f2ff",
+    "color.ink": "#1d1730",
+    "size.arc": 3.6,
+    "size.base": 4,
+    "color.deep": "color-mix(in oklab, {color.accent} 50%, black)",
+    "color.half": "#67f2ff80"
+   },
+   "value": "min(2, {size.arc}, 9)",
+   "kindOf": "formula",
+   "references": [
+    "size.arc"
+   ],
+   "expect": 2
+  },
+  {
+   "name": "the most",
+   "kind": "value",
+   "tokens": {
+    "color.accent": "#67f2ff",
+    "color.ink": "#1d1730",
+    "size.arc": 3.6,
+    "size.base": 4,
+    "color.deep": "color-mix(in oklab, {color.accent} 50%, black)",
+    "color.half": "#67f2ff80"
+   },
+   "value": "max(2, {size.arc})",
+   "kindOf": "formula",
+   "references": [
+    "size.arc"
+   ],
+   "expect": 3.6
+  },
+  {
+   "name": "held between",
+   "kind": "value",
+   "tokens": {
+    "color.accent": "#67f2ff",
+    "color.ink": "#1d1730",
+    "size.arc": 3.6,
+    "size.base": 4,
+    "color.deep": "color-mix(in oklab, {color.accent} 50%, black)",
+    "color.half": "#67f2ff80"
+   },
+   "value": "clamp(1, {size.base} * 2, 5)",
+   "kindOf": "formula",
+   "references": [
+    "size.base"
+   ],
+   "expect": 5
+  },
+  {
+   "name": "a token mixed with white in OKLab",
+   "kind": "value",
+   "tokens": {
+    "color.accent": "#67f2ff",
+    "color.ink": "#1d1730",
+    "size.arc": 3.6,
+    "size.base": 4,
+    "color.deep": "color-mix(in oklab, {color.accent} 50%, black)",
+    "color.half": "#67f2ff80"
+   },
+   "value": "color-mix(in oklab, {color.accent} 70%, white)",
+   "kindOf": "formula",
+   "references": [
+    "color.accent"
+   ],
+   "expect": "#a0f7ff"
+  },
+  {
+   "name": "even, in sRGB",
+   "kind": "value",
+   "tokens": {
+    "color.accent": "#67f2ff",
+    "color.ink": "#1d1730",
+    "size.arc": 3.6,
+    "size.base": 4,
+    "color.deep": "color-mix(in oklab, {color.accent} 50%, black)",
+    "color.half": "#67f2ff80"
+   },
+   "value": "color-mix(in srgb, #ff0000, #0000ff)",
+   "kindOf": "formula",
+   "references": [],
+   "expect": "#800080"
+  },
+  {
+   "name": "one share given: the other the rest",
+   "kind": "value",
+   "tokens": {
+    "color.accent": "#67f2ff",
+    "color.ink": "#1d1730",
+    "size.arc": 3.6,
+    "size.base": 4,
+    "color.deep": "color-mix(in oklab, {color.accent} 50%, black)",
+    "color.half": "#67f2ff80"
+   },
+   "value": "color-mix(in oklab, {color.accent} 20%, {color.ink})",
+   "kindOf": "formula",
+   "references": [
+    "color.accent",
+    "color.ink"
+   ],
+   "expect": "#2f3d55"
+  },
+  {
+   "name": "round the hue the shorter way, in OKLCH",
+   "kind": "value",
+   "tokens": {
+    "color.accent": "#67f2ff",
+    "color.ink": "#1d1730",
+    "size.arc": 3.6,
+    "size.base": 4,
+    "color.deep": "color-mix(in oklab, {color.accent} 50%, black)",
+    "color.half": "#67f2ff80"
+   },
+   "value": "color-mix(in oklch, red, blue)",
+   "kindOf": "formula",
+   "references": [],
+   "expect": "#ba00c2"
+  },
+  {
+   "name": "alpha mixed too: premultiplied, as CSS Color 5 mixes",
+   "kind": "value",
+   "tokens": {
+    "color.accent": "#67f2ff",
+    "color.ink": "#1d1730",
+    "size.arc": 3.6,
+    "size.base": 4,
+    "color.deep": "color-mix(in oklab, {color.accent} 50%, black)",
+    "color.half": "#67f2ff80"
+   },
+   "value": "color-mix(in srgb, {color.half}, black)",
+   "kindOf": "formula",
+   "references": [
+    "color.half"
+   ],
+   "expect": "#225155c0"
+  },
+  {
+   "name": "a formula over a formula",
+   "kind": "value",
+   "tokens": {
+    "color.accent": "#67f2ff",
+    "color.ink": "#1d1730",
+    "size.arc": 3.6,
+    "size.base": 4,
+    "color.deep": "color-mix(in oklab, {color.accent} 50%, black)",
+    "color.half": "#67f2ff80"
+   },
+   "value": "color-mix(in oklab, {color.deep} 50%, white)",
+   "kindOf": "formula",
+   "references": [
+    "color.deep"
+   ],
+   "expect": "#90acae"
+  },
+  {
+   "name": "a colour as OKLCH",
+   "kind": "value",
+   "tokens": {
+    "color.accent": "#67f2ff",
+    "color.ink": "#1d1730",
+    "size.arc": 3.6,
+    "size.base": 4,
+    "color.deep": "color-mix(in oklab, {color.accent} 50%, black)",
+    "color.half": "#67f2ff80"
+   },
+   "value": "oklch(0.7 0.15 250)",
+   "kindOf": "formula",
+   "references": [],
+   "expect": "#4ba3f7"
+  },
+  {
+   "name": "lighter, relative to a token",
+   "kind": "value",
+   "tokens": {
+    "color.accent": "#67f2ff",
+    "color.ink": "#1d1730",
+    "size.arc": 3.6,
+    "size.base": 4,
+    "color.deep": "color-mix(in oklab, {color.accent} 50%, black)",
+    "color.half": "#67f2ff80"
+   },
+   "value": "oklch(from {color.accent} calc(l + 0.1) c h)",
+   "kindOf": "formula",
+   "references": [
+    "color.accent"
+   ],
+   "expect": "#8cffff"
+  },
+  {
+   "name": "the opposite hue",
+   "kind": "value",
+   "tokens": {
+    "color.accent": "#67f2ff",
+    "color.ink": "#1d1730",
+    "size.arc": 3.6,
+    "size.base": 4,
+    "color.deep": "color-mix(in oklab, {color.accent} 50%, black)",
+    "color.half": "#67f2ff80"
+   },
+   "value": "oklch(from {color.accent} l c calc(h + 180))",
+   "kindOf": "formula",
+   "references": [
+    "color.accent"
+   ],
+   "expect": "#ffbbb4"
+  },
+  {
+   "name": "less chroma, darker",
+   "kind": "value",
+   "tokens": {
+    "color.accent": "#67f2ff",
+    "color.ink": "#1d1730",
+    "size.arc": 3.6,
+    "size.base": 4,
+    "color.deep": "color-mix(in oklab, {color.accent} 50%, black)",
+    "color.half": "#67f2ff80"
+   },
+   "value": "oklch(from {color.accent} calc(l - 0.2) calc(c * 0.5) h)",
+   "kindOf": "formula",
+   "references": [
+    "color.accent"
+   ],
+   "expect": "#6da7ac"
+  },
+  {
+   "name": "half transparent",
+   "kind": "value",
+   "tokens": {
+    "color.accent": "#67f2ff",
+    "color.ink": "#1d1730",
+    "size.arc": 3.6,
+    "size.base": 4,
+    "color.deep": "color-mix(in oklab, {color.accent} 50%, black)",
+    "color.half": "#67f2ff80"
+   },
+   "value": "oklch(from {color.accent} l c h / 0.5)",
+   "kindOf": "formula",
+   "references": [
+    "color.accent"
+   ],
+   "expect": "#67f2ff80"
+  },
+  {
+   "name": "sRGB channels with an alpha",
+   "kind": "value",
+   "tokens": {
+    "color.accent": "#67f2ff",
+    "color.ink": "#1d1730",
+    "size.arc": 3.6,
+    "size.base": 4,
+    "color.deep": "color-mix(in oklab, {color.accent} 50%, black)",
+    "color.half": "#67f2ff80"
+   },
+   "value": "rgb(255 0 0 / 50%)",
+   "kindOf": "formula",
+   "references": [],
+   "expect": "#ff000080"
+  },
+  {
+   "name": "sRGB with commas",
+   "kind": "value",
+   "tokens": {
+    "color.accent": "#67f2ff",
+    "color.ink": "#1d1730",
+    "size.arc": 3.6,
+    "size.base": 4,
+    "color.deep": "color-mix(in oklab, {color.accent} 50%, black)",
+    "color.half": "#67f2ff80"
+   },
+   "value": "rgb(255, 128, 0)",
+   "kindOf": "formula",
+   "references": [],
+   "expect": "#ff8000"
+  },
+  {
+   "name": "a token there is none of: no value",
+   "kind": "value",
+   "tokens": {
+    "color.accent": "#67f2ff",
+    "color.ink": "#1d1730",
+    "size.arc": 3.6,
+    "size.base": 4,
+    "color.deep": "color-mix(in oklab, {color.accent} 50%, black)",
+    "color.half": "#67f2ff80"
+   },
+   "value": "calc({size.none} + 1)",
+   "kindOf": "formula",
+   "references": [
+    "size.none"
+   ],
+   "expect": null
+  },
+  {
+   "name": "a function these values do not take: no value",
+   "kind": "value",
+   "tokens": {
+    "color.accent": "#67f2ff",
+    "color.ink": "#1d1730",
+    "size.arc": 3.6,
+    "size.base": 4,
+    "color.deep": "color-mix(in oklab, {color.accent} 50%, black)",
+    "color.half": "#67f2ff80"
+   },
+   "value": "hsl(10 50% 50%)",
+   "kindOf": "value",
+   "references": [],
+   "expect": null
+  },
+  {
+   "name": "a whole reference",
+   "kind": "value",
+   "tokens": {
+    "color.accent": "#67f2ff",
+    "color.ink": "#1d1730",
+    "size.arc": 3.6,
+    "size.base": 4,
+    "color.deep": "color-mix(in oklab, {color.accent} 50%, black)",
+    "color.half": "#67f2ff80"
+   },
+   "value": "{color.accent}",
+   "kindOf": "reference",
+   "references": [
+    "color.accent"
+   ],
+   "expect": null
+  },
+  {
+   "name": "a plain value",
+   "kind": "value",
+   "tokens": {
+    "color.accent": "#67f2ff",
+    "color.ink": "#1d1730",
+    "size.arc": 3.6,
+    "size.base": 4,
+    "color.deep": "color-mix(in oklab, {color.accent} 50%, black)",
+    "color.half": "#67f2ff80"
+   },
+   "value": "#67f2ff",
+   "kindOf": "value",
+   "references": [],
+   "expect": null
+  },
+  {
+   "name": "a number",
+   "kind": "value",
+   "tokens": {
+    "color.accent": "#67f2ff",
+    "color.ink": "#1d1730",
+    "size.arc": 3.6,
+    "size.base": 4,
+    "color.deep": "color-mix(in oklab, {color.accent} 50%, black)",
+    "color.half": "#67f2ff80"
+   },
+   "value": 3.6,
+   "kindOf": "value",
+   "references": [],
+   "expect": null
+  },
+  {
+   "name": "an expression is not a formula",
+   "kind": "value",
+   "tokens": {
+    "color.accent": "#67f2ff",
+    "color.ink": "#1d1730",
+    "size.arc": 3.6,
+    "size.base": 4,
+    "color.deep": "color-mix(in oklab, {color.accent} 50%, black)",
+    "color.half": "#67f2ff80"
+   },
+   "value": "s.on ? 1 : 0",
+   "kindOf": "value",
+   "references": [],
+   "expect": null
+  },
+  {
+   "name": "a token that is a formula over another",
+   "kind": "tokens",
+   "tokens": [
+    {
+     "color": {
+      "accent": {
+       "$value": "#67f2ff"
+      },
+      "soft": {
+       "$value": "color-mix(in oklab, {color.accent} 60%, white)"
+      },
+      "softer": {
+       "$value": "oklch(from {color.soft} calc(l + 0.05) c h)"
+      },
+      "broken": {
+       "$value": "calc({size.none} * 2)"
+      }
+     },
+     "size": {
+      "arc": {
+       "$value": 3.6
+      },
+      "wide": {
+       "$value": "calc({size.arc} * 2)"
+      }
+     }
+    }
+   ],
+   "value": {
+    "fill": "{color.soft}",
+    "width": "{size.wide}"
+   },
+   "expect": {
+    "fill": "#aff8ff",
+    "width": 7.2
+   }
+  },
+  {
+   "name": "a formula over a formula, through a reference",
+   "kind": "tokens",
+   "tokens": [
+    {
+     "color": {
+      "accent": {
+       "$value": "#67f2ff"
+      },
+      "soft": {
+       "$value": "color-mix(in oklab, {color.accent} 60%, white)"
+      },
+      "softer": {
+       "$value": "oklch(from {color.soft} calc(l + 0.05) c h)"
+      },
+      "broken": {
+       "$value": "calc({size.none} * 2)"
+      }
+     },
+     "size": {
+      "arc": {
+       "$value": 3.6
+      },
+      "wide": {
+       "$value": "calc({size.arc} * 2)"
+      }
+     }
+    }
+   ],
+   "value": {
+    "fill": "{color.softer}"
+   },
+   "expect": {
+    "fill": "#bfffff"
+   }
+  },
+  {
+   "name": "a property that is a formula over tokens",
+   "kind": "tokens",
+   "tokens": [
+    {
+     "color": {
+      "accent": {
+       "$value": "#67f2ff"
+      },
+      "soft": {
+       "$value": "color-mix(in oklab, {color.accent} 60%, white)"
+      },
+      "softer": {
+       "$value": "oklch(from {color.soft} calc(l + 0.05) c h)"
+      },
+      "broken": {
+       "$value": "calc({size.none} * 2)"
+      }
+     },
+     "size": {
+      "arc": {
+       "$value": 3.6
+      },
+      "wide": {
+       "$value": "calc({size.arc} * 2)"
+      }
+     }
+    }
+   ],
+   "value": {
+    "fill": "color-mix(in srgb, {color.accent}, black)"
+   },
+   "expect": {
+    "fill": "#347980"
+   }
+  },
+  {
+   "name": "a formula reading a token there is none of: left out",
+   "kind": "tokens",
+   "tokens": [
+    {
+     "color": {
+      "accent": {
+       "$value": "#67f2ff"
+      },
+      "soft": {
+       "$value": "color-mix(in oklab, {color.accent} 60%, white)"
+      },
+      "softer": {
+       "$value": "oklch(from {color.soft} calc(l + 0.05) c h)"
+      },
+      "broken": {
+       "$value": "calc({size.none} * 2)"
+      }
+     },
+     "size": {
+      "arc": {
+       "$value": 3.6
+      },
+      "wide": {
+       "$value": "calc({size.arc} * 2)"
+      }
+     }
+    }
+   ],
+   "value": {
+    "fill": "{color.broken}",
+    "w": 1
+   },
+   "expect": {
+    "w": 1
+   }
+  },
+  {
+   "name": "clamp: a minimum past the maximum wins",
+   "kind": "value",
+   "tokens": {
+    "color.accent": "#67f2ff",
+    "color.ink": "#1d1730",
+    "size.arc": 3.6,
+    "size.base": 4,
+    "color.deep": "color-mix(in oklab, {color.accent} 50%, black)",
+    "color.half": "#67f2ff80"
+   },
+   "value": "clamp(5, 1, 3)",
+   "kindOf": "formula",
+   "references": [],
+   "expect": 5
+  },
+  {
+   "name": "a length's unit is dropped",
+   "kind": "value",
+   "tokens": {
+    "color.accent": "#67f2ff",
+    "color.ink": "#1d1730",
+    "size.arc": 3.6,
+    "size.base": 4,
+    "color.deep": "color-mix(in oklab, {color.accent} 50%, black)",
+    "color.half": "#67f2ff80"
+   },
+   "value": "calc(4px * 2)",
+   "kindOf": "formula",
+   "references": [],
+   "expect": 8
+  },
+  {
+   "name": "a percentage is its number",
+   "kind": "value",
+   "tokens": {
+    "color.accent": "#67f2ff",
+    "color.ink": "#1d1730",
+    "size.arc": 3.6,
+    "size.base": 4,
+    "color.deep": "color-mix(in oklab, {color.accent} 50%, black)",
+    "color.half": "#67f2ff80"
+   },
+   "value": "calc(50% + 1)",
+   "kindOf": "formula",
+   "references": [],
+   "expect": 51
+  },
+  {
+   "name": "a short hex colour",
+   "kind": "value",
+   "tokens": {
+    "color.accent": "#67f2ff",
+    "color.ink": "#1d1730",
+    "size.arc": 3.6,
+    "size.base": 4,
+    "color.deep": "color-mix(in oklab, {color.accent} 50%, black)",
+    "color.half": "#67f2ff80"
+   },
+   "value": "color-mix(in srgb, #f00, #00f)",
+   "kindOf": "formula",
+   "references": [],
+   "expect": "#800080"
+  },
+  {
+   "name": "OKLab channels, a negative one",
+   "kind": "value",
+   "tokens": {
+    "color.accent": "#67f2ff",
+    "color.ink": "#1d1730",
+    "size.arc": 3.6,
+    "size.base": 4,
+    "color.deep": "color-mix(in oklab, {color.accent} 50%, black)",
+    "color.half": "#67f2ff80"
+   },
+   "value": "oklab(0.5 0.1 -0.1)",
+   "kindOf": "formula",
+   "references": [],
+   "expect": "#81459a"
+  },
+  {
+   "name": "a lightness written as a percentage",
+   "kind": "value",
+   "tokens": {
+    "color.accent": "#67f2ff",
+    "color.ink": "#1d1730",
+    "size.arc": 3.6,
+    "size.base": 4,
+    "color.deep": "color-mix(in oklab, {color.accent} 50%, black)",
+    "color.half": "#67f2ff80"
+   },
+   "value": "oklch(70% 0.15 250)",
+   "kindOf": "formula",
+   "references": [],
+   "expect": "#4ba3f7"
+  },
+  {
+   "name": "relative sRGB: a channel replaced",
+   "kind": "value",
+   "tokens": {
+    "color.accent": "#67f2ff",
+    "color.ink": "#1d1730",
+    "size.arc": 3.6,
+    "size.base": 4,
+    "color.deep": "color-mix(in oklab, {color.accent} 50%, black)",
+    "color.half": "#67f2ff80"
+   },
+   "value": "rgb(from {color.accent} r g 0)",
+   "kindOf": "formula",
+   "references": [
+    "color.accent"
+   ],
+   "expect": "#67f200"
+  },
+  {
+   "name": "rgba with commas and an alpha",
+   "kind": "value",
+   "tokens": {
+    "color.accent": "#67f2ff",
+    "color.ink": "#1d1730",
+    "size.arc": 3.6,
+    "size.base": 4,
+    "color.deep": "color-mix(in oklab, {color.accent} 50%, black)",
+    "color.half": "#67f2ff80"
+   },
+   "value": "rgba(255, 0, 0, 0.25)",
+   "kindOf": "formula",
+   "references": [],
+   "expect": "#ff000040"
+  },
+  {
+   "name": "a colour space color-mix does not take: no value",
+   "kind": "value",
+   "tokens": {
+    "color.accent": "#67f2ff",
+    "color.ink": "#1d1730",
+    "size.arc": 3.6,
+    "size.base": 4,
+    "color.deep": "color-mix(in oklab, {color.accent} 50%, black)",
+    "color.half": "#67f2ff80"
+   },
+   "value": "color-mix(in hsl, red, blue)",
+   "kindOf": "formula",
+   "references": [],
+   "expect": null
+  },
+  {
+   "name": "a colour where a number belongs: no value",
+   "kind": "value",
+   "tokens": {
+    "color.accent": "#67f2ff",
+    "color.ink": "#1d1730",
+    "size.arc": 3.6,
+    "size.base": 4,
+    "color.deep": "color-mix(in oklab, {color.accent} 50%, black)",
+    "color.half": "#67f2ff80"
+   },
+   "value": "min(1, red)",
+   "kindOf": "formula",
+   "references": [],
+   "expect": null
+  },
+  {
+   "name": "more after the closing parenthesis: no value",
+   "kind": "value",
+   "tokens": {
+    "color.accent": "#67f2ff",
+    "color.ink": "#1d1730",
+    "size.arc": 3.6,
+    "size.base": 4,
+    "color.deep": "color-mix(in oklab, {color.accent} 50%, black)",
+    "color.half": "#67f2ff80"
+   },
+   "value": "calc(1) calc(2)",
+   "kindOf": "formula",
+   "references": [],
+   "expect": null
+  },
+  {
+   "name": "a transparent colour lends no colour to a mix",
+   "kind": "value",
+   "tokens": {
+    "color.accent": "#67f2ff",
+    "color.ink": "#1d1730",
+    "size.arc": 3.6,
+    "size.base": 4,
+    "color.deep": "color-mix(in oklab, {color.accent} 50%, black)",
+    "color.half": "#67f2ff80"
+   },
+   "value": "color-mix(in srgb, transparent, white)",
+   "kindOf": "formula",
+   "references": [],
+   "expect": "#ffffff80"
+  },
+  {
+   "name": "shares under 100%: the alpha lowered by their sum",
+   "kind": "value",
+   "tokens": {
+    "color.accent": "#67f2ff",
+    "color.ink": "#1d1730",
+    "size.arc": 3.6,
+    "size.base": 4,
+    "color.deep": "color-mix(in oklab, {color.accent} 50%, black)",
+    "color.half": "#67f2ff80"
+   },
+   "value": "color-mix(in srgb, red 30%, blue 30%)",
+   "kindOf": "formula",
+   "references": [],
+   "expect": "#80008099"
+  },
+  {
+   "name": "a share over 100%: no value",
+   "kind": "value",
+   "tokens": {
+    "color.accent": "#67f2ff",
+    "color.ink": "#1d1730",
+    "size.arc": 3.6,
+    "size.base": 4,
+    "color.deep": "color-mix(in oklab, {color.accent} 50%, black)",
+    "color.half": "#67f2ff80"
+   },
+   "value": "color-mix(in srgb, red 150%, blue 50%)",
+   "kindOf": "formula",
+   "references": [],
+   "expect": null
+  },
+  {
+   "name": "shares that add up to more than 100: in proportion",
+   "kind": "value",
+   "tokens": {
+    "color.accent": "#67f2ff",
+    "color.ink": "#1d1730",
+    "size.arc": 3.6,
+    "size.base": 4,
+    "color.deep": "color-mix(in oklab, {color.accent} 50%, black)",
+    "color.half": "#67f2ff80"
+   },
+   "value": "color-mix(in srgb, red 60%, blue 60%)",
+   "kindOf": "formula",
+   "references": [],
+   "expect": "#800080"
+  },
+  {
+   "name": "shares that add up to nothing: no value",
+   "kind": "value",
+   "tokens": {
+    "color.accent": "#67f2ff",
+    "color.ink": "#1d1730",
+    "size.arc": 3.6,
+    "size.base": 4,
+    "color.deep": "color-mix(in oklab, {color.accent} 50%, black)",
+    "color.half": "#67f2ff80"
+   },
+   "value": "color-mix(in srgb, red 0%, blue 0%)",
+   "kindOf": "formula",
+   "references": [],
+   "expect": null
+  },
+  {
+   "name": "rgb() inside color-mix(): its own arguments, by spaces",
+   "kind": "value",
+   "tokens": {
+    "color.accent": "#67f2ff",
+    "color.ink": "#1d1730",
+    "size.arc": 3.6,
+    "size.base": 4,
+    "color.deep": "color-mix(in oklab, {color.accent} 50%, black)",
+    "color.half": "#67f2ff80"
+   },
+   "value": "color-mix(in srgb, rgb(255 0 0), blue)",
+   "kindOf": "formula",
+   "references": [],
+   "expect": "#800080"
+  },
+  {
+   "name": "rgb() by commas inside color-mix()",
+   "kind": "value",
+   "tokens": {
+    "color.accent": "#67f2ff",
+    "color.ink": "#1d1730",
+    "size.arc": 3.6,
+    "size.base": 4,
+    "color.deep": "color-mix(in oklab, {color.accent} 50%, black)",
+    "color.half": "#67f2ff80"
+   },
+   "value": "color-mix(in srgb, rgb(255, 0, 0), blue)",
+   "kindOf": "formula",
+   "references": [],
+   "expect": "#800080"
+  },
+  {
+   "name": "rgb() with two channels: no value",
+   "kind": "value",
+   "tokens": {
+    "color.accent": "#67f2ff",
+    "color.ink": "#1d1730",
+    "size.arc": 3.6,
+    "size.base": 4,
+    "color.deep": "color-mix(in oklab, {color.accent} 50%, black)",
+    "color.half": "#67f2ff80"
+   },
+   "value": "rgb(1, 2)",
+   "kindOf": "formula",
+   "references": [],
+   "expect": null
+  }
+ ]
+}

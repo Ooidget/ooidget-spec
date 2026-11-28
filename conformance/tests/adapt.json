@@ -1,0 +1,670 @@
+{
+ "section": "layout",
+ "about": "Adapting to the container: the scale factor and the layout size from minSize, maxSize and scaling; and flex items collapsing by priority when even their minimums do not fit.",
+ "cases": [
+  {
+   "name": "no scaling: the layout is the area",
+   "kind": "fit",
+   "widget": {
+    "size": [
+     100,
+     100
+    ]
+   },
+   "area": [
+    640,
+    480
+   ],
+   "expect": {
+    "w": 640,
+    "h": 480,
+    "scale": 1
+   }
+  },
+  {
+   "name": "scaling: everything grows together, the layout stays the design size",
+   "kind": "fit",
+   "widget": {
+    "size": [
+     1000,
+     500
+    ],
+    "scaling": {
+     "min": 0.5,
+     "max": 2
+    }
+   },
+   "area": [
+    2000,
+    1000
+   ],
+   "expect": {
+    "w": 1000,
+    "h": 500,
+    "scale": 2
+   }
+  },
+  {
+   "name": "scaling by the geometric mean; the rest reflows",
+   "kind": "fit",
+   "widget": {
+    "size": [
+     1000,
+     500
+    ],
+    "scaling": {
+     "min": 0.5,
+     "max": 2
+    }
+   },
+   "area": [
+    500,
+    500
+   ],
+   "expect": {
+    "w": 707,
+    "h": 707,
+    "scale": 0.7071067811865476
+   }
+  },
+  {
+   "name": "held at maxSize, shown at the factor's maximum",
+   "kind": "fit",
+   "widget": {
+    "size": [
+     1000,
+     500
+    ],
+    "maxSize": [
+     1200,
+     600
+    ],
+    "scaling": {
+     "min": 0.5,
+     "max": 2
+    }
+   },
+   "area": [
+    3000,
+    1000
+   ],
+   "expect": {
+    "w": 1200,
+    "h": 500,
+    "scale": 2
+   }
+  },
+  {
+   "name": "held at minSize in too small an area: scaled down whole",
+   "kind": "fit",
+   "widget": {
+    "size": [
+     1000,
+     500
+    ],
+    "minSize": [
+     800,
+     400
+    ],
+    "scaling": {
+     "min": 0.5,
+     "max": 2
+    }
+   },
+   "area": [
+    300,
+    300
+   ],
+   "expect": {
+    "w": 800,
+    "h": 600,
+    "scale": 0.375
+   }
+  },
+  {
+   "name": "aspect: too tall an area, the height cut back to the narrowest proportion",
+   "kind": "fit",
+   "widget": {
+    "size": [
+     1000,
+     500
+    ],
+    "aspect": {
+     "min": 1.5,
+     "max": 3
+    }
+   },
+   "area": [
+    600,
+    800
+   ],
+   "expect": {
+    "w": 600,
+    "h": 400,
+    "scale": 1
+   }
+  },
+  {
+   "name": "aspect: too wide an area, the width cut back",
+   "kind": "fit",
+   "widget": {
+    "size": [
+     1000,
+     500
+    ],
+    "aspect": {
+     "min": 1.5,
+     "max": 3
+    }
+   },
+   "area": [
+    1600,
+    400
+   ],
+   "expect": {
+    "w": 1200,
+    "h": 400,
+    "scale": 1
+   }
+  },
+  {
+   "name": "a collapsing item gives up what does not fit, drawn scaled about its slot's centre",
+   "kind": "flex",
+   "layout": {
+    "dir": "row"
+   },
+   "size": [
+    100,
+    10
+   ],
+   "items": [
+    {
+     "size": [
+      60,
+      10
+     ]
+    },
+    {
+     "size": [
+      30,
+      10
+     ],
+     "importance": 0,
+     "minScale": 0
+    },
+    {
+     "size": [
+      30,
+      10
+     ],
+     "importance": 1,
+     "minScale": 0
+    }
+   ],
+   "expect": [
+    [
+     0,
+     0,
+     60,
+     10
+    ],
+    [
+     60,
+     3.3333333333333335,
+     10,
+     3.3333333333333335
+    ],
+    [
+     70,
+     0,
+     30,
+     10
+    ]
+   ],
+   "fade": [
+    1,
+    0.3333333333333333,
+    1
+   ]
+  },
+  {
+   "name": "the least important first, its gap going with it",
+   "kind": "flex",
+   "layout": {
+    "dir": "row",
+    "gap": 10
+   },
+   "size": [
+    100,
+    10
+   ],
+   "items": [
+    {
+     "size": [
+      40,
+      10
+     ]
+    },
+    {
+     "size": [
+      40,
+      10
+     ],
+     "importance": 1,
+     "minScale": 0
+    },
+    {
+     "size": [
+      40,
+      10
+     ],
+     "importance": 0,
+     "minScale": 0
+    }
+   ],
+   "expect": [
+    [
+     0,
+     0,
+     40,
+     10
+    ],
+    [
+     50,
+     0,
+     40,
+     10
+    ],
+    [
+     92,
+     4,
+     8,
+     2
+    ]
+   ],
+   "fade": [
+    1,
+    1,
+    0.2
+   ]
+  },
+  {
+   "name": "fully collapsed, then the next one starts",
+   "kind": "flex",
+   "layout": {
+    "dir": "column"
+   },
+   "size": [
+    10,
+    50
+   ],
+   "items": [
+    {
+     "size": [
+      10,
+      40
+     ]
+    },
+    {
+     "size": [
+      10,
+      20
+     ],
+     "importance": 0,
+     "minScale": 0
+    },
+    {
+     "size": [
+      10,
+      20
+     ],
+     "importance": 1,
+     "minScale": 0
+    }
+   ],
+   "expect": [
+    [
+     0,
+     0,
+     10,
+     40
+    ],
+    [
+     5,
+     40,
+     0,
+     0
+    ],
+    [
+     2.5,
+     40,
+     5,
+     10
+    ]
+   ],
+   "fade": [
+    1,
+    0,
+    0.5
+   ]
+  },
+  {
+   "name": "nothing collapses while everything fits",
+   "kind": "flex",
+   "layout": {
+    "dir": "row"
+   },
+   "size": [
+    100,
+    10
+   ],
+   "items": [
+    {
+     "size": [
+      40,
+      10
+     ]
+    },
+    {
+     "size": [
+      40,
+      10
+     ],
+     "importance": 0
+    }
+   ],
+   "expect": [
+    [
+     0,
+     0,
+     40,
+     10
+    ],
+    [
+     40,
+     0,
+     40,
+     10
+    ]
+   ],
+   "fade": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "shrink: smaller in the layout down to its minimum, then fading",
+   "kind": "flex",
+   "layout": {
+    "dir": "row"
+   },
+   "size": [
+    100,
+    10
+   ],
+   "items": [
+    {
+     "size": [
+      60,
+      10
+     ]
+    },
+    {
+     "size": [
+      60,
+      10
+     ],
+     "importance": 0,
+     "yield": "shrink",
+     "min": 30
+    }
+   ],
+   "expect": [
+    [
+     0,
+     0,
+     60,
+     10
+    ],
+    [
+     60,
+     0,
+     40,
+     10
+    ]
+   ],
+   "fade": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "shrink, then fade once at its minimum",
+   "kind": "flex",
+   "layout": {
+    "dir": "row"
+   },
+   "size": [
+    80,
+    10
+   ],
+   "items": [
+    {
+     "size": [
+      60,
+      10
+     ]
+    },
+    {
+     "size": [
+      60,
+      10
+     ],
+     "importance": 0,
+     "yield": "shrink",
+     "min": 40,
+     "minScale": 0
+    }
+   ],
+   "expect": [
+    [
+     0,
+     0,
+     60,
+     10
+    ],
+    [
+     60,
+     2.5,
+     20,
+     5
+    ]
+   ],
+   "fade": [
+    1,
+    0.5
+   ]
+  },
+  {
+   "name": "gone below its minScale: laid out again without it, the rest take its room and gap",
+   "kind": "flex",
+   "layout": {
+    "dir": "row",
+    "gap": 10
+   },
+   "size": [
+    100,
+    10
+   ],
+   "items": [
+    {
+     "size": [
+      40,
+      10
+     ],
+     "flex": 1
+    },
+    {
+     "size": [
+      40,
+      10
+     ],
+     "importance": 0
+    },
+    {
+     "size": [
+      40,
+      10
+     ]
+    }
+   ],
+   "expect": [
+    [
+     0,
+     0,
+     50,
+     10
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     60,
+     0,
+     40,
+     10
+    ]
+   ],
+   "fade": [
+    1,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "equal importance is one group: both fade together",
+   "kind": "flex",
+   "layout": {
+    "dir": "row"
+   },
+   "size": [
+    100,
+    10
+   ],
+   "items": [
+    {
+     "size": [
+      40,
+      10
+     ]
+    },
+    {
+     "size": [
+      40,
+      10
+     ],
+     "importance": 0,
+     "minScale": 0
+    },
+    {
+     "size": [
+      40,
+      10
+     ],
+     "importance": 0,
+     "minScale": 0
+    }
+   ],
+   "expect": [
+    [
+     0,
+     0,
+     40,
+     10
+    ],
+    [
+     40,
+     1.25,
+     30,
+     7.5
+    ],
+    [
+     70,
+     1.25,
+     30,
+     7.5
+    ]
+   ],
+   "fade": [
+    1,
+    0.75,
+    0.75
+   ]
+  },
+  {
+   "name": "a group shrinks in proportion before it gives way",
+   "kind": "flex",
+   "layout": {
+    "dir": "row"
+   },
+   "size": [
+    100,
+    10
+   ],
+   "items": [
+    {
+     "size": [
+      40,
+      10
+     ]
+    },
+    {
+     "size": [
+      40,
+      10
+     ],
+     "importance": 0,
+     "yield": "shrink",
+     "min": 20
+    },
+    {
+     "size": [
+      40,
+      10
+     ],
+     "importance": 0,
+     "yield": "shrink",
+     "min": 20
+    }
+   ],
+   "expect": [
+    [
+     0,
+     0,
+     40,
+     10
+    ],
+    [
+     40,
+     0,
+     30,
+     10
+    ],
+    [
+     70,
+     0,
+     30,
+     10
+    ]
+   ],
+   "fade": [
+    1,
+    1,
+    1
+   ]
+  }
+ ]
+}

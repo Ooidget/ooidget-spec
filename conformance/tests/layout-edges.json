@@ -1,0 +1,2598 @@
+{
+ "section": "layout",
+ "about": "Layout features the other files leave out, each answer as the Layout chapter's steps give it. Kept as data.",
+ "cases": [
+  {
+   "name": "no items",
+   "kind": "flex",
+   "layout": {
+    "dir": "row",
+    "gap": 4
+   },
+   "size": [
+    100,
+    40
+   ],
+   "items": [],
+   "expect": [],
+   "fade": []
+  },
+  {
+   "name": "a list of one, for padding: all four sides",
+   "kind": "flex",
+   "layout": {
+    "pad": [
+     6
+    ]
+   },
+   "size": [
+    100,
+    40
+   ],
+   "items": [
+    {
+     "size": [
+      20,
+      10
+     ]
+    }
+   ],
+   "expect": [
+    [
+     6,
+     6,
+     20,
+     28
+    ]
+   ],
+   "fade": [
+    1
+   ]
+  },
+  {
+   "name": "a list of three, for a margin: the first, on all four sides",
+   "kind": "flex",
+   "layout": {},
+   "size": [
+    100,
+    40
+   ],
+   "items": [
+    {
+     "size": [
+      20,
+      10
+     ],
+     "margin": [
+      3,
+      7,
+      9
+     ]
+    }
+   ],
+   "expect": [
+    [
+     3,
+     3,
+     20,
+     34
+    ]
+   ],
+   "fade": [
+    1
+   ]
+  },
+  {
+   "name": "a basis held by max before any growing",
+   "kind": "flex",
+   "layout": {},
+   "size": [
+    100,
+    20
+   ],
+   "items": [
+    {
+     "size": [
+      10,
+      10
+     ],
+     "basis": 70,
+     "max": 30
+    }
+   ],
+   "expect": [
+    [
+     0,
+     0,
+     30,
+     20
+    ]
+   ],
+   "fade": [
+    1
+   ]
+  },
+  {
+   "name": "a basis held by min",
+   "kind": "flex",
+   "layout": {},
+   "size": [
+    100,
+    20
+   ],
+   "items": [
+    {
+     "size": [
+      10,
+      10
+     ],
+     "basis": 5,
+     "min": 25
+    }
+   ],
+   "expect": [
+    [
+     0,
+     0,
+     25,
+     20
+    ]
+   ],
+   "fade": [
+    1
+   ]
+  },
+  {
+   "name": "growing: a minimum holds one, the rest shared again",
+   "kind": "flex",
+   "layout": {},
+   "size": [
+    100,
+    20
+   ],
+   "items": [
+    {
+     "size": [
+      0,
+      10
+     ],
+     "flex": 1,
+     "min": 80
+    },
+    {
+     "size": [
+      0,
+      10
+     ],
+     "flex": 3
+    }
+   ],
+   "expect": [
+    [
+     0,
+     0,
+     85,
+     20
+    ],
+    [
+     85,
+     0,
+     15,
+     20
+    ]
+   ],
+   "fade": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "justify with one item: space-between leaves it at the start",
+   "kind": "flex",
+   "layout": {
+    "justify": "space-between"
+   },
+   "size": [
+    100,
+    20
+   ],
+   "items": [
+    {
+     "size": [
+      20,
+      10
+     ]
+    }
+   ],
+   "expect": [
+    [
+     0,
+     0,
+     20,
+     20
+    ]
+   ],
+   "fade": [
+    1
+   ]
+  },
+  {
+   "name": "justify with one item: space-around centres it",
+   "kind": "flex",
+   "layout": {
+    "justify": "space-around"
+   },
+   "size": [
+    100,
+    20
+   ],
+   "items": [
+    {
+     "size": [
+      20,
+      10
+     ]
+    }
+   ],
+   "expect": [
+    [
+     40,
+     0,
+     20,
+     20
+    ]
+   ],
+   "fade": [
+    1
+   ]
+  },
+  {
+   "name": "justify with one item: space-evenly centres it",
+   "kind": "flex",
+   "layout": {
+    "justify": "space-evenly"
+   },
+   "size": [
+    100,
+    20
+   ],
+   "items": [
+    {
+     "size": [
+      20,
+      10
+     ]
+    }
+   ],
+   "expect": [
+    [
+     40,
+     0,
+     20,
+     20
+    ]
+   ],
+   "fade": [
+    1
+   ]
+  },
+  {
+   "name": "a ratio takes its size from the cross size in a column",
+   "kind": "flex",
+   "layout": {
+    "dir": "column"
+   },
+   "size": [
+    40,
+    200
+   ],
+   "items": [
+    {
+     "size": [
+      10,
+      10
+     ],
+     "aspect": 2
+    },
+    {
+     "size": [
+      10,
+      10
+     ],
+     "aspect": 0.5
+    }
+   ],
+   "expect": [
+    [
+     0,
+     0,
+     40,
+     20
+    ],
+    [
+     0,
+     20,
+     40,
+     80
+    ]
+   ],
+   "fade": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "a ratio stops an item growing",
+   "kind": "flex",
+   "layout": {},
+   "size": [
+    200,
+    20
+   ],
+   "items": [
+    {
+     "size": [
+      10,
+      10
+     ],
+     "aspect": 1,
+     "flex": 1
+    },
+    {
+     "size": [
+      10,
+      10
+     ],
+     "flex": 1
+    }
+   ],
+   "expect": [
+    [
+     0,
+     0,
+     20,
+     20
+    ],
+    [
+     20,
+     0,
+     180,
+     20
+    ]
+   ],
+   "fade": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "a ratio and a range are not read when wrapping",
+   "kind": "flex",
+   "layout": {
+    "wrap": true
+   },
+   "size": [
+    100,
+    40
+   ],
+   "items": [
+    {
+     "size": [
+      10,
+      10
+     ],
+     "aspect": 3
+    },
+    {
+     "size": [
+      10,
+      10
+     ],
+     "aspect": {
+      "min": 4
+     }
+    }
+   ],
+   "expect": [
+    [
+     0,
+     0,
+     10,
+     10
+    ],
+    [
+     10,
+     0,
+     10,
+     10
+    ]
+   ],
+   "fade": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "a range: a minimum raises a row's width",
+   "kind": "flex",
+   "layout": {},
+   "size": [
+    100,
+    20
+   ],
+   "items": [
+    {
+     "size": [
+      10,
+      10
+     ],
+     "aspect": {
+      "min": 2
+     }
+    }
+   ],
+   "expect": [
+    [
+     0,
+     0,
+     40,
+     20
+    ]
+   ],
+   "fade": [
+    1
+   ]
+  },
+  {
+   "name": "a range: a maximum holds a growing row item",
+   "kind": "flex",
+   "layout": {},
+   "size": [
+    200,
+    20
+   ],
+   "items": [
+    {
+     "size": [
+      10,
+      10
+     ],
+     "flex": 1,
+     "aspect": {
+      "max": 3
+     }
+    },
+    {
+     "size": [
+      10,
+      10
+     ],
+     "flex": 1
+    }
+   ],
+   "expect": [
+    [
+     0,
+     0,
+     60,
+     20
+    ],
+    [
+     60,
+     0,
+     140,
+     20
+    ]
+   ],
+   "fade": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "a range in a column: a minimum is a limit on the height",
+   "kind": "flex",
+   "layout": {
+    "dir": "column"
+   },
+   "size": [
+    40,
+    200
+   ],
+   "items": [
+    {
+     "size": [
+      10,
+      100
+     ],
+     "aspect": {
+      "min": 2
+     }
+    }
+   ],
+   "expect": [
+    [
+     0,
+     0,
+     40,
+     20
+    ]
+   ],
+   "fade": [
+    1
+   ]
+  },
+  {
+   "name": "a range whose minimum passes a maximum: the maximum holds",
+   "kind": "flex",
+   "layout": {},
+   "size": [
+    100,
+    20
+   ],
+   "items": [
+    {
+     "size": [
+      10,
+      10
+     ],
+     "max": 15,
+     "aspect": {
+      "min": 2
+     }
+    }
+   ],
+   "expect": [
+    [
+     0,
+     0,
+     15,
+     20
+    ]
+   ],
+   "fade": [
+    1
+   ]
+  },
+  {
+   "name": "wrapping: a line's cross size is its tallest item with margins",
+   "kind": "flex",
+   "layout": {
+    "wrap": true,
+    "gap": [
+     3,
+     2
+    ]
+   },
+   "size": [
+    50,
+    100
+   ],
+   "items": [
+    {
+     "size": [
+      30,
+      10
+     ],
+     "margin": [
+      1,
+      0
+     ]
+    },
+    {
+     "size": [
+      30,
+      20
+     ]
+    },
+    {
+     "size": [
+      10,
+      5
+     ],
+     "align": "end"
+    }
+   ],
+   "expect": [
+    [
+     0,
+     1,
+     30,
+     10
+    ],
+    [
+     0,
+     15,
+     30,
+     20
+    ],
+    [
+     32,
+     30,
+     10,
+     5
+    ]
+   ],
+   "fade": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "wrapping in a column: lines side by side",
+   "kind": "flex",
+   "layout": {
+    "dir": "column",
+    "wrap": true,
+    "gap": [
+     2,
+     5
+    ]
+   },
+   "size": [
+    100,
+    30
+   ],
+   "items": [
+    {
+     "size": [
+      10,
+      20
+     ]
+    },
+    {
+     "size": [
+      20,
+      20
+     ]
+    },
+    {
+     "size": [
+      5,
+      5
+     ]
+    }
+   ],
+   "expect": [
+    [
+     0,
+     0,
+     10,
+     20
+    ],
+    [
+     15,
+     0,
+     20,
+     20
+    ],
+    [
+     15,
+     22,
+     20,
+     5
+    ]
+   ],
+   "fade": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "wrapping: importance is not read",
+   "kind": "flex",
+   "layout": {
+    "wrap": true
+   },
+   "size": [
+    20,
+    100
+   ],
+   "items": [
+    {
+     "size": [
+      40,
+      10
+     ],
+     "importance": 0
+    },
+    {
+     "size": [
+      40,
+      10
+     ],
+     "importance": 1
+    }
+   ],
+   "expect": [
+    [
+     0,
+     0,
+     40,
+     10
+    ],
+    [
+     0,
+     10,
+     40,
+     10
+    ]
+   ],
+   "fade": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "wrapping: an item too long for any line stays whole",
+   "kind": "flex",
+   "layout": {
+    "wrap": true
+   },
+   "size": [
+    20,
+    100
+   ],
+   "items": [
+    {
+     "size": [
+      40,
+      10
+     ]
+    }
+   ],
+   "expect": [
+    [
+     0,
+     0,
+     40,
+     10
+    ]
+   ],
+   "fade": [
+    1
+   ]
+  },
+  {
+   "name": "dir auto: a row when only across fits",
+   "kind": "flex",
+   "layout": {
+    "dir": "auto"
+   },
+   "size": [
+    100,
+    30
+   ],
+   "items": [
+    {
+     "size": [
+      40,
+      20
+     ]
+    },
+    {
+     "size": [
+      40,
+      20
+     ]
+    }
+   ],
+   "expect": [
+    [
+     0,
+     0,
+     40,
+     30
+    ],
+    [
+     40,
+     0,
+     40,
+     30
+    ]
+   ],
+   "fade": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "dir auto: a column when only down fits",
+   "kind": "flex",
+   "layout": {
+    "dir": "auto"
+   },
+   "size": [
+    50,
+    100
+   ],
+   "items": [
+    {
+     "size": [
+      40,
+      20
+     ]
+    },
+    {
+     "size": [
+      40,
+      20
+     ]
+    }
+   ],
+   "expect": [
+    [
+     0,
+     0,
+     50,
+     20
+    ],
+    [
+     0,
+     20,
+     50,
+     20
+    ]
+   ],
+   "fade": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "dir auto: both fit, a row when wide enough",
+   "kind": "flex",
+   "layout": {
+    "dir": "auto"
+   },
+   "size": [
+    100,
+    90
+   ],
+   "items": [
+    {
+     "size": [
+      10,
+      10
+     ]
+    },
+    {
+     "size": [
+      10,
+      10
+     ]
+    }
+   ],
+   "expect": [
+    [
+     0,
+     0,
+     10,
+     90
+    ],
+    [
+     10,
+     0,
+     10,
+     90
+    ]
+   ],
+   "fade": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "dir auto: both fit, flipAt asks for wider",
+   "kind": "flex",
+   "layout": {
+    "dir": "auto",
+    "flipAt": 1.5
+   },
+   "size": [
+    100,
+    90
+   ],
+   "items": [
+    {
+     "size": [
+      10,
+      10
+     ]
+    },
+    {
+     "size": [
+      10,
+      10
+     ]
+    }
+   ],
+   "expect": [
+    [
+     0,
+     0,
+     100,
+     10
+    ],
+    [
+     0,
+     10,
+     100,
+     10
+    ]
+   ],
+   "fade": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "dir auto: an item with an importance need not fit",
+   "kind": "flex",
+   "layout": {
+    "dir": "auto"
+   },
+   "size": [
+    100,
+    30
+   ],
+   "items": [
+    {
+     "size": [
+      400,
+      400
+     ],
+     "importance": 0,
+     "minScale": 0
+    },
+    {
+     "size": [
+      40,
+      20
+     ]
+    }
+   ],
+   "expect": [
+    [
+     0,
+     12.75,
+     60.00000000000001,
+     4.500000000000001
+    ],
+    [
+     60.00000000000001,
+     0,
+     40,
+     30
+    ]
+   ],
+   "fade": [
+    0.15000000000000002,
+    1
+   ]
+  },
+  {
+   "name": "dir auto: min counts for the least size",
+   "kind": "flex",
+   "layout": {
+    "dir": "auto"
+   },
+   "size": [
+    100,
+    30
+   ],
+   "items": [
+    {
+     "size": [
+      400,
+      20
+     ],
+     "min": 40
+    },
+    {
+     "size": [
+      40,
+      20
+     ]
+    }
+   ],
+   "expect": [
+    [
+     0,
+     0,
+     90.9090909090909,
+     30
+    ],
+    [
+     90.9090909090909,
+     0,
+     9.09090909090909,
+     30
+    ]
+   ],
+   "fade": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "a fractional importance ranks between whole ones",
+   "kind": "flex",
+   "layout": {},
+   "size": [
+    160,
+    20
+   ],
+   "items": [
+    {
+     "size": [
+      60,
+      10
+     ],
+     "importance": 1
+    },
+    {
+     "size": [
+      60,
+      10
+     ],
+     "importance": 0.5
+    },
+    {
+     "size": [
+      60,
+      10
+     ],
+     "importance": 0
+    }
+   ],
+   "expect": [
+    [
+     0,
+     0,
+     60,
+     20
+    ],
+    [
+     60,
+     0,
+     60,
+     20
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "fade": [
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "name": "minScale 1: gone as soon as any room is taken",
+   "kind": "flex",
+   "layout": {
+    "gap": 4
+   },
+   "size": [
+    150,
+    20
+   ],
+   "items": [
+    {
+     "size": [
+      60,
+      10
+     ],
+     "importance": 0,
+     "minScale": 1
+    },
+    {
+     "size": [
+      60,
+      10
+     ]
+    },
+    {
+     "size": [
+      30,
+      10
+     ]
+    }
+   ],
+   "expect": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     60,
+     20
+    ],
+    [
+     64,
+     0,
+     30,
+     20
+    ]
+   ],
+   "fade": [
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "minScale 0: never gone, down to a fade of nothing",
+   "kind": "flex",
+   "layout": {
+    "gap": 4
+   },
+   "size": [
+    64,
+    20
+   ],
+   "items": [
+    {
+     "size": [
+      60,
+      10
+     ],
+     "importance": 0,
+     "minScale": 0
+    },
+    {
+     "size": [
+      60,
+      10
+     ]
+    }
+   ],
+   "expect": [
+    [
+     0,
+     9.375,
+     3.75,
+     1.25
+    ],
+    [
+     4,
+     0,
+     60,
+     20
+    ]
+   ],
+   "fade": [
+    0.0625,
+    1
+   ]
+  },
+  {
+   "name": "a first item gives up the gap after it",
+   "kind": "flex",
+   "layout": {
+    "gap": 10
+   },
+   "size": [
+    125,
+    20
+   ],
+   "items": [
+    {
+     "size": [
+      60,
+      10
+     ],
+     "importance": 0,
+     "minScale": 0
+    },
+    {
+     "size": [
+      60,
+      10
+     ]
+    }
+   ],
+   "expect": [
+    [
+     0,
+     0.7142857142857135,
+     55.714285714285715,
+     18.571428571428573
+    ],
+    [
+     65,
+     0,
+     60,
+     20
+    ]
+   ],
+   "fade": [
+    0.9285714285714286,
+    1
+   ]
+  },
+  {
+   "name": "a group with a shrinking and a fading item",
+   "kind": "flex",
+   "layout": {
+    "gap": 2
+   },
+   "size": [
+    100,
+    20
+   ],
+   "items": [
+    {
+     "size": [
+      60,
+      10
+     ],
+     "importance": 0,
+     "yield": "shrink",
+     "min": 40,
+     "minScale": 0
+    },
+    {
+     "size": [
+      60,
+      10
+     ],
+     "importance": 0,
+     "minScale": 0
+    }
+   ],
+   "expect": [
+    [
+     0,
+     0.1960784313725501,
+     39.2156862745098,
+     19.6078431372549
+    ],
+    [
+     41.17647058823529,
+     0.1960784313725501,
+     58.8235294117647,
+     19.6078431372549
+    ]
+   ],
+   "fade": [
+    0.980392156862745,
+    0.9803921568627451
+   ]
+  },
+  {
+   "name": "a collapsing item keeps its cross size scaled about its centre",
+   "kind": "flex",
+   "layout": {
+    "align": "center"
+   },
+   "size": [
+    90,
+    40
+   ],
+   "items": [
+    {
+     "size": [
+      50,
+      20
+     ],
+     "importance": 0,
+     "minScale": 0
+    },
+    {
+     "size": [
+      50,
+      20
+     ]
+    }
+   ],
+   "expect": [
+    [
+     0,
+     12,
+     40,
+     16
+    ],
+    [
+     40,
+     10,
+     50,
+     20
+    ]
+   ],
+   "fade": [
+    0.8,
+    1
+   ]
+  },
+  {
+   "name": "a collapsing column",
+   "kind": "flex",
+   "layout": {
+    "dir": "column"
+   },
+   "size": [
+    40,
+    90
+   ],
+   "items": [
+    {
+     "size": [
+      20,
+      50
+     ],
+     "importance": 0,
+     "minScale": 0
+    },
+    {
+     "size": [
+      20,
+      50
+     ]
+    }
+   ],
+   "expect": [
+    [
+     4,
+     0,
+     32,
+     40
+    ],
+    [
+     0,
+     40,
+     40,
+     50
+    ]
+   ],
+   "fade": [
+    0.8,
+    1
+   ]
+  },
+  {
+   "name": "never overlapping: whole items shrink below their min",
+   "kind": "flex",
+   "layout": {
+    "gap": 2
+   },
+   "size": [
+    50,
+    20
+   ],
+   "items": [
+    {
+     "size": [
+      40,
+      10
+     ],
+     "min": 40
+    },
+    {
+     "size": [
+      40,
+      10
+     ],
+     "min": 40
+    }
+   ],
+   "expect": [
+    [
+     0,
+     0,
+     24,
+     20
+    ],
+    [
+     26,
+     0,
+     24,
+     20
+    ]
+   ],
+   "fade": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "never overlapping: after a group has given up everything",
+   "kind": "flex",
+   "layout": {},
+   "size": [
+    50,
+    20
+   ],
+   "items": [
+    {
+     "size": [
+      30,
+      10
+     ],
+     "importance": 0,
+     "minScale": 0
+    },
+    {
+     "size": [
+      40,
+      10
+     ]
+    },
+    {
+     "size": [
+      40,
+      10
+     ]
+    }
+   ],
+   "expect": [
+    [
+     0,
+     10,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     25,
+     20
+    ],
+    [
+     25,
+     0,
+     25,
+     20
+    ]
+   ],
+   "fade": [
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "a line with no room: margins stay, sizes reach nothing",
+   "kind": "flex",
+   "layout": {},
+   "size": [
+    10,
+    20
+   ],
+   "items": [
+    {
+     "size": [
+      40,
+      10
+     ],
+     "margin": [
+      0,
+      10
+     ]
+    },
+    {
+     "size": [
+      40,
+      10
+     ]
+    }
+   ],
+   "expect": [
+    [
+     10,
+     0,
+     0,
+     20
+    ],
+    [
+     20,
+     0,
+     0,
+     20
+    ]
+   ],
+   "fade": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "a grid with no columns named: one flexible column",
+   "kind": "flex",
+   "layout": {
+    "grid": {
+     "rows": [
+      10,
+      20
+     ]
+    }
+   },
+   "size": [
+    100,
+    60
+   ],
+   "items": [
+    {
+     "size": [
+      5,
+      5
+     ]
+    },
+    {
+     "size": [
+      5,
+      5
+     ]
+    },
+    {
+     "size": [
+      5,
+      5
+     ]
+    }
+   ],
+   "expect": [
+    [
+     0,
+     0,
+     100,
+     10
+    ],
+    [
+     0,
+     10,
+     100,
+     20
+    ],
+    [
+     0,
+     30,
+     100,
+     5
+    ]
+   ],
+   "fade": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "a fractional flexible track and a percentage",
+   "kind": "flex",
+   "layout": {
+    "grid": {
+     "columns": [
+      "1.5fr",
+      "0.5fr",
+      "25%"
+     ]
+    },
+    "gap": 4
+   },
+   "size": [
+    200,
+    30
+   ],
+   "items": [
+    {
+     "size": [
+      5,
+      5
+     ]
+    },
+    {
+     "size": [
+      5,
+      5
+     ]
+    },
+    {
+     "size": [
+      5,
+      5
+     ]
+    }
+   ],
+   "expect": [
+    [
+     0,
+     0,
+     106.5,
+     5
+    ],
+    [
+     110.5,
+     0,
+     35.5,
+     5
+    ],
+    [
+     150,
+     0,
+     50,
+     5
+    ]
+   ],
+   "fade": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "an auto track takes the largest item alone in it, not a spanning one",
+   "kind": "flex",
+   "layout": {
+    "grid": {
+     "columns": [
+      "auto",
+      "auto"
+     ]
+    }
+   },
+   "size": [
+    200,
+    60
+   ],
+   "items": [
+    {
+     "size": [
+      30,
+      10
+     ]
+    },
+    {
+     "size": [
+      50,
+      10
+     ]
+    },
+    {
+     "size": [
+      90,
+      10
+     ],
+     "cell": {
+      "column": 1,
+      "row": 2,
+      "columnSpan": 2
+     }
+    }
+   ],
+   "expect": [
+    [
+     0,
+     0,
+     30,
+     10
+    ],
+    [
+     30,
+     0,
+     50,
+     10
+    ],
+    [
+     0,
+     10,
+     80,
+     10
+    ]
+   ],
+   "fade": [
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "name": "tracks that overflow: flexible ones get nothing",
+   "kind": "flex",
+   "layout": {
+    "grid": {
+     "columns": [
+      120,
+      "1fr"
+     ]
+    }
+   },
+   "size": [
+    100,
+    30
+   ],
+   "items": [
+    {
+     "size": [
+      5,
+      5
+     ]
+    },
+    {
+     "size": [
+      5,
+      5
+     ]
+    }
+   ],
+   "expect": [
+    [
+     0,
+     0,
+     120,
+     5
+    ],
+    [
+     120,
+     0,
+     0,
+     5
+    ]
+   ],
+   "fade": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "a cell past the columns: from the first to the last track",
+   "kind": "flex",
+   "layout": {
+    "grid": {
+     "columns": [
+      20,
+      30
+     ]
+    }
+   },
+   "size": [
+    100,
+    30
+   ],
+   "items": [
+    {
+     "size": [
+      5,
+      5
+     ],
+     "cell": {
+      "column": 5
+     }
+    }
+   ],
+   "expect": [
+    [
+     0,
+     0,
+     50,
+     5
+    ]
+   ],
+   "fade": [
+    1
+   ]
+  },
+  {
+   "name": "a span past the columns ends at the last track",
+   "kind": "flex",
+   "layout": {
+    "grid": {
+     "columns": [
+      20,
+      30
+     ]
+    }
+   },
+   "size": [
+    100,
+    30
+   ],
+   "items": [
+    {
+     "size": [
+      5,
+      5
+     ],
+     "cell": {
+      "column": 2,
+      "columnSpan": 4
+     }
+    }
+   ],
+   "expect": [
+    [
+     20,
+     0,
+     30,
+     5
+    ]
+   ],
+   "fade": [
+    1
+   ]
+  },
+  {
+   "name": "only a row named: the first column",
+   "kind": "flex",
+   "layout": {
+    "grid": {
+     "columns": [
+      20,
+      30
+     ]
+    }
+   },
+   "size": [
+    100,
+    60
+   ],
+   "items": [
+    {
+     "size": [
+      5,
+      5
+     ],
+     "cell": {
+      "row": 2
+     }
+    }
+   ],
+   "expect": [
+    [
+     0,
+     0,
+     20,
+     5
+    ]
+   ],
+   "fade": [
+    1
+   ]
+  },
+  {
+   "name": "after a placed cell the next item follows it",
+   "kind": "flex",
+   "layout": {
+    "grid": {
+     "columns": [
+      20,
+      20,
+      20
+     ]
+    }
+   },
+   "size": [
+    100,
+    60
+   ],
+   "items": [
+    {
+     "size": [
+      5,
+      5
+     ],
+     "cell": {
+      "column": 2,
+      "row": 1
+     }
+    },
+    {
+     "size": [
+      5,
+      5
+     ]
+    }
+   ],
+   "expect": [
+    [
+     20,
+     0,
+     20,
+     5
+    ],
+    [
+     40,
+     0,
+     20,
+     5
+    ]
+   ],
+   "fade": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "a line of 0 counts as 1, and still places the item",
+   "kind": "flex",
+   "layout": {
+    "grid": {
+     "columns": [
+      20,
+      20
+     ]
+    }
+   },
+   "size": [
+    100,
+    60
+   ],
+   "items": [
+    {
+     "size": [
+      5,
+      5
+     ],
+     "cell": {
+      "column": 2
+     }
+    },
+    {
+     "size": [
+      5,
+      5
+     ],
+     "cell": {
+      "column": 0
+     }
+    }
+   ],
+   "expect": [
+    [
+     20,
+     0,
+     20,
+     5
+    ],
+    [
+     0,
+     0,
+     20,
+     5
+    ]
+   ],
+   "fade": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "a grid's margins and alignment",
+   "kind": "flex",
+   "layout": {
+    "grid": {
+     "columns": [
+      40,
+      40
+     ]
+    },
+    "align": "end",
+    "pad": 2
+   },
+   "size": [
+    100,
+    60
+   ],
+   "items": [
+    {
+     "size": [
+      10,
+      10
+     ],
+     "margin": 3
+    },
+    {
+     "size": [
+      10,
+      10
+     ],
+     "align": "center"
+    }
+   ],
+   "expect": [
+    [
+     29,
+     -1,
+     10,
+     10
+    ],
+    [
+     57,
+     2,
+     10,
+     10
+    ]
+   ],
+   "fade": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "no size: the area is the design size",
+   "kind": "fit",
+   "widget": {
+    "scaling": {
+     "min": 0.5,
+     "max": 2
+    }
+   },
+   "area": [
+    640,
+    480
+   ],
+   "expect": {
+    "w": 640,
+    "h": 480,
+    "scale": 1
+   }
+  },
+  {
+   "name": "scaling with no limits named: 0.5 to 2",
+   "kind": "fit",
+   "widget": {
+    "size": [
+     100,
+     100
+    ],
+    "scaling": {}
+   },
+   "area": [
+    1000,
+    1000
+   ],
+   "expect": {
+    "w": 500,
+    "h": 500,
+    "scale": 2
+   }
+  },
+  {
+   "name": "scaling with no limits named, at the low end",
+   "kind": "fit",
+   "widget": {
+    "size": [
+     1000,
+     1000
+    ],
+    "scaling": {}
+   },
+   "area": [
+    100,
+    100
+   ],
+   "expect": {
+    "w": 200,
+    "h": 200,
+    "scale": 0.5
+   }
+  },
+  {
+   "name": "a layout of at least one unit",
+   "kind": "fit",
+   "widget": {
+    "size": [
+     100,
+     100
+    ]
+   },
+   "area": [
+    0.25,
+    0.25
+   ],
+   "expect": {
+    "w": 1,
+    "h": 1,
+    "scale": 0.25
+   }
+  },
+  {
+   "name": "held at its minimum in too small an area: shown smaller than k",
+   "kind": "fit",
+   "widget": {
+    "size": [
+     100,
+     100
+    ],
+    "scaling": {
+     "min": 0.9,
+     "max": 1
+    },
+    "minSize": [
+     100,
+     100
+    ]
+   },
+   "area": [
+    50,
+    50
+   ],
+   "expect": {
+    "w": 100,
+    "h": 100,
+    "scale": 0.5
+   }
+  },
+  {
+   "name": "aspect list: the first whose below is more than the width",
+   "kind": "fit",
+   "widget": {
+    "size": [
+     100,
+     100
+    ],
+    "aspect": [
+     {
+      "below": 500,
+      "max": 1
+     },
+     {
+      "max": 2
+     }
+    ]
+   },
+   "area": [
+    400,
+    300
+   ],
+   "expect": {
+    "w": 300,
+    "h": 300,
+    "scale": 1
+   }
+  },
+  {
+   "name": "aspect list: past the below, the next",
+   "kind": "fit",
+   "widget": {
+    "size": [
+     100,
+     100
+    ],
+    "aspect": [
+     {
+      "below": 500,
+      "max": 1
+     },
+     {
+      "max": 2
+     }
+    ]
+   },
+   "area": [
+    800,
+    300
+   ],
+   "expect": {
+    "w": 600,
+    "h": 300,
+    "scale": 1
+   }
+  },
+  {
+   "name": "aspect list: none holds, no limit",
+   "kind": "fit",
+   "widget": {
+    "size": [
+     100,
+     100
+    ],
+    "aspect": [
+     {
+      "below": 100,
+      "max": 1
+     }
+    ]
+   },
+   "area": [
+    800,
+    300
+   ],
+   "expect": {
+    "w": 800,
+    "h": 300,
+    "scale": 1
+   }
+  },
+  {
+   "name": "aspect list: below is read at the layout's width after maxSize",
+   "kind": "fit",
+   "widget": {
+    "size": [
+     100,
+     100
+    ],
+    "maxSize": [
+     400,
+     400
+    ],
+    "aspect": [
+     {
+      "below": 500,
+      "max": 1
+     },
+     {
+      "max": 3
+     }
+    ]
+   },
+   "area": [
+    800,
+    300
+   ],
+   "expect": {
+    "w": 300,
+    "h": 300,
+    "scale": 1
+   }
+  },
+  {
+   "name": "aspect: a minimum cuts the height, whole",
+   "kind": "fit",
+   "widget": {
+    "size": [
+     100,
+     100
+    ],
+    "aspect": {
+     "min": 1.5
+    }
+   },
+   "area": [
+    301,
+    400
+   ],
+   "expect": {
+    "w": 301,
+    "h": 200,
+    "scale": 1
+   }
+  },
+  {
+   "name": "aspect: a maximum cuts the width, whole",
+   "kind": "fit",
+   "widget": {
+    "size": [
+     100,
+     100
+    ],
+    "aspect": {
+     "max": 1.5
+    }
+   },
+   "area": [
+    800,
+    301
+   ],
+   "expect": {
+    "w": 451,
+    "h": 301,
+    "scale": 1
+   }
+  },
+  {
+   "name": "aspect: cutting may go under minSize",
+   "kind": "fit",
+   "widget": {
+    "size": [
+     100,
+     100
+    ],
+    "minSize": [
+     100,
+     100
+    ],
+    "aspect": {
+     "max": 1
+    }
+   },
+   "area": [
+    300,
+    50
+   ],
+   "expect": {
+    "w": 100,
+    "h": 100,
+    "scale": 0.5
+   }
+  },
+  {
+   "name": "scaling.base in place of the size",
+   "kind": "fit",
+   "widget": {
+    "size": [
+     100,
+     100
+    ],
+    "scaling": {
+     "min": 0.1,
+     "max": 10,
+     "base": [
+      200,
+      800
+     ]
+    }
+   },
+   "area": [
+    400,
+    400
+   ],
+   "expect": {
+    "w": 400,
+    "h": 400,
+    "scale": 1
+   }
+  },
+  {
+   "name": "justify: a value not named is start",
+   "kind": "flex",
+   "layout": {
+    "justify": "left"
+   },
+   "size": [
+    100,
+    20
+   ],
+   "items": [
+    {
+     "size": [
+      20,
+      10
+     ]
+    },
+    {
+     "size": [
+      20,
+      10
+     ]
+    }
+   ],
+   "expect": [
+    [
+     0,
+     0,
+     20,
+     20
+    ],
+    [
+     20,
+     0,
+     20,
+     20
+    ]
+   ],
+   "fade": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "align: a value not named is start",
+   "kind": "flex",
+   "layout": {
+    "align": "baseline"
+   },
+   "size": [
+    100,
+    40
+   ],
+   "items": [
+    {
+     "size": [
+      20,
+      10
+     ]
+    },
+    {
+     "size": [
+      20,
+      15
+     ]
+    }
+   ],
+   "expect": [
+    [
+     0,
+     0,
+     20,
+     10
+    ],
+    [
+     20,
+     0,
+     20,
+     15
+    ]
+   ],
+   "fade": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "dir: a value not named is a row",
+   "kind": "flex",
+   "layout": {
+    "dir": "row-reverse",
+    "gap": 5
+   },
+   "size": [
+    100,
+    40
+   ],
+   "items": [
+    {
+     "size": [
+      20,
+      10
+     ]
+    },
+    {
+     "size": [
+      20,
+      15
+     ]
+    }
+   ],
+   "expect": [
+    [
+     0,
+     0,
+     20,
+     40
+    ],
+    [
+     25,
+     0,
+     20,
+     40
+    ]
+   ],
+   "fade": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "a grid track that is a numeric string is auto",
+   "kind": "flex",
+   "layout": {
+    "grid": {
+     "columns": [
+      "30",
+      40
+     ]
+    }
+   },
+   "size": [
+    100,
+    30
+   ],
+   "items": [
+    {
+     "size": [
+      12,
+      5
+     ]
+    },
+    {
+     "size": [
+      5,
+      5
+     ]
+    }
+   ],
+   "expect": [
+    [
+     0,
+     0,
+     12,
+     5
+    ],
+    [
+     12,
+     0,
+     40,
+     5
+    ]
+   ],
+   "fade": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "a grid's row gap between rows, column gap between columns",
+   "kind": "flex",
+   "layout": {
+    "grid": {
+     "columns": [
+      20,
+      20
+     ],
+     "rows": [
+      10,
+      10
+     ]
+    },
+    "gap": [
+     3,
+     7
+    ]
+   },
+   "size": [
+    100,
+    60
+   ],
+   "items": [
+    {
+     "size": [
+      5,
+      5
+     ]
+    },
+    {
+     "size": [
+      5,
+      5
+     ]
+    },
+    {
+     "size": [
+      5,
+      5
+     ]
+    },
+    {
+     "size": [
+      5,
+      5
+     ]
+    }
+   ],
+   "expect": [
+    [
+     0,
+     0,
+     20,
+     10
+    ],
+    [
+     27,
+     0,
+     20,
+     10
+    ],
+    [
+     0,
+     13,
+     20,
+     10
+    ],
+    [
+     27,
+     13,
+     20,
+     10
+    ]
+   ],
+   "fade": [
+    1,
+    1,
+    1,
+    1
+   ]
+  }
+ ]
+}

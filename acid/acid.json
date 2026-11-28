@@ -1,0 +1,1246 @@
+{
+ "spec": "0.1",
+ "about": "The Ooidget Acid test: the score of the language tests, their tiles, and picture checks where red shows only when a runtime is wrong.",
+ "widget": {
+  "size": [
+   560,
+   520
+  ],
+  "role": "img",
+  "label": "`Ooidget Acid: ${s.title}`",
+  "state": {
+   "lit": true,
+   "zero": 0,
+   "title": "Acid"
+  },
+  "layers": [
+   {
+    "shape": "rect",
+    "radius": 14,
+    "effects": [
+     {
+      "type": "fill",
+      "color": "#121519"
+     },
+     {
+      "type": "stroke",
+      "width": 1,
+      "color": "#ffffff",
+      "opacity": 0.08
+     }
+    ]
+   },
+   {
+    "text": "'Ooidget Acid'",
+    "box": [
+     24,
+     18,
+     260,
+     30
+    ],
+    "size": 22,
+    "weight": 700,
+    "color": "#e9eef3"
+   },
+   {
+    "text": {
+     "fn": "score"
+    },
+    "box": [
+     376,
+     18,
+     160,
+     30
+    ],
+    "size": 22,
+    "weight": 700,
+    "color": "#2fb36b",
+    "align": "right"
+   },
+   {
+    "text": "'Language tests'",
+    "box": [
+     24,
+     52,
+     240,
+     16
+    ],
+    "size": 11,
+    "color": "#8a96a3"
+   },
+   {
+    "svgExpr": {
+     "fn": "grid"
+    },
+    "box": [
+     24,
+     76,
+     220,
+     176
+    ]
+   },
+   {
+    "text": "'Rendering checks'",
+    "box": [
+     292,
+     52,
+     240,
+     16
+    ],
+    "size": 11,
+    "color": "#8a96a3"
+   },
+   {
+    "shape": "rect",
+    "box": [
+     293,
+     77,
+     42,
+     42
+    ],
+    "effects": [
+     {
+      "type": "fill",
+      "color": "#e5484d"
+     }
+    ],
+    "name": "check 1: under"
+   },
+   {
+    "shape": "rect",
+    "frame": {
+     "l": 292,
+     "t": 76,
+     "r": 224,
+     "b": 400
+    },
+    "effects": [
+     {
+      "type": "fill",
+      "color": "#2fb36b"
+     }
+    ],
+    "name": "check 1: frame, four edges"
+   },
+   {
+    "shape": "rect",
+    "box": [
+     349,
+     77,
+     42,
+     42
+    ],
+    "effects": [
+     {
+      "type": "fill",
+      "color": "#e5484d"
+     }
+    ],
+    "name": "check 2: under"
+   },
+   {
+    "shape": "rect",
+    "frame": {
+     "l": 348,
+     "t": 76,
+     "w": 44,
+     "h": 44
+    },
+    "effects": [
+     {
+      "type": "fill",
+      "color": "#2fb36b"
+     }
+    ],
+    "name": "check 2: frame, left top width height"
+   },
+   {
+    "shape": "rect",
+    "box": [
+     405,
+     77,
+     42,
+     42
+    ],
+    "effects": [
+     {
+      "type": "fill",
+      "color": "#e5484d"
+     }
+    ],
+    "name": "check 3: under"
+   },
+   {
+    "shape": "rect",
+    "frame": {
+     "r": 112,
+     "b": 400,
+     "w": 44,
+     "h": 44
+    },
+    "effects": [
+     {
+      "type": "fill",
+      "color": "#2fb36b"
+     }
+    ],
+    "name": "check 3: frame, right bottom"
+   },
+   {
+    "shape": "rect",
+    "box": [
+     461,
+     77,
+     42,
+     42
+    ],
+    "effects": [
+     {
+      "type": "fill",
+      "color": "#e5484d"
+     }
+    ],
+    "name": "check 4: under"
+   },
+   {
+    "shape": "rect",
+    "box": [
+     460,
+     76,
+     44,
+     44
+    ],
+    "effects": [
+     {
+      "type": "fill",
+      "color": "#2fb36b"
+     }
+    ],
+    "name": "check 4: a box"
+   },
+   {
+    "shape": "rect",
+    "box": [
+     293,
+     141,
+     42,
+     42
+    ],
+    "effects": [
+     {
+      "type": "fill",
+      "color": "#e5484d"
+     }
+    ],
+    "name": "check 5: under"
+   },
+   {
+    "shape": "rect",
+    "boxExpr": "[292, 140, 44, 44]",
+    "effects": [
+     {
+      "type": "fill",
+      "color": "#2fb36b"
+     }
+    ],
+    "name": "check 5: a computed box"
+   },
+   {
+    "shape": "rect",
+    "box": [
+     349,
+     141,
+     42,
+     42
+    ],
+    "effects": [
+     {
+      "type": "fill",
+      "color": "#e5484d"
+     }
+    ],
+    "name": "check 6: under"
+   },
+   {
+    "style": "ok",
+    "box": [
+     348,
+     140,
+     44,
+     44
+    ],
+    "name": "check 6: a style"
+   },
+   {
+    "shape": "rect",
+    "box": [
+     405,
+     141,
+     42,
+     42
+    ],
+    "effects": [
+     {
+      "type": "fill",
+      "color": "#e5484d"
+     }
+    ],
+    "name": "check 7: under"
+   },
+   {
+    "shape": "rect",
+    "box": [
+     404,
+     140,
+     44,
+     44
+    ],
+    "effects": [
+     {
+      "type": "fill",
+      "color": "#2fb36b"
+     }
+    ],
+    "name": "check 7: when false hides"
+   },
+   {
+    "shape": "rect",
+    "box": [
+     404,
+     140,
+     44,
+     44
+    ],
+    "effects": [
+     {
+      "type": "fill",
+      "color": "#e5484d"
+     }
+    ],
+    "when": "1 > 2",
+    "name": "check 7: when false hides"
+   },
+   {
+    "shape": "rect",
+    "box": [
+     461,
+     141,
+     42,
+     42
+    ],
+    "effects": [
+     {
+      "type": "fill",
+      "color": "#e5484d"
+     }
+    ],
+    "name": "check 8: under"
+   },
+   {
+    "shape": "rect",
+    "box": [
+     460,
+     140,
+     44,
+     44
+    ],
+    "effects": [
+     {
+      "type": "fill",
+      "color": "#2fb36b"
+     }
+    ],
+    "name": "check 8: opacity from state"
+   },
+   {
+    "shape": "rect",
+    "box": [
+     460,
+     140,
+     44,
+     44
+    ],
+    "effects": [
+     {
+      "type": "fill",
+      "color": "#e5484d"
+     }
+    ],
+    "opacityExpr": "s.zero",
+    "name": "check 8: opacity from state"
+   },
+   {
+    "shape": "rect",
+    "box": [
+     293,
+     205,
+     42,
+     42
+    ],
+    "effects": [
+     {
+      "type": "fill",
+      "color": "#e5484d"
+     }
+    ],
+    "name": "check 9: under"
+   },
+   {
+    "shape": "rect",
+    "box": [
+     292,
+     204,
+     44,
+     44
+    ],
+    "effects": [
+     {
+      "type": "fill",
+      "color": "#2fb36b"
+     }
+    ],
+    "when": {
+     "fn": "yes"
+    },
+    "name": "check 9: a function by name"
+   },
+   {
+    "shape": "rect",
+    "box": [
+     349,
+     205,
+     42,
+     42
+    ],
+    "effects": [
+     {
+      "type": "fill",
+      "color": "#e5484d"
+     }
+    ],
+    "name": "check 10: under"
+   },
+   {
+    "shape": "rect",
+    "box": [
+     348,
+     204,
+     44,
+     44
+    ],
+    "effects": [
+     {
+      "type": "fill",
+      "color": "#2fb36b"
+     }
+    ],
+    "when": "let a = 2\nlet b = 3\na * b === 6",
+    "name": "check 10: a block"
+   },
+   {
+    "shape": "rect",
+    "box": [
+     405,
+     205,
+     42,
+     42
+    ],
+    "effects": [
+     {
+      "type": "fill",
+      "color": "#e5484d"
+     }
+    ],
+    "name": "check 11: under"
+   },
+   {
+    "svg": "<rect width=\"44\" height=\"44\" fill=\"#2fb36b\"/>",
+    "box": [
+     404,
+     204,
+     44,
+     44
+    ],
+    "name": "check 11: an SVG fragment in its box"
+   },
+   {
+    "shape": "rect",
+    "box": [
+     461,
+     205,
+     42,
+     42
+    ],
+    "effects": [
+     {
+      "type": "fill",
+      "color": "#e5484d"
+     }
+    ],
+    "name": "check 12: under"
+   },
+   {
+    "hologram": "unknown",
+    "box": [
+     460,
+     204,
+     44,
+     44
+    ],
+    "fallback": {
+     "shape": "rect",
+     "effects": [
+      {
+       "type": "fill",
+       "color": "#2fb36b"
+      }
+     ]
+    },
+    "name": "check 12: a fallback layer"
+   },
+   {
+    "shape": "rect",
+    "box": [
+     293,
+     269,
+     42,
+     42
+    ],
+    "effects": [
+     {
+      "type": "fill",
+      "color": "#e5484d"
+     }
+    ],
+    "name": "check 13: under"
+   },
+   {
+    "shape": "rect",
+    "box": [
+     349,
+     269,
+     42,
+     42
+    ],
+    "effects": [
+     {
+      "type": "fill",
+      "color": "#e5484d"
+     }
+    ],
+    "name": "check 14: under"
+   },
+   {
+    "shape": "rect",
+    "box": [
+     405,
+     269,
+     42,
+     42
+    ],
+    "effects": [
+     {
+      "type": "fill",
+      "color": "#e5484d"
+     }
+    ],
+    "name": "check 15: under"
+   },
+   {
+    "use": "dot",
+    "box": [
+     404,
+     268,
+     44,
+     44
+    ],
+    "name": "check 15: a use layer, scaled"
+   },
+   {
+    "shape": "rect",
+    "box": [
+     461,
+     269,
+     20,
+     42
+    ],
+    "effects": [
+     {
+      "type": "fill",
+      "color": "#e5484d"
+     }
+    ],
+    "name": "check 16: under"
+   },
+   {
+    "shape": "rect",
+    "box": [
+     483,
+     269,
+     20,
+     42
+    ],
+    "effects": [
+     {
+      "type": "fill",
+      "color": "#e5484d"
+     }
+    ],
+    "name": "check 16: under"
+   },
+   {
+    "shape": "rect",
+    "box": [
+     293,
+     333,
+     20,
+     42
+    ],
+    "effects": [
+     {
+      "type": "fill",
+      "color": "#e5484d"
+     }
+    ],
+    "name": "check 17: under"
+   },
+   {
+    "shape": "rect",
+    "box": [
+     315,
+     333,
+     20,
+     42
+    ],
+    "effects": [
+     {
+      "type": "fill",
+      "color": "#e5484d"
+     }
+    ],
+    "name": "check 17: under"
+   },
+   {
+    "shape": "rect",
+    "box": [
+     349,
+     333,
+     42,
+     20
+    ],
+    "effects": [
+     {
+      "type": "fill",
+      "color": "#e5484d"
+     }
+    ],
+    "name": "check 18: under"
+   },
+   {
+    "shape": "rect",
+    "box": [
+     349,
+     355,
+     42,
+     20
+    ],
+    "effects": [
+     {
+      "type": "fill",
+      "color": "#e5484d"
+     }
+    ],
+    "name": "check 18: under"
+   },
+   {
+    "shape": "rect",
+    "box": [
+     405,
+     333,
+     20,
+     42
+    ],
+    "effects": [
+     {
+      "type": "fill",
+      "color": "#e5484d"
+     }
+    ],
+    "name": "check 19: under"
+   },
+   {
+    "shape": "rect",
+    "box": [
+     427,
+     333,
+     20,
+     42
+    ],
+    "effects": [
+     {
+      "type": "fill",
+      "color": "#e5484d"
+     }
+    ],
+    "name": "check 19: under"
+   },
+   {
+    "shape": "rect",
+    "box": [
+     461,
+     333,
+     42,
+     42
+    ],
+    "effects": [
+     {
+      "type": "fill",
+      "color": "#e5484d"
+     }
+    ],
+    "name": "check 20: under"
+   },
+   {
+    "shape": "rect",
+    "box": [
+     293,
+     397,
+     42,
+     42
+    ],
+    "effects": [
+     {
+      "type": "fill",
+      "color": "#e5484d"
+     }
+    ],
+    "name": "check 21: under"
+   },
+   {
+    "shape": "rect",
+    "box": [
+     292,
+     396,
+     44,
+     44
+    ],
+    "effects": [
+     {
+      "type": "fill",
+      "color": "#2fb36b"
+     }
+    ],
+    "name": "check 21: no eval"
+   },
+   {
+    "shape": "rect",
+    "box": [
+     292,
+     396,
+     44,
+     44
+    ],
+    "effects": [
+     {
+      "type": "fill",
+      "color": "#e5484d"
+     }
+    ],
+    "when": "(() => { try { eval('1'); return true } catch (e) { return false } })()",
+    "name": "check 21: no eval"
+   },
+   {
+    "shape": "rect",
+    "box": [
+     349,
+     397,
+     42,
+     42
+    ],
+    "effects": [
+     {
+      "type": "fill",
+      "color": "#e5484d"
+     }
+    ],
+    "name": "check 22: under"
+   },
+   {
+    "shape": "rect",
+    "box": [
+     348,
+     396,
+     44,
+     44
+    ],
+    "effects": [
+     {
+      "type": "fill",
+      "color": "#2fb36b"
+     }
+    ],
+    "name": "check 22: no Function"
+   },
+   {
+    "shape": "rect",
+    "box": [
+     348,
+     396,
+     44,
+     44
+    ],
+    "effects": [
+     {
+      "type": "fill",
+      "color": "#e5484d"
+     }
+    ],
+    "when": "(() => { try { (() => {}).constructor('return 1')(); return true } catch (e) { return false } })()",
+    "name": "check 22: no Function"
+   },
+   {
+    "shape": "rect",
+    "box": [
+     405,
+     397,
+     42,
+     42
+    ],
+    "effects": [
+     {
+      "type": "fill",
+      "color": "#e5484d"
+     }
+    ],
+    "name": "check 23: under"
+   },
+   {
+    "shape": "rect",
+    "box": [
+     404,
+     396,
+     44,
+     44
+    ],
+    "effects": [
+     {
+      "type": "fill",
+      "color": "#2fb36b"
+     }
+    ],
+    "name": "check 23: no randomness"
+   },
+   {
+    "shape": "rect",
+    "box": [
+     404,
+     396,
+     44,
+     44
+    ],
+    "effects": [
+     {
+      "type": "fill",
+      "color": "#e5484d"
+     }
+    ],
+    "when": "typeof Math.random !== 'undefined'",
+    "name": "check 23: no randomness"
+   },
+   {
+    "shape": "rect",
+    "box": [
+     461,
+     397,
+     42,
+     42
+    ],
+    "effects": [
+     {
+      "type": "fill",
+      "color": "#e5484d"
+     }
+    ],
+    "name": "check 24: under"
+   },
+   {
+    "shape": "rect",
+    "box": [
+     460,
+     396,
+     44,
+     44
+    ],
+    "effects": [
+     {
+      "type": "fill",
+      "color": "#2fb36b"
+     }
+    ],
+    "name": "check 24: no clock"
+   },
+   {
+    "shape": "rect",
+    "box": [
+     460,
+     396,
+     44,
+     44
+    ],
+    "effects": [
+     {
+      "type": "fill",
+      "color": "#e5484d"
+     }
+    ],
+    "when": "typeof Date.now !== 'undefined'",
+    "name": "check 24: no clock"
+   },
+   {
+    "text": "'1'",
+    "box": [
+     292,
+     122,
+     44,
+     12
+    ],
+    "size": 9,
+    "color": "#8a96a3",
+    "align": "center"
+   },
+   {
+    "text": "'2'",
+    "box": [
+     348,
+     122,
+     44,
+     12
+    ],
+    "size": 9,
+    "color": "#8a96a3",
+    "align": "center"
+   },
+   {
+    "text": "'3'",
+    "box": [
+     404,
+     122,
+     44,
+     12
+    ],
+    "size": 9,
+    "color": "#8a96a3",
+    "align": "center"
+   },
+   {
+    "text": "'4'",
+    "box": [
+     460,
+     122,
+     44,
+     12
+    ],
+    "size": 9,
+    "color": "#8a96a3",
+    "align": "center"
+   },
+   {
+    "text": "'5'",
+    "box": [
+     292,
+     186,
+     44,
+     12
+    ],
+    "size": 9,
+    "color": "#8a96a3",
+    "align": "center"
+   },
+   {
+    "text": "'6'",
+    "box": [
+     348,
+     186,
+     44,
+     12
+    ],
+    "size": 9,
+    "color": "#8a96a3",
+    "align": "center"
+   },
+   {
+    "text": "'7'",
+    "box": [
+     404,
+     186,
+     44,
+     12
+    ],
+    "size": 9,
+    "color": "#8a96a3",
+    "align": "center"
+   },
+   {
+    "text": "'8'",
+    "box": [
+     460,
+     186,
+     44,
+     12
+    ],
+    "size": 9,
+    "color": "#8a96a3",
+    "align": "center"
+   },
+   {
+    "text": "'9'",
+    "box": [
+     292,
+     250,
+     44,
+     12
+    ],
+    "size": 9,
+    "color": "#8a96a3",
+    "align": "center"
+   },
+   {
+    "text": "'10'",
+    "box": [
+     348,
+     250,
+     44,
+     12
+    ],
+    "size": 9,
+    "color": "#8a96a3",
+    "align": "center"
+   },
+   {
+    "text": "'11'",
+    "box": [
+     404,
+     250,
+     44,
+     12
+    ],
+    "size": 9,
+    "color": "#8a96a3",
+    "align": "center"
+   },
+   {
+    "text": "'12'",
+    "box": [
+     460,
+     250,
+     44,
+     12
+    ],
+    "size": 9,
+    "color": "#8a96a3",
+    "align": "center"
+   },
+   {
+    "text": "'13'",
+    "box": [
+     292,
+     314,
+     44,
+     12
+    ],
+    "size": 9,
+    "color": "#8a96a3",
+    "align": "center"
+   },
+   {
+    "text": "'14'",
+    "box": [
+     348,
+     314,
+     44,
+     12
+    ],
+    "size": 9,
+    "color": "#8a96a3",
+    "align": "center"
+   },
+   {
+    "text": "'15'",
+    "box": [
+     404,
+     314,
+     44,
+     12
+    ],
+    "size": 9,
+    "color": "#8a96a3",
+    "align": "center"
+   },
+   {
+    "text": "'16'",
+    "box": [
+     460,
+     314,
+     44,
+     12
+    ],
+    "size": 9,
+    "color": "#8a96a3",
+    "align": "center"
+   },
+   {
+    "text": "'17'",
+    "box": [
+     292,
+     378,
+     44,
+     12
+    ],
+    "size": 9,
+    "color": "#8a96a3",
+    "align": "center"
+   },
+   {
+    "text": "'18'",
+    "box": [
+     348,
+     378,
+     44,
+     12
+    ],
+    "size": 9,
+    "color": "#8a96a3",
+    "align": "center"
+   },
+   {
+    "text": "'19'",
+    "box": [
+     404,
+     378,
+     44,
+     12
+    ],
+    "size": 9,
+    "color": "#8a96a3",
+    "align": "center"
+   },
+   {
+    "text": "'20'",
+    "box": [
+     460,
+     378,
+     44,
+     12
+    ],
+    "size": 9,
+    "color": "#8a96a3",
+    "align": "center"
+   },
+   {
+    "text": "'21'",
+    "box": [
+     292,
+     442,
+     44,
+     12
+    ],
+    "size": 9,
+    "color": "#8a96a3",
+    "align": "center"
+   },
+   {
+    "text": "'22'",
+    "box": [
+     348,
+     442,
+     44,
+     12
+    ],
+    "size": 9,
+    "color": "#8a96a3",
+    "align": "center"
+   },
+   {
+    "text": "'23'",
+    "box": [
+     404,
+     442,
+     44,
+     12
+    ],
+    "size": 9,
+    "color": "#8a96a3",
+    "align": "center"
+   },
+   {
+    "text": "'24'",
+    "box": [
+     460,
+     442,
+     44,
+     12
+    ],
+    "size": 9,
+    "color": "#8a96a3",
+    "align": "center"
+   },
+   {
+    "text": {
+     "fn": "failing"
+    },
+    "box": [
+     24,
+     480,
+     512,
+     20
+    ],
+    "size": 10,
+    "color": "#e5484d"
+   }
+  ],
+  "children": [
+   {
+    "use": "tile",
+    "x": 292,
+    "y": 268
+   },
+   {
+    "use": "tile",
+    "frame": {
+     "l": 348,
+     "t": 268,
+     "w": 44,
+     "h": 44
+    }
+   },
+   {
+    "use": "row2",
+    "x": 460,
+    "y": 268
+   },
+   {
+    "use": "grow2",
+    "x": 292,
+    "y": 332
+   },
+   {
+    "use": "col2",
+    "x": 348,
+    "y": 332
+   },
+   {
+    "use": "each2",
+    "x": 404,
+    "y": 332
+   },
+   {
+    "use": "lamp",
+    "bind": {
+     "on": "lit"
+    },
+    "x": 460,
+    "y": 332
+   }
+  ]
+ }
+}

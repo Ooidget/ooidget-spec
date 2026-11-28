@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Ooidget, one colour (print, favicons, masks): the layers as rings in currentColor -->
+  <g fill="none" stroke="currentColor" stroke-width="4.5">
+    <path d="M32 7.8c14.3 0 26.4 10.2 26 24.4C57.6 46 46.2 56.2 31.4 56.2 16.9 56.2 6.1 45.7 6 31.8 5.9 18 18 7.8 32 7.8z"/>
+    <path d="M29.6 18.2c8.6-.1 16.4 6 16.2 14.6-.2 8.2-7.3 14-15.9 14-8.5 0-15-5.8-15-14.1 0-8.2 6.3-14.4 14.7-14.5z"/>
+  </g>
+  <circle cx="27" cy="33.6" r="5.2" fill="currentColor"/>
+</svg>

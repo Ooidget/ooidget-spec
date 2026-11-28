@@ -1,0 +1,24 @@
+{
+ "about": "Two items sharing a row by flex, from no width.",
+ "widget": {
+  "size": [
+   44,
+   44
+  ],
+  "layout": {
+   "dir": "row"
+  },
+  "children": [
+   {
+    "use": "half",
+    "basis": 0,
+    "flex": 1
+   },
+   {
+    "use": "half",
+    "basis": 0,
+    "flex": 1
+   }
+  ]
+ }
+}

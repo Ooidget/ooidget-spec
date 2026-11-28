@@ -1,0 +1,24 @@
+{
+ "about": "Green while on: bound to its parent.",
+ "widget": {
+  "size": [
+   44,
+   44
+  ],
+  "state": {
+   "on": false
+  },
+  "layers": [
+   {
+    "shape": "rect",
+    "effects": [
+     {
+      "type": "fill",
+      "color": "#2fb36b"
+     }
+    ],
+    "when": "s.on"
+   }
+  ]
+ }
+}

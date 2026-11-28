@@ -1,0 +1,20 @@
+{
+ "about": "A green square: what a check's feature draws.",
+ "widget": {
+  "size": [
+   44,
+   44
+  ],
+  "layers": [
+   {
+    "shape": "rect",
+    "effects": [
+     {
+      "type": "fill",
+      "color": "#2fb36b"
+     }
+    ]
+   }
+  ]
+ }
+}

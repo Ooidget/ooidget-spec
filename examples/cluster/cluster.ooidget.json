@@ -1,0 +1,559 @@
+{
+ "spec": "0.1",
+ "root": "cluster",
+ "components": {
+  "cluster": {
+   "spec": "0.1",
+   "about": "An instrument cluster: speed, navigation, media, driver assistance, gear, range. Original example for the Ooidget specification.",
+   "widget": {
+    "size": [
+     1280,
+     480
+    ],
+    "role": "group",
+    "label": "'Instrument cluster'",
+    "state": {
+     "speed": 0,
+     "limit": 90,
+     "gear": "D",
+     "mode": "NORMAL",
+     "time": "12:00",
+     "temp": 22,
+     "driver": "Driver",
+     "battery": 50,
+     "range": 164,
+     "odo": 17321,
+     "trip": 0,
+     "gap": 30,
+     "braking": false,
+     "assist": true,
+     "nav": {
+      "dist": "1.5 km",
+      "street": "Harbour Road",
+      "eta": "44 min",
+      "arrive": "12:44",
+      "left": "89 km"
+     },
+     "track": "Northern Lights",
+     "artist": "The Tides",
+     "playing": true
+    },
+    "defs": "<linearGradient id=\"sky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#dff3f4\"/><stop offset=\"1\" stop-color=\"#b7dadd\"/></linearGradient><linearGradient id=\"asphalt\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#9fb4b6\"/><stop offset=\"1\" stop-color=\"#c9d3d4\"/></linearGradient>",
+    "regions": {
+     "play": [
+      452,
+      400,
+      44,
+      44
+     ],
+     "mode": [
+      800,
+      396,
+      190,
+      52
+     ],
+     "assist": [
+      560,
+      392,
+      200,
+      60
+     ]
+    },
+    "layers": [
+     {
+      "shape": "rect",
+      "radius": 40,
+      "effects": [
+       {
+        "type": "fill",
+        "linear": {
+         "angle": 180,
+         "stops": [
+          [
+           0,
+           "#11151a"
+          ],
+          [
+           1,
+           "#07090c"
+          ]
+         ]
+        }
+       },
+       {
+        "type": "stroke",
+        "width": 1,
+        "color": "#ffffff",
+        "opacity": 0.08
+       }
+      ]
+     },
+     {
+      "svgExpr": "(() => {\n  const w = 1000, h = 330, hx = 500, hy = 96;\n  const lane = (x) => hx + (x - hx) * 1;\n  let o = '<g transform=\"translate(140 34)\"><defs><linearGradient id=\"sky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#e4f4f5\"/><stop offset=\"1\" stop-color=\"#b9dcdf\"/></linearGradient><linearGradient id=\"asphalt\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#a7b9bb\"/><stop offset=\"1\" stop-color=\"#d3dcdd\"/></linearGradient></defs><clipPath id=\"scene\"><rect width=\"1000\" height=\"330\" rx=\"26\"/></clipPath><g clip-path=\"url(#scene)\"><rect width=\"1000\" height=\"330\" fill=\"url(#sky)\"/>';\n  // buildings either side: blocks that slide past as the trip grows\n  for (let i = 0; i < 9; i++) {\n    const k = ((i * 137 + s.trip * 0.9) % 900) / 900, depth = 1 - k, sc = 0.25 + k * 1.6;\n    const bw = 70 * sc, bh = (80 + (i % 3) * 40) * sc, gx = 260 * sc + 40;\n    const y = hy + 4 * sc - bh, a = (0.18 + k * 0.35).toFixed(2);\n    o += '<rect x=\"' + (hx - gx - bw).toFixed(1) + '\" y=\"' + y.toFixed(1) + '\" width=\"' + bw.toFixed(1) + '\" height=\"' + bh.toFixed(1) + '\" fill=\"#bfe3e6\" opacity=\"' + a + '\"/>';\n    o += '<rect x=\"' + (hx + gx).toFixed(1) + '\" y=\"' + y.toFixed(1) + '\" width=\"' + bw.toFixed(1) + '\" height=\"' + bh.toFixed(1) + '\" fill=\"#bfe3e6\" opacity=\"' + a + '\"/>';\n  }\n  o += '<path d=\"M' + hx + ' ' + hy + ' L1000 ' + h + ' L0 ' + h + ' Z\" fill=\"url(#asphalt)\"/>';\n  o += '<path d=\"M' + (hx - 6) + ' ' + hy + ' L90 ' + h + '\" stroke=\"#e8f4f5\" stroke-width=\"3\" opacity=\".7\"/>';\n  o += '<path d=\"M' + (hx + 6) + ' ' + hy + ' L910 ' + h + '\" stroke=\"#e8f4f5\" stroke-width=\"3\" opacity=\".7\"/>';\n  // centre dashes: 12 per stretch, their phase from the trip\n  for (let i = 0; i < 12; i++) {\n    const k = ((i / 12) + (s.trip % 6) / 72) % 1, z0 = k * k, z1 = Math.min(1, (k + 0.035) * (k + 0.035));\n    const y0 = hy + (h - hy) * z0, y1 = hy + (h - hy) * z1;\n    o += '<path d=\"M' + hx + ' ' + y0.toFixed(1) + ' L' + hx + ' ' + y1.toFixed(1) + '\" stroke=\"#ffffff\" stroke-width=\"' + (1 + k * 7).toFixed(1) + '\" opacity=\".85\"/>';\n  }\n  // the car ahead: smaller and higher the larger the gap\n  if (s.gap > 0) {\n    const k = Math.max(0.12, Math.min(1, 18 / s.gap)), cw = 230 * k, ch = 140 * k;\n    const cx = hx + 70 * k, cy = hy + (h - hy) * (0.35 + 0.55 * k) - ch;\n    o += '<g transform=\"translate(' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ')\">';\n    o += '<ellipse cx=\"0\" cy=\"' + (ch * 0.98).toFixed(1) + '\" rx=\"' + (cw * 0.55).toFixed(1) + '\" ry=\"' + (ch * 0.08).toFixed(1) + '\" fill=\"#000\" opacity=\".25\"/>';\n    o += '<rect x=\"' + (-cw / 2).toFixed(1) + '\" y=\"' + (ch * 0.35).toFixed(1) + '\" width=\"' + cw.toFixed(1) + '\" height=\"' + (ch * 0.55).toFixed(1) + '\" rx=\"' + (ch * 0.12).toFixed(1) + '\" fill=\"#2b2f36\"/>';\n    o += '<path d=\"M' + (-cw * 0.38).toFixed(1) + ' ' + (ch * 0.38).toFixed(1) + ' L' + (-cw * 0.28).toFixed(1) + ' ' + (ch * 0.05).toFixed(1) + ' L' + (cw * 0.28).toFixed(1) + ' ' + (ch * 0.05).toFixed(1) + ' L' + (cw * 0.38).toFixed(1) + ' ' + (ch * 0.38).toFixed(1) + ' Z\" fill=\"#1d2127\"/>';\n    o += '<rect x=\"' + (-cw * 0.42).toFixed(1) + '\" y=\"' + (ch * 0.5).toFixed(1) + '\" width=\"' + (cw * 0.22).toFixed(1) + '\" height=\"' + (ch * 0.07).toFixed(1) + '\" rx=\"2\" fill=\"#ff5a5f\"' + (s.braking ? '' : ' opacity=\".55\"') + '/>';\n    o += '<rect x=\"' + (cw * 0.2).toFixed(1) + '\" y=\"' + (ch * 0.5).toFixed(1) + '\" width=\"' + (cw * 0.22).toFixed(1) + '\" height=\"' + (ch * 0.07).toFixed(1) + '\" rx=\"2\" fill=\"#ff5a5f\"' + (s.braking ? '' : ' opacity=\".55\"') + '/>';\n    o += '</g>';\n  }\n  // the lane the assist holds: a soft band, while it is on\n  if (s.assist) o += '<path d=\"M' + (hx - 20) + ' ' + hy + ' L' + (hx - 330) + ' ' + h + ' L' + (hx + 330) + ' ' + h + ' L' + (hx + 20) + ' ' + hy + ' Z\" fill=\"#4fd1c5\" opacity=\".10\"/>';\n  return o + '</g></g>';\n})()"
+     },
+     {
+      "shape": "rect",
+      "box": [
+       140,
+       34,
+       1000,
+       330
+      ],
+      "radius": 26,
+      "effects": [
+       {
+        "type": "stroke",
+        "width": 2,
+        "color": "#4fd1c5",
+        "opacity": 0.35
+       },
+       {
+        "type": "innerShadow",
+        "blur": 30,
+        "color": "#000000",
+        "opacity": 0.35
+       }
+      ]
+     },
+     {
+      "shape": "rect",
+      "box": [
+       440,
+       34,
+       400,
+       32
+      ],
+      "radius": 12,
+      "effects": [
+       {
+        "type": "fill",
+        "color": "#0b0e12"
+       }
+      ]
+     },
+     {
+      "text": "s.time",
+      "box": [
+       470,
+       34,
+       70,
+       32
+      ],
+      "size": 13,
+      "color": "#e9eef3",
+      "font": "Inter",
+      "weight": 500
+     },
+     {
+      "text": "`${s.temp}°`",
+      "box": [
+       560,
+       34,
+       60,
+       32
+      ],
+      "size": 13,
+      "color": "#e9eef3",
+      "font": "Inter",
+      "weight": 500
+     },
+     {
+      "text": "s.driver",
+      "box": [
+       630,
+       34,
+       110,
+       32
+      ],
+      "size": 13,
+      "color": "#e9eef3",
+      "font": "Inter",
+      "weight": 500
+     },
+     {
+      "text": "'5G'",
+      "box": [
+       770,
+       34,
+       50,
+       32
+      ],
+      "size": 12,
+      "color": "#8a96a3",
+      "font": "Inter",
+      "weight": 500,
+      "align": "right"
+     },
+     {
+      "shape": "rect",
+      "box": [
+       140,
+       70,
+       330,
+       74
+      ],
+      "radius": 14,
+      "effects": [
+       {
+        "type": "fill",
+        "color": "#e9eef0",
+        "opacity": 0.88
+       }
+      ]
+     },
+     {
+      "svg": "<g transform=\"translate(160 86)\"><path d=\"M6 34 V16 a6 6 0 0 1 6 -6 H28\" fill=\"none\" stroke=\"#111\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M24 2 L34 10 L24 18 Z\" fill=\"#111\"/></g>"
+     },
+     {
+      "text": "s.nav.dist",
+      "box": [
+       214,
+       78,
+       240,
+       32
+      ],
+      "size": 22,
+      "color": "#111",
+      "font": "Inter",
+      "weight": 600
+     },
+     {
+      "text": "s.nav.street",
+      "box": [
+       214,
+       108,
+       240,
+       26
+      ],
+      "size": 14,
+      "color": "#30363d",
+      "font": "Inter",
+      "weight": 500
+     },
+     {
+      "shape": "rect",
+      "box": [
+       140,
+       148,
+       330,
+       30
+      ],
+      "radius": 10,
+      "effects": [
+       {
+        "type": "fill",
+        "color": "#ffffff",
+        "opacity": 0.92
+       }
+      ]
+     },
+     {
+      "text": "`⏱ ${s.nav.eta}    ⚑ ${s.nav.arrive}    ↦ ${s.nav.left}`",
+      "box": [
+       156,
+       148,
+       310,
+       30
+      ],
+      "size": 13,
+      "color": "#111",
+      "font": "Inter",
+      "weight": 600
+     },
+     {
+      "text": "'km/h'",
+      "box": [
+       176,
+       196,
+       140,
+       30
+      ],
+      "size": 20,
+      "color": "#111",
+      "font": "Inter",
+      "weight": 500
+     },
+     {
+      "text": "Math.round(s.speed)",
+      "box": [
+       150,
+       220,
+       300,
+       130
+      ],
+      "size": 124,
+      "color": "#111",
+      "font": "Inter",
+      "weight": 800
+     },
+     {
+      "shape": "rect",
+      "box": [
+       146,
+       226,
+       260,
+       118
+      ],
+      "radius": 18,
+      "effects": [
+       {
+        "type": "stroke",
+        "width": 3,
+        "color": "#ff5a5f"
+       }
+      ],
+      "when": "s.speed > s.limit + 2"
+     },
+     {
+      "shape": "ellipse",
+      "box": [
+       196,
+       404,
+       40,
+       40
+      ],
+      "effects": [
+       {
+        "type": "fill",
+        "color": "#ffffff"
+       },
+       {
+        "type": "stroke",
+        "width": 5,
+        "color": "#ff5a5f",
+        "position": "inside"
+       }
+      ]
+     },
+     {
+      "text": "s.limit",
+      "box": [
+       196,
+       404,
+       40,
+       40
+      ],
+      "size": 15,
+      "color": "#111",
+      "font": "Inter",
+      "weight": 700,
+      "align": "center"
+     },
+     {
+      "text": "'limit'",
+      "box": [
+       244,
+       404,
+       60,
+       40
+      ],
+      "size": 12,
+      "color": "#8a96a3",
+      "font": "Inter",
+      "weight": 500
+     },
+     {
+      "shape": "rect",
+      "box": [
+       392,
+       402,
+       46,
+       46
+      ],
+      "radius": 6,
+      "effects": [
+       {
+        "type": "fill",
+        "linear": {
+         "angle": 135,
+         "stops": [
+          [
+           0,
+           "#4fd1c5"
+          ],
+          [
+           1,
+           "#6b46c1"
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "svg": "<path transform=\"translate(452 400)\" d=\"M14 10 L34 22 L14 34 Z\" fill=\"#ffffff\"/>",
+      "when": "!s.playing"
+     },
+     {
+      "svg": "<g transform=\"translate(452 400)\"><rect x=\"13\" y=\"10\" width=\"7\" height=\"24\" rx=\"2\" fill=\"#fff\"/><rect x=\"26\" y=\"10\" width=\"7\" height=\"24\" rx=\"2\" fill=\"#fff\"/></g>",
+      "when": "s.playing"
+     },
+     {
+      "text": "'Now playing'",
+      "box": [
+       502,
+       400,
+       120,
+       20
+      ],
+      "size": 11,
+      "color": "#8a96a3",
+      "font": "Inter",
+      "weight": 500
+     },
+     {
+      "text": "s.track",
+      "box": [
+       502,
+       418,
+       150,
+       26
+      ],
+      "size": 15,
+      "color": "#e9eef3",
+      "font": "Inter",
+      "weight": 600
+     },
+     {
+      "text": "s.assist ? 'Lane assist' : 'Assist off'",
+      "box": [
+       580,
+       404,
+       160,
+       40
+      ],
+      "size": 18,
+      "color": "#e9eef3",
+      "font": "Inter",
+      "weight": 600,
+      "align": "center"
+     },
+     {
+      "shape": "rect",
+      "box": [
+       604,
+       446,
+       112,
+       3
+      ],
+      "radius": 2,
+      "effects": [
+       {
+        "type": "fill",
+        "color": "#4fd1c5"
+       }
+      ],
+      "when": "s.assist"
+     },
+     {
+      "text": "s.gear",
+      "box": [
+       810,
+       396,
+       50,
+       52
+      ],
+      "size": 40,
+      "color": "#e9eef3",
+      "font": "Inter",
+      "weight": 800
+     },
+     {
+      "text": "s.mode",
+      "box": [
+       866,
+       396,
+       130,
+       52
+      ],
+      "size": 18,
+      "color": "#e9eef3",
+      "font": "Inter",
+      "weight": 700
+     },
+     {
+      "text": "'Odo'",
+      "box": [
+       1004,
+       404,
+       40,
+       40
+      ],
+      "size": 13,
+      "color": "#8a96a3",
+      "font": "Inter",
+      "weight": 500
+     },
+     {
+      "text": "`${Math.floor(s.odo)} km`",
+      "box": [
+       1040,
+       404,
+       100,
+       40
+      ],
+      "size": 14,
+      "color": "#e9eef3",
+      "font": "Inter",
+      "weight": 600
+     },
+     {
+      "shape": "rect",
+      "box": [
+       1148,
+       412,
+       30,
+       24
+      ],
+      "radius": 5,
+      "effects": [
+       {
+        "type": "stroke",
+        "width": 2,
+        "color": "#e9eef3"
+       }
+      ]
+     },
+     {
+      "shape": "rect",
+      "boxExpr": "[1152, 416, Math.max(1, 22 * s.battery / 100), 16]",
+      "radius": 2,
+      "effects": [
+       {
+        "type": "fill",
+        "color": "#4fd1c5"
+       }
+      ]
+     },
+     {
+      "text": "`${Math.round(s.battery)}%`",
+      "box": [
+       1184,
+       400,
+       70,
+       26
+      ],
+      "size": 16,
+      "color": "#e9eef3",
+      "font": "Inter",
+      "weight": 700
+     },
+     {
+      "text": "`${Math.round(s.range)} km`",
+      "box": [
+       1184,
+       422,
+       70,
+       22
+      ],
+      "size": 12,
+      "color": "#8a96a3",
+      "font": "Inter",
+      "weight": 500
+     }
+    ],
+    "behaviour": "({\n      click(s, ui) {\n        if (ui.region === 'play') return { playing: !s.playing };\n        if (ui.region === 'assist') return { assist: !s.assist };\n        if (ui.region === 'mode') return { mode: s.mode === 'NORMAL' ? 'SPORT' : s.mode === 'SPORT' ? 'ECO' : 'NORMAL' };\n      }\n    })"
+   }
+  }
+ }
+}

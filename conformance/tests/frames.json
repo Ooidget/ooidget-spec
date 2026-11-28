@@ -1,0 +1,14 @@
+{
+ "section": "layers#frames",
+ "about": "Anchored frames, as CSS absolute positioning places a box inside its parent.",
+ "cases": [
+  { "name": "all four edges: the parent, inset by nothing", "kind": "frame", "frame": { "l": 0, "t": 0, "r": 0, "b": 0 }, "parent": [100, 40], "expect": [0, 0, 100, 40] },
+  { "name": "left and right: stretched between them", "kind": "frame", "frame": { "l": 4, "t": 0, "r": 4, "b": 0 }, "parent": [100, 40], "expect": [4, 0, 92, 40] },
+  { "name": "a size alone: centred", "kind": "frame", "frame": { "w": 16, "h": 16 }, "parent": [100, 40], "expect": [42, 12, 16, 16] },
+  { "name": "right and top with a size: anchored there", "kind": "frame", "frame": { "r": 10, "w": 20, "t": 5, "h": 10 }, "parent": [100, 40], "expect": [70, 5, 20, 10] },
+  { "name": "bottom with a height, no width: the parent's width", "kind": "frame", "frame": { "b": 2, "h": 6 }, "parent": [100, 40], "expect": [0, 32, 100, 6] },
+  { "name": "left with a width; top and bottom", "kind": "frame", "frame": { "l": 10, "w": 30, "t": 5, "b": 5 }, "parent": [100, 40], "expect": [10, 5, 30, 30] },
+  { "name": "negative offsets reach outside", "kind": "frame", "frame": { "l": -4, "t": -4, "r": -4, "b": -4 }, "parent": [100, 40], "expect": [-4, -4, 108, 48] },
+  { "name": "nothing given: the parent's box", "kind": "frame", "frame": {}, "parent": [100, 40], "expect": [0, 0, 100, 40] }
+ ]
+}

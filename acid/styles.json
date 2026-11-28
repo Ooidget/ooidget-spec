@@ -1,0 +1,11 @@
+{
+ "ok": {
+  "radius": 0,
+  "effects": [
+   {
+    "type": "fill",
+    "color": "#2fb36b"
+   }
+  ]
+ }
+}

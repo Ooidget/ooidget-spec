@@ -1,0 +1,20 @@
+{
+ "about": "Half a check: a green strip.",
+ "widget": {
+  "size": [
+   22,
+   44
+  ],
+  "layers": [
+   {
+    "shape": "rect",
+    "effects": [
+     {
+      "type": "fill",
+      "color": "#2fb36b"
+     }
+    ]
+   }
+  ]
+ }
+}
