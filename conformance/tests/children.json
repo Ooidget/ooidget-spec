@@ -1,0 +1,407 @@
+{
+ "section": "layout",
+ "about": "Motions in children's frames and when (Motion), and virtual lists (Layout).",
+ "cases": [
+  {
+   "name": "motions place children: a frame and a when read m, half way along",
+   "kind": "drawlist",
+   "root": "p",
+   "size": [
+    200,
+    20
+   ],
+   "components": {
+    "p": {
+     "widget": {
+      "size": [
+       200,
+       20
+      ],
+      "state": {
+       "on": false
+      },
+      "motions": {
+       "x": {
+        "follow": "s.on ? 100 : 0",
+        "duration": 64,
+        "easing": "linear"
+       }
+      },
+      "children": [
+       {
+        "use": "box",
+        "frame": {
+         "l": "m.x",
+         "t": 0,
+         "w": 10,
+         "h": 10
+        }
+       },
+       {
+        "use": "box",
+        "frame": {
+         "l": 0,
+         "t": 10,
+         "w": 10,
+         "h": 10
+        },
+        "when": "m.x > 25"
+       }
+      ]
+     }
+    },
+    "box": {
+     "widget": {
+      "size": [
+       10,
+       10
+      ],
+      "layers": [
+       {
+        "shape": "rect",
+        "effects": [
+         {
+          "type": "fill",
+          "color": "#000000"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "state": {
+    "on": true
+   },
+   "inputs": [
+    {
+     "frame": true
+    },
+    {
+     "frame": true
+    }
+   ],
+   "expect": {
+    "animating": true,
+    "ops": [
+     {
+      "op": "group",
+      "rect": [
+       50,
+       0,
+       10,
+       10
+      ]
+     },
+     {
+      "op": "group",
+      "rect": [
+       0,
+       10,
+       10,
+       10
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "motions place children: at the motion's start the child its when leaves out is not there",
+   "kind": "drawlist",
+   "root": "p",
+   "size": [
+    200,
+    20
+   ],
+   "components": {
+    "p": {
+     "widget": {
+      "size": [
+       200,
+       20
+      ],
+      "state": {
+       "on": false
+      },
+      "motions": {
+       "x": {
+        "follow": "s.on ? 100 : 0",
+        "duration": 64,
+        "easing": "linear"
+       }
+      },
+      "children": [
+       {
+        "use": "box",
+        "frame": {
+         "l": "m.x",
+         "t": 0,
+         "w": 10,
+         "h": 10
+        }
+       },
+       {
+        "use": "box",
+        "frame": {
+         "l": 0,
+         "t": 10,
+         "w": 10,
+         "h": 10
+        },
+        "when": "m.x > 25"
+       }
+      ]
+     }
+    },
+    "box": {
+     "widget": {
+      "size": [
+       10,
+       10
+      ],
+      "layers": [
+       {
+        "shape": "rect",
+        "effects": [
+         {
+          "type": "fill",
+          "color": "#000000"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "state": {
+    "on": true
+   },
+   "expect": {
+    "animating": true,
+    "ops": [
+     {
+      "op": "group",
+      "rect": [
+       0,
+       0,
+       10,
+       10
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "virtual: only the rows in sight are built",
+   "kind": "drawlist",
+   "root": "list",
+   "size": [
+    100,
+    60
+   ],
+   "components": {
+    "list": {
+     "widget": {
+      "size": [
+       100,
+       60
+      ],
+      "state": {
+       "scrollY": 10,
+       "rows": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      "clip": true,
+      "virtual": true,
+      "scroll": {
+       "y": "s.scrollY"
+      },
+      "layout": {
+       "dir": "column"
+      },
+      "children": [
+       {
+        "use": "row",
+        "each": "rows",
+        "basis": 20
+       }
+      ]
+     }
+    },
+    "row": {
+     "widget": {
+      "size": [
+       100,
+       20
+      ],
+      "layers": [
+       {
+        "shape": "rect",
+        "effects": [
+         {
+          "type": "fill",
+          "color": "#336699"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "expect": {
+    "ops": [
+     {
+      "op": "group",
+      "rect": [
+       0,
+       -10,
+       100,
+       20
+      ]
+     },
+     {
+      "op": "group",
+      "rect": [
+       0,
+       10,
+       100,
+       20
+      ]
+     },
+     {
+      "op": "group",
+      "rect": [
+       0,
+       30,
+       100,
+       20
+      ]
+     },
+     {
+      "op": "group",
+      "rect": [
+       0,
+       50,
+       100,
+       20
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "virtual: a row touching the list's edge is in sight",
+   "kind": "drawlist",
+   "root": "list",
+   "size": [
+    100,
+    60
+   ],
+   "components": {
+    "list": {
+     "widget": {
+      "size": [
+       100,
+       60
+      ],
+      "state": {
+       "scrollY": 0,
+       "rows": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      "clip": true,
+      "virtual": true,
+      "scroll": {
+       "y": "s.scrollY"
+      },
+      "layout": {
+       "dir": "column"
+      },
+      "children": [
+       {
+        "use": "row",
+        "each": "rows",
+        "basis": 20
+       }
+      ]
+     }
+    },
+    "row": {
+     "widget": {
+      "size": [
+       100,
+       20
+      ],
+      "layers": [
+       {
+        "shape": "rect",
+        "effects": [
+         {
+          "type": "fill",
+          "color": "#336699"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "expect": {
+    "ops": [
+     {
+      "op": "group",
+      "rect": [
+       0,
+       0,
+       100,
+       20
+      ]
+     },
+     {
+      "op": "group",
+      "rect": [
+       0,
+       20,
+       100,
+       20
+      ]
+     },
+     {
+      "op": "group",
+      "rect": [
+       0,
+       40,
+       100,
+       20
+      ]
+     },
+     {
+      "op": "group",
+      "rect": [
+       0,
+       60,
+       100,
+       20
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

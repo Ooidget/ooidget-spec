@@ -1,0 +1,1036 @@
+{
+ "section": "interaction",
+ "about": "Part menus, beginning an edit, inputs activated by key, disabled fields, the selected option's keys, the field menu's command (Interaction, Input, Text input, Host interface) and env.windowFrame. The scenes assume a runtime whose host shows its own menus, with no clipboard text, and the caret case a face with every unit half the size wide.",
+ "cases": [
+  {
+   "name": "$menu: a runtime whose host shows menus gives it the items and the pointer's place; the patch keeps none of it",
+   "kind": "scene",
+   "root": "p",
+   "size": [
+    100,
+    40
+   ],
+   "components": {
+    "p": {
+     "widget": {
+      "size": [
+       100,
+       40
+      ],
+      "state": {
+       "picked": ""
+      },
+      "interaction": "({ context() { return { $menu: [{\"id\": \"rename\", \"label\": \"Rename\"}, {\"separator\": true}, {\"id\": \"drop\", \"label\": \"Remove\", \"enabled\": false}] } }, menu(s, id) { return { picked: id } } })"
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "context": [
+      30,
+      10
+     ],
+     "expect": {
+      "picked": ""
+     },
+     "absent": [
+      "$menu"
+     ],
+     "commands": [
+      {
+       "method": "$menu",
+       "params": {
+        "items": [
+         {
+          "id": "rename",
+          "label": "Rename"
+         },
+         {
+          "separator": true
+         },
+         {
+          "id": "drop",
+          "label": "Remove",
+          "enabled": false
+         }
+        ],
+        "x": 30,
+        "y": 10
+       },
+       "from": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "activate key: neither a click nor Enter begins the edit; $edit does, its text selected",
+   "kind": "scene",
+   "root": "p",
+   "size": [
+    100,
+    20
+   ],
+   "components": {
+    "p": {
+     "widget": {
+      "size": [
+       100,
+       20
+      ],
+      "focusable": true,
+      "state": {
+       "t": "old"
+      },
+      "interaction": "({ key(s, k) { if (k.key === 'r') return { $edit: true }; if (k.key === 'f') return { $edit: 1 } } })",
+      "layers": [
+       {
+        "runs": [
+         {
+          "text": "s.t"
+         }
+        ],
+        "box": [
+         0,
+         0,
+         100,
+         20
+        ],
+        "align": "left",
+        "input": {
+         "text": true,
+         "value": "s.t",
+         "commit": "({ t: v, commits: (s.commits || 0) + 1 })",
+         "activate": "key"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "down": [
+      10,
+      10
+     ]
+    },
+    {
+     "up": [
+      10,
+      10
+     ]
+    },
+    {
+     "text": "x"
+    },
+    {
+     "key": {
+      "vk": 13,
+      "key": "Enter"
+     }
+    },
+    {
+     "text": "y",
+     "expect": {
+      "t": "old"
+     },
+     "absent": [
+      "commits"
+     ]
+    },
+    {
+     "key": {
+      "vk": 82,
+      "key": "r"
+     }
+    },
+    {
+     "frame": true
+    },
+    {
+     "text": "new"
+    },
+    {
+     "key": {
+      "vk": 13,
+      "key": "Enter"
+     },
+     "expect": {
+      "t": "new",
+      "commits": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "activate key: an edit ended with its text unchanged commits",
+   "kind": "scene",
+   "root": "p",
+   "size": [
+    100,
+    20
+   ],
+   "components": {
+    "p": {
+     "widget": {
+      "size": [
+       100,
+       20
+      ],
+      "focusable": true,
+      "state": {
+       "t": "old"
+      },
+      "interaction": "({ key(s, k) { if (k.key === 'r') return { $edit: true }; if (k.key === 'f') return { $edit: 1 } } })",
+      "layers": [
+       {
+        "runs": [
+         {
+          "text": "s.t"
+         }
+        ],
+        "box": [
+         0,
+         0,
+         100,
+         20
+        ],
+        "align": "left",
+        "input": {
+         "text": true,
+         "value": "s.t",
+         "commit": "({ t: v, commits: (s.commits || 0) + 1 })",
+         "activate": "key"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "down": [
+      10,
+      10
+     ]
+    },
+    {
+     "up": [
+      10,
+      10
+     ]
+    },
+    {
+     "key": {
+      "vk": 82,
+      "key": "r"
+     }
+    },
+    {
+     "frame": true
+    },
+    {
+     "key": {
+      "vk": 13,
+      "key": "Enter"
+     },
+     "expect": {
+      "t": "old",
+      "commits": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "$edit: only true begins an edit",
+   "kind": "scene",
+   "root": "p",
+   "size": [
+    100,
+    20
+   ],
+   "components": {
+    "p": {
+     "widget": {
+      "size": [
+       100,
+       20
+      ],
+      "focusable": true,
+      "state": {
+       "t": "old"
+      },
+      "interaction": "({ key(s, k) { if (k.key === 'r') return { $edit: true }; if (k.key === 'f') return { $edit: 1 } } })",
+      "layers": [
+       {
+        "runs": [
+         {
+          "text": "s.t"
+         }
+        ],
+        "box": [
+         0,
+         0,
+         100,
+         20
+        ],
+        "align": "left",
+        "input": {
+         "text": true,
+         "value": "s.t",
+         "commit": "({ t: v, commits: (s.commits || 0) + 1 })",
+         "activate": "key"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "down": [
+      10,
+      10
+     ]
+    },
+    {
+     "up": [
+      10,
+      10
+     ]
+    },
+    {
+     "key": {
+      "vk": 70,
+      "key": "f"
+     }
+    },
+    {
+     "frame": true
+    },
+    {
+     "text": "x"
+    },
+    {
+     "key": {
+      "vk": 13,
+      "key": "Enter"
+     },
+     "expect": {
+      "t": "old"
+     },
+     "absent": [
+      "commits"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a disabled instance's field: neither a click nor $edit begins its edit",
+   "kind": "scene",
+   "root": "p",
+   "size": [
+    100,
+    20
+   ],
+   "components": {
+    "p": {
+     "widget": {
+      "size": [
+       100,
+       20
+      ],
+      "focusable": true,
+      "state": {
+       "t": "old",
+       "disabled": true
+      },
+      "interaction": "({ key(s, k) { if (k.key === 'r') return { $edit: true }; if (k.key === 'f') return { $edit: 1 } } })",
+      "layers": [
+       {
+        "runs": [
+         {
+          "text": "s.t"
+         }
+        ],
+        "box": [
+         0,
+         0,
+         100,
+         20
+        ],
+        "align": "left",
+        "input": {
+         "text": true,
+         "value": "s.t",
+         "commit": "({ t: v, commits: (s.commits || 0) + 1 })"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "down": [
+      10,
+      10
+     ]
+    },
+    {
+     "up": [
+      10,
+      10
+     ]
+    },
+    {
+     "text": "x"
+    },
+    {
+     "key": {
+      "vk": 13,
+      "key": "Enter"
+     }
+    },
+    {
+     "key": {
+      "vk": 82,
+      "key": "r"
+     }
+    },
+    {
+     "frame": true
+    },
+    {
+     "text": "y"
+    },
+    {
+     "key": {
+      "vk": 13,
+      "key": "Enter"
+     },
+     "expect": {
+      "t": "old"
+     },
+     "absent": [
+      "commits"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a selected option: the menu key and Shift+F10 on the focused list open its context menu",
+   "kind": "scene",
+   "root": "list",
+   "size": [
+    200,
+    20
+   ],
+   "components": {
+    "list": {
+     "widget": {
+      "size": [
+       200,
+       20
+      ],
+      "focusable": true,
+      "state": {
+       "sel": "b",
+       "renamed": ""
+      },
+      "children": [
+       {
+        "use": "option",
+        "frame": {
+         "l": 0,
+         "t": 0,
+         "w": 50,
+         "h": 20
+        },
+        "props": {
+         "id": "a"
+        },
+        "bind": {
+         "sel": "sel",
+         "renamed": "renamed"
+        }
+       },
+       {
+        "use": "option",
+        "frame": {
+         "l": 50,
+         "t": 0,
+         "w": 50,
+         "h": 20
+        },
+        "props": {
+         "id": "b"
+        },
+        "bind": {
+         "sel": "sel",
+         "renamed": "renamed"
+        }
+       }
+      ]
+     }
+    },
+    "option": {
+     "widget": {
+      "size": [
+       50,
+       20
+      ],
+      "state": {
+       "id": "",
+       "sel": "",
+       "renamed": ""
+      },
+      "aria": {
+       "selected": "s.sel === s.id"
+      },
+      "interaction": "({ context(s) { return { $cmd: 'menu', $args: { id: s.id } } } })",
+      "layers": [
+       {
+        "runs": [
+         {
+          "text": "s.id"
+         }
+        ],
+        "box": [
+         0,
+         0,
+         50,
+         20
+        ],
+        "input": {
+         "text": true,
+         "activate": "key",
+         "value": "s.id",
+         "commit": "({ renamed: s.id + '=' + v })"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "down": [
+      150,
+      10
+     ]
+    },
+    {
+     "up": [
+      150,
+      10
+     ]
+    },
+    {
+     "key": {
+      "vk": 121,
+      "key": "F10",
+      "shift": true
+     },
+     "commands": [
+      {
+       "method": "menu",
+       "params": {
+        "id": "b"
+       },
+       "from": "1"
+      }
+     ]
+    },
+    {
+     "key": {
+      "vk": 93,
+      "key": "ContextMenu"
+     },
+     "commands": [
+      {
+       "method": "menu",
+       "params": {
+        "id": "b"
+       },
+       "from": "1"
+      }
+     ]
+    },
+    {
+     "key": {
+      "vk": 121,
+      "key": "F10",
+      "shift": true,
+      "ctrl": true
+     },
+     "commands": []
+    }
+   ]
+  },
+  {
+   "name": "a selected option: F2 on the focused list edits its input, Shift+F2 does not",
+   "kind": "scene",
+   "root": "list",
+   "size": [
+    200,
+    20
+   ],
+   "components": {
+    "list": {
+     "widget": {
+      "size": [
+       200,
+       20
+      ],
+      "focusable": true,
+      "state": {
+       "sel": "b",
+       "renamed": ""
+      },
+      "children": [
+       {
+        "use": "option",
+        "frame": {
+         "l": 0,
+         "t": 0,
+         "w": 50,
+         "h": 20
+        },
+        "props": {
+         "id": "a"
+        },
+        "bind": {
+         "sel": "sel",
+         "renamed": "renamed"
+        }
+       },
+       {
+        "use": "option",
+        "frame": {
+         "l": 50,
+         "t": 0,
+         "w": 50,
+         "h": 20
+        },
+        "props": {
+         "id": "b"
+        },
+        "bind": {
+         "sel": "sel",
+         "renamed": "renamed"
+        }
+       }
+      ]
+     }
+    },
+    "option": {
+     "widget": {
+      "size": [
+       50,
+       20
+      ],
+      "state": {
+       "id": "",
+       "sel": "",
+       "renamed": ""
+      },
+      "aria": {
+       "selected": "s.sel === s.id"
+      },
+      "interaction": "({ context(s) { return { $cmd: 'menu', $args: { id: s.id } } } })",
+      "layers": [
+       {
+        "runs": [
+         {
+          "text": "s.id"
+         }
+        ],
+        "box": [
+         0,
+         0,
+         50,
+         20
+        ],
+        "input": {
+         "text": true,
+         "activate": "key",
+         "value": "s.id",
+         "commit": "({ renamed: s.id + '=' + v })"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "down": [
+      150,
+      10
+     ]
+    },
+    {
+     "up": [
+      150,
+      10
+     ]
+    },
+    {
+     "key": {
+      "vk": 113,
+      "key": "F2",
+      "shift": true
+     }
+    },
+    {
+     "frame": true
+    },
+    {
+     "text": "n"
+    },
+    {
+     "key": {
+      "vk": 13,
+      "key": "Enter"
+     },
+     "expect": {
+      "renamed": ""
+     }
+    },
+    {
+     "key": {
+      "vk": 113,
+      "key": "F2"
+     }
+    },
+    {
+     "frame": true
+    },
+    {
+     "text": "x"
+    },
+    {
+     "key": {
+      "vk": 13,
+      "key": "Enter"
+     },
+     "expect": {
+      "renamed": "b=x"
+     }
+    }
+   ]
+  },
+  {
+   "name": "a disabled selected option: F2 edits nothing",
+   "kind": "scene",
+   "root": "list",
+   "size": [
+    200,
+    20
+   ],
+   "components": {
+    "list": {
+     "widget": {
+      "size": [
+       200,
+       20
+      ],
+      "focusable": true,
+      "state": {
+       "sel": "b",
+       "renamed": ""
+      },
+      "children": [
+       {
+        "use": "option",
+        "frame": {
+         "l": 0,
+         "t": 0,
+         "w": 50,
+         "h": 20
+        },
+        "props": {
+         "id": "a"
+        },
+        "bind": {
+         "sel": "sel",
+         "renamed": "renamed"
+        }
+       },
+       {
+        "use": "option",
+        "frame": {
+         "l": 50,
+         "t": 0,
+         "w": 50,
+         "h": 20
+        },
+        "props": {
+         "id": "b",
+         "disabled": true
+        },
+        "bind": {
+         "sel": "sel",
+         "renamed": "renamed"
+        }
+       }
+      ]
+     }
+    },
+    "option": {
+     "widget": {
+      "size": [
+       50,
+       20
+      ],
+      "state": {
+       "id": "",
+       "sel": "",
+       "renamed": ""
+      },
+      "aria": {
+       "selected": "s.sel === s.id"
+      },
+      "interaction": "({ context(s) { return { $cmd: 'menu', $args: { id: s.id } } } })",
+      "layers": [
+       {
+        "runs": [
+         {
+          "text": "s.id"
+         }
+        ],
+        "box": [
+         0,
+         0,
+         50,
+         20
+        ],
+        "input": {
+         "text": true,
+         "activate": "key",
+         "value": "s.id",
+         "commit": "({ renamed: s.id + '=' + v })"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "down": [
+      150,
+      10
+     ]
+    },
+    {
+     "up": [
+      150,
+      10
+     ]
+    },
+    {
+     "key": {
+      "vk": 113,
+      "key": "F2"
+     }
+    },
+    {
+     "frame": true
+    },
+    {
+     "text": "x"
+    },
+    {
+     "key": {
+      "vk": 13,
+      "key": "Enter"
+     },
+     "expect": {
+      "renamed": ""
+     }
+    }
+   ]
+  },
+  {
+   "name": "a secondary press on a click field: its edit begun with the caret there, and input.menu for the host",
+   "kind": "scene",
+   "root": "p",
+   "size": [
+    100,
+    20
+   ],
+   "components": {
+    "p": {
+     "widget": {
+      "size": [
+       100,
+       20
+      ],
+      "focusable": true,
+      "state": {
+       "t": "old"
+      },
+      "interaction": "({ key(s, k) { if (k.key === 'r') return { $edit: true }; if (k.key === 'f') return { $edit: 1 } } })",
+      "layers": [
+       {
+        "runs": [
+         {
+          "text": "s.t"
+         }
+        ],
+        "box": [
+         0,
+         0,
+         100,
+         20
+        ],
+        "align": "left",
+        "input": {
+         "text": true,
+         "value": "s.t",
+         "commit": "({ t: v, commits: (s.commits || 0) + 1 })"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "context": [
+      13,
+      10
+     ],
+     "commands": [
+      {
+       "method": "input.menu",
+       "from": "",
+       "params": {
+        "x": 13,
+        "y": 10,
+        "cut": false,
+        "copy": false,
+        "selectAll": true,
+        "undo": false
+       }
+      }
+     ]
+    },
+    {
+     "frame": true
+    },
+    {
+     "text": "q"
+    },
+    {
+     "key": {
+      "vk": 13,
+      "key": "Enter"
+     },
+     "expect": {
+      "t": "olqd"
+     }
+    }
+   ]
+  },
+  {
+   "name": "env.windowFrame: the host's word on who draws the frame",
+   "kind": "drawlist",
+   "root": "p",
+   "size": [
+    40,
+    20
+   ],
+   "components": {
+    "p": {
+     "widget": {
+      "size": [
+       40,
+       20
+      ],
+      "layers": [
+       {
+        "shape": "rect",
+        "box": [
+         0,
+         0,
+         10,
+         10
+        ],
+        "effects": [
+         {
+          "type": "fill",
+          "color": "#000000"
+         }
+        ],
+        "when": "env.windowFrame === 'app'"
+       },
+       {
+        "shape": "rect",
+        "box": [
+         20,
+         0,
+         10,
+         10
+        ],
+        "effects": [
+         {
+          "type": "fill",
+          "color": "#000000"
+         }
+        ],
+        "when": "env.windowFrame === 'system'"
+       }
+      ]
+     }
+    }
+   },
+   "env": {
+    "windowFrame": "app"
+   },
+   "expect": {
+    "ops": [
+     {
+      "op": "shape",
+      "rect": [
+       0,
+       0,
+       10,
+       10
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

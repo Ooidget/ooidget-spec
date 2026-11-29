@@ -31,12 +31,17 @@ wheel, the key, the text, the patch. A step may also expect `commands`: the comm
 [copy](https://ooidget.org/spec/host#clipboard) hook was last given during the step, exactly, `""` when it was given
 none; `menu`: the [context menu](https://ooidget.org/spec/layers#context-menu) open after it, `{ items, active }` as a
 subset - each item `{ label, shortcut, command, enabled }` or `{ separator: true }`, `active` the highlighted item's
-index or `-1` -, or `null` when none is open. A `scene` or `drawlist` case may give `env`, the host's
-[environment](https://ooidget.org/spec/expressions#the-environment) (`platform`, `dark`). The cases in
+index or `-1` -, or `null` when none is open; and `absent`: names the root's state must not have. A `scene` or
+`drawlist` case may give `env`, the host's [environment](https://ooidget.org/spec/expressions#the-environment)
+(`platform`, `dark`, `windowFrame`). The cases in
 `tests/editing.json` type into multi-line inputs; where an answer would depend on the face's widths, the case says
 which widths it assumes. Those in `tests/selection.json` select text in selectable layers and use the context menu
 over it; they assume the widths a runtime with no face of the layers' family measures in the reference core: every
-unit half the size wide, lines 1.35 sizes apart.
+unit half the size wide, lines 1.35 sizes apart. The cases in `tests/lines.json` and `tests/decorate.json` assume the
+same widths. The scenes in `tests/parts.json` assume a runtime whose host shows its own menus, which receives a part's
+menu as the command `$menu`, and no clipboard text; a runtime that draws part menus itself runs them as such a host.
+`tests/children.json` holds motions in children's places and virtual lists. No step yet chooses a part menu's item or
+sets a selection as a host does, so the suite does not test them.
 
 A `drawlist` case is run on a clock that starts at 0 and moves 16 ms before each frame: a frame; then `state`, when
 given; then each input followed by a frame; then the frame whose draw list is compared. Its numbers are compared within

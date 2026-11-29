@@ -1,0 +1,371 @@
+{
+ "section": "layers",
+ "about": "Paragraph layout's given breaks, indent, hang and tab stops, computed runs with a computed box (Layers) and measure's weight (Expressions). The draw lists assume what a runtime with no face of the layers' family measures in the reference core: every unit half the size wide, the baseline 0.8 sizes down a line box 1.2 sizes high, lines 1.35 sizes apart.",
+ "cases": [
+  {
+   "name": "given breaks: the lines the layer gives, spaces before a start hanging; a continued line hung past the paragraph's indentation",
+   "kind": "drawlist",
+   "root": "p",
+   "size": [
+    300,
+    120
+   ],
+   "components": {
+    "p": {
+     "widget": {
+      "size": [
+       300,
+       120
+      ],
+      "layers": [
+       {
+        "text": "'    ab cd ef\\nxy'",
+        "size": 20,
+        "box": [
+         0,
+         0,
+         200,
+         120
+        ],
+        "breaks": [
+         7,
+         10
+        ],
+        "hang": 20
+       }
+      ]
+     }
+    }
+   },
+   "expect": {
+    "ops": [
+     {
+      "op": "runs",
+      "lines": [
+       {
+        "start": 0,
+        "end": 6,
+        "x": 0,
+        "baseline": 17.5,
+        "delta": 0,
+        "hyphen": false
+       },
+       {
+        "start": 7,
+        "end": 9,
+        "x": 60,
+        "baseline": 44.5,
+        "delta": 0,
+        "hyphen": false
+       },
+       {
+        "start": 10,
+        "end": 12,
+        "x": 60,
+        "baseline": 71.5,
+        "delta": 0,
+        "hyphen": false
+       },
+       {
+        "start": 13,
+        "end": 15,
+        "x": 0,
+        "baseline": 98.5,
+        "delta": 0,
+        "hyphen": false
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "indent: each paragraph's first line in, the line broken from it not",
+   "kind": "drawlist",
+   "root": "p",
+   "size": [
+    300,
+    120
+   ],
+   "components": {
+    "p": {
+     "widget": {
+      "size": [
+       300,
+       120
+      ],
+      "layers": [
+       {
+        "text": "'a\\tb cd\\tx\\nabcd\\te'",
+        "size": 20,
+        "box": [
+         0,
+         0,
+         300,
+         120
+        ],
+        "breaks": [
+         4
+        ],
+        "indent": 15,
+        "tabSize": 4
+       }
+      ]
+     }
+    }
+   },
+   "expect": {
+    "ops": [
+     {
+      "op": "runs",
+      "lines": [
+       {
+        "start": 0,
+        "end": 3,
+        "x": 15,
+        "baseline": 17.5,
+        "delta": 0,
+        "hyphen": false
+       },
+       {
+        "start": 4,
+        "end": 8,
+        "x": 0,
+        "baseline": 44.5,
+        "delta": 0,
+        "hyphen": false
+       },
+       {
+        "start": 9,
+        "end": 15,
+        "x": 15,
+        "baseline": 71.5,
+        "delta": 0,
+        "hyphen": false
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "tabSize: tabs go to stops counted from the paragraph's start, one at a stop to the next - seen in the widths of lines aligned right",
+   "kind": "drawlist",
+   "root": "p",
+   "size": [
+    300,
+    120
+   ],
+   "components": {
+    "p": {
+     "widget": {
+      "size": [
+       300,
+       120
+      ],
+      "layers": [
+       {
+        "text": "'a\\tb cd\\tx\\nabcd\\te'",
+        "size": 20,
+        "box": [
+         0,
+         0,
+         300,
+         120
+        ],
+        "breaks": [
+         4
+        ],
+        "indent": 0,
+        "tabSize": 4,
+        "align": "right"
+       }
+      ]
+     }
+    }
+   },
+   "expect": {
+    "ops": [
+     {
+      "op": "runs",
+      "lines": [
+       {
+        "start": 0,
+        "end": 3,
+        "x": 250,
+        "baseline": 17.5,
+        "delta": 0,
+        "hyphen": false
+       },
+       {
+        "start": 4,
+        "end": 8,
+        "x": 230,
+        "baseline": 44.5,
+        "delta": 0,
+        "hyphen": false
+       },
+       {
+        "start": 9,
+        "end": 15,
+        "x": 210,
+        "baseline": 71.5,
+        "delta": 0,
+        "hyphen": false
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "given breaks: taken in ascending order, those outside the text or repeated passed over; no hyphen at a given break after a soft hyphen",
+   "kind": "drawlist",
+   "root": "p",
+   "size": [
+    300,
+    120
+   ],
+   "components": {
+    "p": {
+     "widget": {
+      "size": [
+       300,
+       120
+      ],
+      "layers": [
+       {
+        "text": "'abc\\u00addef ghi'",
+        "size": 20,
+        "box": [
+         0,
+         0,
+         200,
+         120
+        ],
+        "breaks": [
+         10,
+         40,
+         4,
+         0,
+         4
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "expect": {
+    "ops": [
+     {
+      "op": "runs",
+      "lines": [
+       {
+        "start": 0,
+        "end": 4,
+        "x": 0,
+        "baseline": 17.5,
+        "delta": 0,
+        "hyphen": false
+       },
+       {
+        "start": 4,
+        "end": 10,
+        "x": 0,
+        "baseline": 44.5,
+        "delta": 0,
+        "hyphen": false
+       },
+       {
+        "start": 10,
+        "end": 11,
+        "x": 0,
+        "baseline": 71.5,
+        "delta": 0,
+        "hyphen": false
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "computed runs: as many spans as runsExpr gives, their texts as they are; boxExpr places the layer",
+   "kind": "drawlist",
+   "root": "p",
+   "size": [
+    300,
+    120
+   ],
+   "components": {
+    "p": {
+     "widget": {
+      "size": [
+       300,
+       120
+      ],
+      "layers": [
+       {
+        "runs": [],
+        "runsExpr": "s.parts.map(t => ({ text: t }))",
+        "size": 20,
+        "boxExpr": "[10, 0, 190, 40]",
+        "align": "left",
+        "breaking": "greedy"
+       }
+      ],
+      "state": {
+       "parts": [
+        "s.v ",
+        "next"
+       ]
+      }
+     }
+    }
+   },
+   "expect": {
+    "ops": [
+     {
+      "op": "runs",
+      "rect": [
+       10,
+       0,
+       190,
+       40
+      ],
+      "runs": [
+       {
+        "text": "s.v "
+       },
+       {
+        "text": "next"
+       }
+      ],
+      "lines": [
+       {
+        "start": 0,
+        "end": 8,
+        "x": 10,
+        "baseline": 17.5,
+        "delta": 0,
+        "hyphen": false
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "measure: no weight, 0 and 400 are the same width",
+   "kind": "expr",
+   "src": "measure('Ab cd', 20, 'serif') === measure('Ab cd', 20, 'serif', 400) && measure('Ab cd', 20, 'serif', 0) === measure('Ab cd', 20, 'serif', 400)",
+   "expect": true
+  },
+  {
+   "name": "measure: a weight's fraction is dropped",
+   "kind": "expr",
+   "src": "measure('Ab cd', 20, 'serif', 700.9) === measure('Ab cd', 20, 'serif', 700)",
+   "expect": true
+  }
+ ]
+}
