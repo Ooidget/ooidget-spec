@@ -19,13 +19,24 @@ Each file in `tests/` is a JSON object `{ "section", "about", "cases": [ … ] }
 | `drawlist` | `components`, `modules`, `styles`, `tokens` and `root` as for `scene`; `size` (the area, in host units), `zoom` (host units per design unit, default `1`; `0`: fitted), `scale` (device pixels per host unit, default `1`), `state` (a state patch from the host), `inputs` (a list of scene steps) | `expect`: the [draw list](https://ooidget.org/spec/draw-list) `{ spec, rect, zoom, ops, animating, skipped }` of the last frame, as a subset, numbers within 1e-4 |
 | `paragraph` | `runs` (each `{ text, advances }`: `advances` maps a character to its advance, `"*"` any other; a character outside the BMP gives each of its two units that advance), `width`, `options` (`breaking`, `align`, and any of the breaking's parameters; default `{}`) | `expect`: the [paragraph](https://ooidget.org/spec/layers#paragraph-layout)'s lines, each `{ start, end, width, delta, hyphen }` (UTF-16 positions in the runs' texts, one after another; its natural width; what each space grows by; whether it ends at a soft hyphen), numbers within 1e-4 |
 
-A step of a `scene` is one of: `{ "frame": true }`; `{ "down": [x, y] }`, `{ "move": [x, y] }`, `{ "up": [x, y] }`;
-`{ "wheel": [x, y, notches] }`; `{ "key": { key, code, vk, shift, ctrl, alt, meta } }` (`vk` the Windows virtual-key
-code); `{ "text": "…" }` (characters typed, each UTF-16 code unit in turn, as a keyboard's text input arrives);
-`{ "apply": { … } }` (a state patch from the host). A step may combine them, in that order: pointer events, the wheel,
-the key, the text, the patch. A step may also expect `commands`: the commands the host received from it. The cases in
+A step of a `scene` is one of: `{ "frame": true }`; `{ "modifiers": { shift, ctrl, alt } }` (the modifier keys held
+from then on, as a pointer event finds them); `{ "down": [x, y] }`, `{ "move": [x, y] }`, `{ "up": [x, y] }`;
+`{ "context": [x, y] }` (a secondary press: a right-click, a long press); `{ "wheel": [x, y, notches] }`;
+`{ "key": { key, code, vk, shift, ctrl, alt, meta } }` (`vk` the Windows virtual-key code); `{ "text": "…" }`
+(characters typed, each UTF-16 code unit in turn, as a keyboard's text input arrives); `{ "apply": { … } }` (a state
+patch from the host). A step may combine them, in that order: the modifiers, pointer events, the secondary press, the
+wheel, the key, the text, the patch. A step may also expect `commands`: the commands the host received from it;
+`selection`: the root's [text selection](https://ooidget.org/spec/layers#text-selection) after it, `{ anchor, focus }`
+(each `{ path, layer, offset }`) as a subset, or `null` for none; `copied`: the text the host's
+[copy](https://ooidget.org/spec/host#clipboard) hook was last given during the step, exactly, `""` when it was given
+none; `menu`: the [context menu](https://ooidget.org/spec/layers#context-menu) open after it, `{ items, active }` as a
+subset - each item `{ label, shortcut, command, enabled }` or `{ separator: true }`, `active` the highlighted item's
+index or `-1` -, or `null` when none is open. A `scene` or `drawlist` case may give `env`, the host's
+[environment](https://ooidget.org/spec/expressions#the-environment) (`platform`, `dark`). The cases in
 `tests/editing.json` type into multi-line inputs; where an answer would depend on the face's widths, the case says
-which widths it assumes.
+which widths it assumes. Those in `tests/selection.json` select text in selectable layers and use the context menu
+over it; they assume the widths a runtime with no face of the layers' family measures in the reference core: every
+unit half the size wide, lines 1.35 sizes apart.
 
 A `drawlist` case is run on a clock that starts at 0 and moves 16 ms before each frame: a frame; then `state`, when
 given; then each input followed by a frame; then the frame whose draw list is compared. Its numbers are compared within

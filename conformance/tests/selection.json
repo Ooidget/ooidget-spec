@@ -1,0 +1,3364 @@
+{
+ "cases": [
+  {
+   "name": "a drag selects from the press to the nearest caret stops; the press is not the parts'",
+   "kind": "scene",
+   "root": "page",
+   "size": [
+    240,
+    120
+   ],
+   "components": {
+    "page": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "state": {},
+      "interaction": "({ press(s) { return { presses: (s.presses || 0) + 1 } }, click(s) { return { clicks: (s.clicks || 0) + 1 } }, context(s) { return { contexts: (s.contexts || 0) + 1 } } })",
+      "children": [
+       {
+        "use": "text",
+        "bind": "*",
+        "frame": {
+         "l": 0,
+         "t": 0,
+         "w": 240,
+         "h": 120
+        }
+       }
+      ],
+      "layers": []
+     }
+    },
+    "text": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "layers": [
+       {
+        "text": "'hello world'",
+        "box": [
+         0,
+         0,
+         240,
+         20
+        ],
+        "selectable": true
+       },
+       {
+        "text": "'second line here'",
+        "box": [
+         0,
+         40,
+         240,
+         20
+        ],
+        "selectable": true
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "down": [
+      13,
+      8
+     ]
+    },
+    {
+     "move": [
+      37,
+      8
+     ]
+    },
+    {
+     "up": [
+      37,
+      8
+     ],
+     "selection": {
+      "anchor": {
+       "path": "0",
+       "layer": 0,
+       "offset": 2
+      },
+      "focus": {
+       "path": "0",
+       "layer": 0,
+       "offset": 6
+      }
+     }
+    },
+    {
+     "frame": true,
+     "absent": [
+      "presses",
+      "clicks"
+     ]
+    },
+    {
+     "key": {
+      "vk": 67,
+      "ctrl": true
+     },
+     "copied": "llo "
+    }
+   ]
+  },
+  {
+   "name": "a drag backwards selects the same text, its anchor where it was pressed",
+   "kind": "scene",
+   "root": "page",
+   "size": [
+    240,
+    120
+   ],
+   "components": {
+    "page": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "state": {},
+      "interaction": "({ press(s) { return { presses: (s.presses || 0) + 1 } }, click(s) { return { clicks: (s.clicks || 0) + 1 } }, context(s) { return { contexts: (s.contexts || 0) + 1 } } })",
+      "children": [
+       {
+        "use": "text",
+        "bind": "*",
+        "frame": {
+         "l": 0,
+         "t": 0,
+         "w": 240,
+         "h": 120
+        }
+       }
+      ],
+      "layers": []
+     }
+    },
+    "text": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "layers": [
+       {
+        "text": "'hello world'",
+        "box": [
+         0,
+         0,
+         240,
+         20
+        ],
+        "selectable": true
+       },
+       {
+        "text": "'second line here'",
+        "box": [
+         0,
+         40,
+         240,
+         20
+        ],
+        "selectable": true
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "down": [
+      37,
+      8
+     ]
+    },
+    {
+     "move": [
+      13,
+      8
+     ]
+    },
+    {
+     "up": [
+      13,
+      8
+     ],
+     "selection": {
+      "anchor": {
+       "path": "0",
+       "layer": 0,
+       "offset": 6
+      },
+      "focus": {
+       "path": "0",
+       "layer": 0,
+       "offset": 2
+      }
+     }
+    },
+    {
+     "key": {
+      "vk": 67,
+      "ctrl": true
+     },
+     "copied": "llo "
+    }
+   ]
+  },
+  {
+   "name": "a plain click selects nothing, clears the selection, and reaches the parts' press and click",
+   "kind": "scene",
+   "root": "page",
+   "size": [
+    240,
+    120
+   ],
+   "components": {
+    "page": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "state": {},
+      "interaction": "({ press(s) { return { presses: (s.presses || 0) + 1 } }, click(s) { return { clicks: (s.clicks || 0) + 1 } }, context(s) { return { contexts: (s.contexts || 0) + 1 } } })",
+      "children": [
+       {
+        "use": "text",
+        "bind": "*",
+        "frame": {
+         "l": 0,
+         "t": 0,
+         "w": 240,
+         "h": 120
+        }
+       }
+      ],
+      "layers": []
+     }
+    },
+    "text": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "layers": [
+       {
+        "text": "'hello world'",
+        "box": [
+         0,
+         0,
+         240,
+         20
+        ],
+        "selectable": true
+       },
+       {
+        "text": "'second line here'",
+        "box": [
+         0,
+         40,
+         240,
+         20
+        ],
+        "selectable": true
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "down": [
+      13,
+      8
+     ]
+    },
+    {
+     "move": [
+      37,
+      8
+     ]
+    },
+    {
+     "up": [
+      37,
+      8
+     ],
+     "selection": {
+      "anchor": {
+       "path": "0",
+       "layer": 0,
+       "offset": 2
+      },
+      "focus": {
+       "path": "0",
+       "layer": 0,
+       "offset": 6
+      }
+     }
+    },
+    {
+     "down": [
+      13,
+      48
+     ]
+    },
+    {
+     "up": [
+      13,
+      48
+     ],
+     "selection": null,
+     "expect": {
+      "presses": 1,
+      "clicks": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "a double click selects the word under it, a triple click its layer",
+   "kind": "scene",
+   "root": "page",
+   "size": [
+    240,
+    120
+   ],
+   "components": {
+    "page": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "state": {},
+      "interaction": "({ press(s) { return { presses: (s.presses || 0) + 1 } }, click(s) { return { clicks: (s.clicks || 0) + 1 } }, context(s) { return { contexts: (s.contexts || 0) + 1 } } })",
+      "children": [
+       {
+        "use": "text",
+        "bind": "*",
+        "frame": {
+         "l": 0,
+         "t": 0,
+         "w": 240,
+         "h": 120
+        }
+       }
+      ],
+      "layers": []
+     }
+    },
+    "text": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "layers": [
+       {
+        "text": "'hello world'",
+        "box": [
+         0,
+         0,
+         240,
+         20
+        ],
+        "selectable": true
+       },
+       {
+        "text": "'second line here'",
+        "box": [
+         0,
+         40,
+         240,
+         20
+        ],
+        "selectable": true
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "down": [
+      43,
+      8
+     ]
+    },
+    {
+     "up": [
+      43,
+      8
+     ],
+     "selection": null
+    },
+    {
+     "down": [
+      43,
+      8
+     ]
+    },
+    {
+     "up": [
+      43,
+      8
+     ],
+     "selection": {
+      "anchor": {
+       "path": "0",
+       "layer": 0,
+       "offset": 6
+      },
+      "focus": {
+       "path": "0",
+       "layer": 0,
+       "offset": 11
+      }
+     }
+    },
+    {
+     "down": [
+      43,
+      8
+     ]
+    },
+    {
+     "up": [
+      43,
+      8
+     ],
+     "selection": {
+      "anchor": {
+       "path": "0",
+       "layer": 0,
+       "offset": 0
+      },
+      "focus": {
+       "path": "0",
+       "layer": 0,
+       "offset": 11
+      }
+     },
+     "expect": {
+      "clicks": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "Shift and a press extend the selection from its anchor",
+   "kind": "scene",
+   "root": "page",
+   "size": [
+    240,
+    120
+   ],
+   "components": {
+    "page": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "state": {},
+      "interaction": "({ press(s) { return { presses: (s.presses || 0) + 1 } }, click(s) { return { clicks: (s.clicks || 0) + 1 } }, context(s) { return { contexts: (s.contexts || 0) + 1 } } })",
+      "children": [
+       {
+        "use": "text",
+        "bind": "*",
+        "frame": {
+         "l": 0,
+         "t": 0,
+         "w": 240,
+         "h": 120
+        }
+       }
+      ],
+      "layers": []
+     }
+    },
+    "text": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "layers": [
+       {
+        "text": "'hello world'",
+        "box": [
+         0,
+         0,
+         240,
+         20
+        ],
+        "selectable": true
+       },
+       {
+        "text": "'second line here'",
+        "box": [
+         0,
+         40,
+         240,
+         20
+        ],
+        "selectable": true
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "down": [
+      13,
+      8
+     ]
+    },
+    {
+     "move": [
+      37,
+      8
+     ]
+    },
+    {
+     "up": [
+      37,
+      8
+     ],
+     "selection": {
+      "anchor": {
+       "path": "0",
+       "layer": 0,
+       "offset": 2
+      },
+      "focus": {
+       "path": "0",
+       "layer": 0,
+       "offset": 6
+      }
+     }
+    },
+    {
+     "modifiers": {
+      "shift": true
+     },
+     "down": [
+      55,
+      48
+     ]
+    },
+    {
+     "up": [
+      55,
+      48
+     ],
+     "selection": {
+      "anchor": {
+       "path": "0",
+       "layer": 0,
+       "offset": 2
+      },
+      "focus": {
+       "path": "0",
+       "layer": 1,
+       "offset": 9
+      }
+     }
+    },
+    {
+     "key": {
+      "vk": 67,
+      "ctrl": true
+     },
+     "copied": "llo world\n\nsecond li"
+    }
+   ]
+  },
+  {
+   "name": "a drag across layers follows their drawing order, their texts copied a blank line apart",
+   "kind": "scene",
+   "root": "page",
+   "size": [
+    240,
+    120
+   ],
+   "components": {
+    "page": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "state": {},
+      "interaction": "({ press(s) { return { presses: (s.presses || 0) + 1 } }, click(s) { return { clicks: (s.clicks || 0) + 1 } }, context(s) { return { contexts: (s.contexts || 0) + 1 } } })",
+      "children": [
+       {
+        "use": "text",
+        "bind": "*",
+        "frame": {
+         "l": 0,
+         "t": 0,
+         "w": 240,
+         "h": 120
+        }
+       }
+      ],
+      "layers": []
+     }
+    },
+    "text": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "layers": [
+       {
+        "text": "'hello world'",
+        "box": [
+         0,
+         0,
+         240,
+         20
+        ],
+        "selectable": true
+       },
+       {
+        "text": "'second line here'",
+        "box": [
+         0,
+         40,
+         240,
+         20
+        ],
+        "selectable": true
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "down": [
+      13,
+      8
+     ]
+    },
+    {
+     "move": [
+      19,
+      48
+     ]
+    },
+    {
+     "up": [
+      19,
+      48
+     ],
+     "selection": {
+      "anchor": {
+       "path": "0",
+       "layer": 0,
+       "offset": 2
+      },
+      "focus": {
+       "path": "0",
+       "layer": 1,
+       "offset": 3
+      }
+     }
+    },
+    {
+     "key": {
+      "vk": 67,
+      "ctrl": true
+     },
+     "copied": "llo world\n\nsec"
+    }
+   ]
+  },
+  {
+   "name": "a drag between layers ends at the end of the one above; above them all, at the first one's start",
+   "kind": "scene",
+   "root": "page",
+   "size": [
+    240,
+    120
+   ],
+   "components": {
+    "page": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "state": {},
+      "interaction": "({ press(s) { return { presses: (s.presses || 0) + 1 } }, click(s) { return { clicks: (s.clicks || 0) + 1 } }, context(s) { return { contexts: (s.contexts || 0) + 1 } } })",
+      "children": [
+       {
+        "use": "text",
+        "bind": "*",
+        "frame": {
+         "l": 0,
+         "t": 0,
+         "w": 240,
+         "h": 120
+        }
+       }
+      ],
+      "layers": []
+     }
+    },
+    "text": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "layers": [
+       {
+        "text": "'hello world'",
+        "box": [
+         0,
+         0,
+         240,
+         20
+        ],
+        "selectable": true
+       },
+       {
+        "text": "'second line here'",
+        "box": [
+         0,
+         40,
+         240,
+         20
+        ],
+        "selectable": true
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "down": [
+      13,
+      8
+     ]
+    },
+    {
+     "move": [
+      100,
+      30
+     ]
+    },
+    {
+     "up": [
+      100,
+      30
+     ],
+     "selection": {
+      "anchor": {
+       "path": "0",
+       "layer": 0,
+       "offset": 2
+      },
+      "focus": {
+       "path": "0",
+       "layer": 0,
+       "offset": 11
+      }
+     }
+    },
+    {
+     "down": [
+      19,
+      48
+     ]
+    },
+    {
+     "move": [
+      5,
+      -20
+     ]
+    },
+    {
+     "up": [
+      5,
+      -20
+     ],
+     "selection": {
+      "anchor": {
+       "path": "0",
+       "layer": 1,
+       "offset": 3
+      },
+      "focus": {
+       "path": "0",
+       "layer": 0,
+       "offset": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Ctrl or Command with A selects all the root's selectable text, with C copies it; Escape clears it",
+   "kind": "scene",
+   "root": "page",
+   "size": [
+    240,
+    120
+   ],
+   "components": {
+    "page": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "state": {},
+      "interaction": "({ press(s) { return { presses: (s.presses || 0) + 1 } }, click(s) { return { clicks: (s.clicks || 0) + 1 } }, context(s) { return { contexts: (s.contexts || 0) + 1 } } })",
+      "children": [
+       {
+        "use": "text",
+        "bind": "*",
+        "frame": {
+         "l": 0,
+         "t": 0,
+         "w": 240,
+         "h": 120
+        }
+       }
+      ],
+      "layers": []
+     }
+    },
+    "text": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "layers": [
+       {
+        "text": "'hello world'",
+        "box": [
+         0,
+         0,
+         240,
+         20
+        ],
+        "selectable": true
+       },
+       {
+        "text": "'second line here'",
+        "box": [
+         0,
+         40,
+         240,
+         20
+        ],
+        "selectable": true
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "key": {
+      "vk": 65,
+      "ctrl": true
+     },
+     "selection": {
+      "anchor": {
+       "path": "0",
+       "layer": 0,
+       "offset": 0
+      },
+      "focus": {
+       "path": "0",
+       "layer": 1,
+       "offset": 16
+      }
+     }
+    },
+    {
+     "key": {
+      "vk": 67,
+      "meta": true
+     },
+     "copied": "hello world\n\nsecond line here"
+    },
+    {
+     "key": {
+      "vk": 27
+     },
+     "selection": null
+    },
+    {
+     "key": {
+      "vk": 67,
+      "ctrl": true
+     },
+     "copied": ""
+    }
+   ]
+  },
+  {
+   "name": "a press where no selectable text is clears the selection, and is the parts'",
+   "kind": "scene",
+   "root": "page",
+   "size": [
+    240,
+    120
+   ],
+   "components": {
+    "page": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "state": {},
+      "interaction": "({ press(s) { return { presses: (s.presses || 0) + 1 } }, click(s) { return { clicks: (s.clicks || 0) + 1 } }, context(s) { return { contexts: (s.contexts || 0) + 1 } } })",
+      "children": [
+       {
+        "use": "text",
+        "bind": "*",
+        "frame": {
+         "l": 0,
+         "t": 0,
+         "w": 240,
+         "h": 120
+        }
+       }
+      ],
+      "layers": []
+     }
+    },
+    "text": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "layers": [
+       {
+        "text": "'hello world'",
+        "box": [
+         0,
+         0,
+         240,
+         20
+        ],
+        "selectable": true
+       },
+       {
+        "text": "'second line here'",
+        "box": [
+         0,
+         40,
+         240,
+         20
+        ],
+        "selectable": true
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "down": [
+      13,
+      8
+     ]
+    },
+    {
+     "move": [
+      37,
+      8
+     ]
+    },
+    {
+     "up": [
+      37,
+      8
+     ],
+     "selection": {
+      "anchor": {
+       "path": "0",
+       "layer": 0,
+       "offset": 2
+      },
+      "focus": {
+       "path": "0",
+       "layer": 0,
+       "offset": 6
+      }
+     }
+    },
+    {
+     "down": [
+      120,
+      100
+     ]
+    },
+    {
+     "up": [
+      120,
+      100
+     ],
+     "selection": null,
+     "expect": {
+      "presses": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "a selection is dropped by the frame that stops drawing a layer it ends in",
+   "kind": "scene",
+   "root": "page",
+   "size": [
+    240,
+    120
+   ],
+   "components": {
+    "page": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "state": {
+       "on": true
+      },
+      "interaction": "({ press(s) { return { presses: (s.presses || 0) + 1 } }, click(s) { return { clicks: (s.clicks || 0) + 1 } }, context(s) { return { contexts: (s.contexts || 0) + 1 } } })",
+      "children": [
+       {
+        "use": "text",
+        "bind": "*",
+        "frame": {
+         "l": 0,
+         "t": 0,
+         "w": 240,
+         "h": 120
+        }
+       }
+      ],
+      "layers": []
+     }
+    },
+    "text": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "layers": [
+       {
+        "text": "'hello world'",
+        "box": [
+         0,
+         0,
+         240,
+         20
+        ],
+        "selectable": true,
+        "when": "s.on"
+       },
+       {
+        "text": "'second line here'",
+        "box": [
+         0,
+         40,
+         240,
+         20
+        ],
+        "selectable": true
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "down": [
+      13,
+      8
+     ]
+    },
+    {
+     "move": [
+      19,
+      48
+     ]
+    },
+    {
+     "up": [
+      19,
+      48
+     ],
+     "selection": {
+      "anchor": {
+       "path": "0",
+       "layer": 0,
+       "offset": 2
+      },
+      "focus": {
+       "path": "0",
+       "layer": 1,
+       "offset": 3
+      }
+     }
+    },
+    {
+     "apply": {
+      "on": false
+     }
+    },
+    {
+     "frame": true,
+     "selection": null
+    }
+   ]
+  },
+  {
+   "name": "a control's text is the control's: its drag and double click reach its handlers, nothing is selected",
+   "kind": "scene",
+   "root": "page",
+   "size": [
+    240,
+    120
+   ],
+   "components": {
+    "page": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "state": {},
+      "interaction": "({ press(s) { return { presses: (s.presses || 0) + 1 } }, click(s) { return { clicks: (s.clicks || 0) + 1 } }, context(s) { return { contexts: (s.contexts || 0) + 1 } } })",
+      "children": [
+       {
+        "use": "text",
+        "bind": "*",
+        "frame": {
+         "l": 0,
+         "t": 0,
+         "w": 240,
+         "h": 120
+        }
+       },
+       {
+        "use": "button",
+        "frame": {
+         "l": 0,
+         "t": 70,
+         "w": 240,
+         "h": 20
+        }
+       }
+      ],
+      "layers": []
+     }
+    },
+    "text": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "layers": [
+       {
+        "text": "'hello world'",
+        "box": [
+         0,
+         0,
+         240,
+         20
+        ],
+        "selectable": true
+       },
+       {
+        "text": "'second line here'",
+        "box": [
+         0,
+         40,
+         240,
+         20
+        ],
+        "selectable": true
+       }
+      ]
+     }
+    },
+    "button": {
+     "widget": {
+      "size": [
+       240,
+       20
+      ],
+      "interaction": "({ dblclick(s) { return { $cmd: 'twice' } }, drag(s) { return { $cmd: 'dragged' } } })",
+      "layers": [
+       {
+        "text": "'press me'",
+        "box": [
+         0,
+         0,
+         240,
+         20
+        ],
+        "selectable": true
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "down": [
+      11,
+      78
+     ]
+    },
+    {
+     "move": [
+      61,
+      78
+     ]
+    },
+    {
+     "up": [
+      61,
+      78
+     ],
+     "selection": null
+    },
+    {
+     "down": [
+      31,
+      78
+     ]
+    },
+    {
+     "up": [
+      31,
+      78
+     ]
+    },
+    {
+     "down": [
+      31,
+      78
+     ]
+    },
+    {
+     "up": [
+      31,
+      78
+     ],
+     "selection": null,
+     "commands": [
+      {
+       "method": "dragged",
+       "from": "1"
+      },
+      {
+       "method": "twice",
+       "from": "1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a soft hyphen is left out of the copy, where its line breaks and where it does not",
+   "kind": "scene",
+   "root": "page",
+   "size": [
+    240,
+    120
+   ],
+   "components": {
+    "page": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "state": {},
+      "interaction": "({ press(s) { return { presses: (s.presses || 0) + 1 } }, click(s) { return { clicks: (s.clicks || 0) + 1 } }, context(s) { return { contexts: (s.contexts || 0) + 1 } } })",
+      "children": [
+       {
+        "use": "text",
+        "bind": "*",
+        "frame": {
+         "l": 0,
+         "t": 0,
+         "w": 240,
+         "h": 120
+        }
+       }
+      ],
+      "layers": []
+     }
+    },
+    "text": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "layers": [
+       {
+        "text": "'xx­yy'",
+        "box": [
+         0,
+         0,
+         20,
+         40
+        ],
+        "selectable": true,
+        "wrap": true
+       },
+       {
+        "text": "'co­op'",
+        "box": [
+         0,
+         60,
+         240,
+         20
+        ],
+        "selectable": true
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "key": {
+      "vk": 65,
+      "ctrl": true
+     }
+    },
+    {
+     "key": {
+      "vk": 67,
+      "ctrl": true
+     },
+     "copied": "xxyy\n\ncoop"
+    }
+   ]
+  },
+  {
+   "name": "a justified line is hit where its units are drawn, each space widened by its delta",
+   "kind": "scene",
+   "root": "page",
+   "size": [
+    240,
+    120
+   ],
+   "components": {
+    "page": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "state": {},
+      "interaction": "({ press(s) { return { presses: (s.presses || 0) + 1 } }, click(s) { return { clicks: (s.clicks || 0) + 1 } }, context(s) { return { contexts: (s.contexts || 0) + 1 } } })",
+      "children": [
+       {
+        "use": "text",
+        "bind": "*",
+        "frame": {
+         "l": 0,
+         "t": 0,
+         "w": 240,
+         "h": 120
+        }
+       }
+      ],
+      "layers": []
+     }
+    },
+    "text": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "layers": [
+       {
+        "text": "'aa bb cc dd'",
+        "box": [
+         0,
+         0,
+         60,
+         40
+        ],
+        "selectable": true,
+        "align": "justify"
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "down": [
+      1,
+      8
+     ]
+    },
+    {
+     "move": [
+      47,
+      8
+     ]
+    },
+    {
+     "up": [
+      47,
+      8
+     ],
+     "selection": {
+      "anchor": {
+       "path": "0",
+       "layer": 0,
+       "offset": 0
+      },
+      "focus": {
+       "path": "0",
+       "layer": 0,
+       "offset": 6
+      }
+     }
+    },
+    {
+     "key": {
+      "vk": 67,
+      "ctrl": true
+     },
+     "copied": "aa bb "
+    }
+   ]
+  },
+  {
+   "name": "a right-click on the selection opens the runtime's menu, Copy and Select All; Copy chosen copies",
+   "kind": "scene",
+   "root": "page",
+   "size": [
+    240,
+    120
+   ],
+   "components": {
+    "page": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "state": {},
+      "interaction": "({ press(s) { return { presses: (s.presses || 0) + 1 } }, click(s) { return { clicks: (s.clicks || 0) + 1 } }, context(s) { return { contexts: (s.contexts || 0) + 1 } } })",
+      "children": [
+       {
+        "use": "text",
+        "bind": "*",
+        "frame": {
+         "l": 0,
+         "t": 0,
+         "w": 240,
+         "h": 120
+        }
+       }
+      ],
+      "layers": []
+     }
+    },
+    "text": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "layers": [
+       {
+        "text": "'hello world'",
+        "box": [
+         0,
+         0,
+         240,
+         20
+        ],
+        "selectable": true
+       },
+       {
+        "text": "'second line here'",
+        "box": [
+         0,
+         40,
+         240,
+         20
+        ],
+        "selectable": true
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "down": [
+      13,
+      8
+     ]
+    },
+    {
+     "move": [
+      37,
+      8
+     ]
+    },
+    {
+     "up": [
+      37,
+      8
+     ],
+     "selection": {
+      "anchor": {
+       "path": "0",
+       "layer": 0,
+       "offset": 2
+      },
+      "focus": {
+       "path": "0",
+       "layer": 0,
+       "offset": 6
+      }
+     }
+    },
+    {
+     "context": [
+      25,
+      8
+     ],
+     "menu": {
+      "items": [
+       {
+        "label": "Copy",
+        "shortcut": "Ctrl+C",
+        "enabled": true
+       },
+       {
+        "separator": true
+       },
+       {
+        "label": "Select All",
+        "shortcut": "Ctrl+A",
+        "enabled": true
+       }
+      ],
+      "active": -1
+     },
+     "absent": [
+      "contexts"
+     ]
+    },
+    {
+     "key": {
+      "vk": 40
+     },
+     "menu": {
+      "active": 0
+     }
+    },
+    {
+     "key": {
+      "vk": 13
+     },
+     "menu": null,
+     "copied": "llo "
+    }
+   ]
+  },
+  {
+   "name": "the menu's shortcuts are Command's on macOS",
+   "kind": "scene",
+   "root": "page",
+   "size": [
+    240,
+    120
+   ],
+   "components": {
+    "page": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "state": {},
+      "interaction": "({ press(s) { return { presses: (s.presses || 0) + 1 } }, click(s) { return { clicks: (s.clicks || 0) + 1 } }, context(s) { return { contexts: (s.contexts || 0) + 1 } } })",
+      "children": [
+       {
+        "use": "text",
+        "bind": "*",
+        "frame": {
+         "l": 0,
+         "t": 0,
+         "w": 240,
+         "h": 120
+        }
+       }
+      ],
+      "layers": []
+     }
+    },
+    "text": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "layers": [
+       {
+        "text": "'hello world'",
+        "box": [
+         0,
+         0,
+         240,
+         20
+        ],
+        "selectable": true
+       },
+       {
+        "text": "'second line here'",
+        "box": [
+         0,
+         40,
+         240,
+         20
+        ],
+        "selectable": true
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "down": [
+      13,
+      8
+     ]
+    },
+    {
+     "move": [
+      37,
+      8
+     ]
+    },
+    {
+     "up": [
+      37,
+      8
+     ],
+     "selection": {
+      "anchor": {
+       "path": "0",
+       "layer": 0,
+       "offset": 2
+      },
+      "focus": {
+       "path": "0",
+       "layer": 0,
+       "offset": 6
+      }
+     }
+    },
+    {
+     "context": [
+      25,
+      8
+     ],
+     "menu": {
+      "items": [
+       {
+        "shortcut": "⌘C"
+       },
+       {
+        "separator": true
+       },
+       {
+        "shortcut": "⌘A"
+       }
+      ]
+     }
+    }
+   ],
+   "env": {
+    "platform": "macos"
+   }
+  },
+  {
+   "name": "a right-click on text with nothing selected offers Select All, Copy disabled and skipped",
+   "kind": "scene",
+   "root": "page",
+   "size": [
+    240,
+    120
+   ],
+   "components": {
+    "page": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "state": {},
+      "interaction": "({ press(s) { return { presses: (s.presses || 0) + 1 } }, click(s) { return { clicks: (s.clicks || 0) + 1 } }, context(s) { return { contexts: (s.contexts || 0) + 1 } } })",
+      "children": [
+       {
+        "use": "text",
+        "bind": "*",
+        "frame": {
+         "l": 0,
+         "t": 0,
+         "w": 240,
+         "h": 120
+        }
+       }
+      ],
+      "layers": []
+     }
+    },
+    "text": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "layers": [
+       {
+        "text": "'hello world'",
+        "box": [
+         0,
+         0,
+         240,
+         20
+        ],
+        "selectable": true
+       },
+       {
+        "text": "'second line here'",
+        "box": [
+         0,
+         40,
+         240,
+         20
+        ],
+        "selectable": true
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "context": [
+      25,
+      8
+     ],
+     "menu": {
+      "items": [
+       {
+        "label": "Copy",
+        "enabled": false
+       },
+       {
+        "separator": true
+       },
+       {
+        "label": "Select All",
+        "enabled": true
+       }
+      ]
+     }
+    },
+    {
+     "key": {
+      "vk": 40
+     },
+     "menu": {
+      "active": 2
+     }
+    },
+    {
+     "key": {
+      "vk": 38
+     },
+     "menu": {
+      "active": 2
+     }
+    },
+    {
+     "key": {
+      "vk": 13
+     },
+     "menu": null,
+     "selection": {
+      "anchor": {
+       "path": "0",
+       "layer": 0,
+       "offset": 0
+      },
+      "focus": {
+       "path": "0",
+       "layer": 1,
+       "offset": 16
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "a right-click on selectable text outside the selection clears it and offers Select All, Copy disabled",
+   "kind": "scene",
+   "root": "page",
+   "size": [
+    240,
+    120
+   ],
+   "components": {
+    "page": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "state": {},
+      "interaction": "({ press(s) { return { presses: (s.presses || 0) + 1 } }, click(s) { return { clicks: (s.clicks || 0) + 1 } }, context(s) { return { contexts: (s.contexts || 0) + 1 } } })",
+      "children": [
+       {
+        "use": "text",
+        "bind": "*",
+        "frame": {
+         "l": 0,
+         "t": 0,
+         "w": 240,
+         "h": 120
+        }
+       }
+      ],
+      "layers": []
+     }
+    },
+    "text": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "layers": [
+       {
+        "text": "'hello world'",
+        "box": [
+         0,
+         0,
+         240,
+         20
+        ],
+        "selectable": true
+       },
+       {
+        "text": "'second line here'",
+        "box": [
+         0,
+         40,
+         240,
+         20
+        ],
+        "selectable": true
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "down": [
+      13,
+      8
+     ]
+    },
+    {
+     "move": [
+      37,
+      8
+     ]
+    },
+    {
+     "up": [
+      37,
+      8
+     ],
+     "selection": {
+      "anchor": {
+       "path": "0",
+       "layer": 0,
+       "offset": 2
+      },
+      "focus": {
+       "path": "0",
+       "layer": 0,
+       "offset": 6
+      }
+     }
+    },
+    {
+     "context": [
+      55,
+      48
+     ],
+     "selection": null,
+     "menu": {
+      "items": [
+       {
+        "label": "Copy",
+        "enabled": false
+       },
+       {
+        "separator": true
+       },
+       {
+        "label": "Select All",
+        "enabled": true
+       }
+      ]
+     },
+     "absent": [
+      "contexts"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a right-click where no selectable text is, is the parts' context as before",
+   "kind": "scene",
+   "root": "page",
+   "size": [
+    240,
+    120
+   ],
+   "components": {
+    "page": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "state": {},
+      "interaction": "({ press(s) { return { presses: (s.presses || 0) + 1 } }, click(s) { return { clicks: (s.clicks || 0) + 1 } }, context(s) { return { contexts: (s.contexts || 0) + 1 } } })",
+      "children": [
+       {
+        "use": "text",
+        "bind": "*",
+        "frame": {
+         "l": 0,
+         "t": 0,
+         "w": 240,
+         "h": 120
+        }
+       }
+      ],
+      "layers": []
+     }
+    },
+    "text": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "layers": [
+       {
+        "text": "'hello world'",
+        "box": [
+         0,
+         0,
+         240,
+         20
+        ],
+        "selectable": true
+       },
+       {
+        "text": "'second line here'",
+        "box": [
+         0,
+         40,
+         240,
+         20
+        ],
+        "selectable": true
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "context": [
+      120,
+      100
+     ],
+     "menu": null,
+     "expect": {
+      "contexts": 1
+     }
+    },
+    {
+     "down": [
+      13,
+      8
+     ]
+    },
+    {
+     "move": [
+      37,
+      8
+     ]
+    },
+    {
+     "up": [
+      37,
+      8
+     ],
+     "selection": {
+      "anchor": {
+       "path": "0",
+       "layer": 0,
+       "offset": 2
+      },
+      "focus": {
+       "path": "0",
+       "layer": 0,
+       "offset": 6
+      }
+     }
+    },
+    {
+     "context": [
+      120,
+      100
+     ],
+     "menu": null,
+     "expect": {
+      "contexts": 2
+     },
+     "selection": {
+      "anchor": {
+       "path": "0",
+       "layer": 0,
+       "offset": 2
+      },
+      "focus": {
+       "path": "0",
+       "layer": 0,
+       "offset": 6
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "Escape closes the menu and keeps the selection; a press outside it closes it and is nobody's",
+   "kind": "scene",
+   "root": "page",
+   "size": [
+    240,
+    120
+   ],
+   "components": {
+    "page": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "state": {},
+      "interaction": "({ press(s) { return { presses: (s.presses || 0) + 1 } }, click(s) { return { clicks: (s.clicks || 0) + 1 } }, context(s) { return { contexts: (s.contexts || 0) + 1 } } })",
+      "children": [
+       {
+        "use": "text",
+        "bind": "*",
+        "frame": {
+         "l": 0,
+         "t": 0,
+         "w": 240,
+         "h": 120
+        }
+       }
+      ],
+      "layers": []
+     }
+    },
+    "text": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "layers": [
+       {
+        "text": "'hello world'",
+        "box": [
+         0,
+         0,
+         240,
+         20
+        ],
+        "selectable": true
+       },
+       {
+        "text": "'second line here'",
+        "box": [
+         0,
+         40,
+         240,
+         20
+        ],
+        "selectable": true
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "down": [
+      13,
+      8
+     ]
+    },
+    {
+     "move": [
+      37,
+      8
+     ]
+    },
+    {
+     "up": [
+      37,
+      8
+     ],
+     "selection": {
+      "anchor": {
+       "path": "0",
+       "layer": 0,
+       "offset": 2
+      },
+      "focus": {
+       "path": "0",
+       "layer": 0,
+       "offset": 6
+      }
+     }
+    },
+    {
+     "context": [
+      25,
+      8
+     ]
+    },
+    {
+     "key": {
+      "vk": 27
+     },
+     "menu": null,
+     "selection": {
+      "anchor": {
+       "path": "0",
+       "layer": 0,
+       "offset": 2
+      },
+      "focus": {
+       "path": "0",
+       "layer": 0,
+       "offset": 6
+      }
+     }
+    },
+    {
+     "context": [
+      25,
+      8
+     ]
+    },
+    {
+     "down": [
+      235,
+      115
+     ]
+    },
+    {
+     "up": [
+      235,
+      115
+     ],
+     "menu": null,
+     "selection": {
+      "anchor": {
+       "path": "0",
+       "layer": 0,
+       "offset": 2
+      },
+      "focus": {
+       "path": "0",
+       "layer": 0,
+       "offset": 6
+      }
+     },
+     "absent": [
+      "presses"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "the menu closes in the frame its instance leaves the tree",
+   "kind": "scene",
+   "root": "page",
+   "size": [
+    240,
+    120
+   ],
+   "components": {
+    "page": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "state": {
+       "show": true
+      },
+      "interaction": "({ press(s) { return { presses: (s.presses || 0) + 1 } }, click(s) { return { clicks: (s.clicks || 0) + 1 } }, context(s) { return { contexts: (s.contexts || 0) + 1 } } })",
+      "children": [
+       {
+        "use": "text",
+        "bind": "*",
+        "frame": {
+         "l": 0,
+         "t": 0,
+         "w": 240,
+         "h": 120
+        },
+        "when": "s.show"
+       }
+      ],
+      "layers": []
+     }
+    },
+    "text": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "layers": [
+       {
+        "text": "'hello world'",
+        "box": [
+         0,
+         0,
+         240,
+         20
+        ],
+        "selectable": true
+       },
+       {
+        "text": "'second line here'",
+        "box": [
+         0,
+         40,
+         240,
+         20
+        ],
+        "selectable": true
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "down": [
+      13,
+      8
+     ]
+    },
+    {
+     "move": [
+      37,
+      8
+     ]
+    },
+    {
+     "up": [
+      37,
+      8
+     ],
+     "selection": {
+      "anchor": {
+       "path": "0",
+       "layer": 0,
+       "offset": 2
+      },
+      "focus": {
+       "path": "0",
+       "layer": 0,
+       "offset": 6
+      }
+     }
+    },
+    {
+     "context": [
+      25,
+      8
+     ],
+     "menu": {
+      "items": [
+       {
+        "label": "Copy",
+        "shortcut": "Ctrl+C",
+        "enabled": true
+       },
+       {
+        "separator": true
+       },
+       {
+        "label": "Select All",
+        "shortcut": "Ctrl+A",
+        "enabled": true
+       }
+      ]
+     }
+    },
+    {
+     "apply": {
+      "show": false
+     }
+    },
+    {
+     "frame": true,
+     "menu": null,
+     "selection": null
+    }
+   ]
+  },
+  {
+   "name": "the menu opened with nothing selected closes in the frame its instance leaves the tree",
+   "kind": "scene",
+   "root": "page",
+   "size": [
+    240,
+    120
+   ],
+   "components": {
+    "page": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "state": {
+       "show": true
+      },
+      "interaction": "({ press(s) { return { presses: (s.presses || 0) + 1 } }, click(s) { return { clicks: (s.clicks || 0) + 1 } }, context(s) { return { contexts: (s.contexts || 0) + 1 } } })",
+      "children": [
+       {
+        "use": "text",
+        "bind": "*",
+        "frame": {
+         "l": 0,
+         "t": 0,
+         "w": 240,
+         "h": 120
+        },
+        "when": "s.show"
+       }
+      ],
+      "layers": []
+     }
+    },
+    "text": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "layers": [
+       {
+        "text": "'hello world'",
+        "box": [
+         0,
+         0,
+         240,
+         20
+        ],
+        "selectable": true
+       },
+       {
+        "text": "'second line here'",
+        "box": [
+         0,
+         40,
+         240,
+         20
+        ],
+        "selectable": true
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "context": [
+      25,
+      8
+     ],
+     "menu": {
+      "items": [
+       {
+        "label": "Copy",
+        "enabled": false
+       },
+       {
+        "separator": true
+       },
+       {
+        "label": "Select All",
+        "enabled": true
+       }
+      ]
+     }
+    },
+    {
+     "apply": {
+      "show": false
+     }
+    },
+    {
+     "frame": true,
+     "menu": null
+    }
+   ]
+  },
+  {
+   "name": "Shift+F10 opens the menu over the selection",
+   "kind": "scene",
+   "root": "page",
+   "size": [
+    240,
+    120
+   ],
+   "components": {
+    "page": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "state": {},
+      "interaction": "({ press(s) { return { presses: (s.presses || 0) + 1 } }, click(s) { return { clicks: (s.clicks || 0) + 1 } }, context(s) { return { contexts: (s.contexts || 0) + 1 } } })",
+      "children": [
+       {
+        "use": "text",
+        "bind": "*",
+        "frame": {
+         "l": 0,
+         "t": 0,
+         "w": 240,
+         "h": 120
+        }
+       }
+      ],
+      "layers": []
+     }
+    },
+    "text": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "layers": [
+       {
+        "text": "'hello world'",
+        "box": [
+         0,
+         0,
+         240,
+         20
+        ],
+        "selectable": true
+       },
+       {
+        "text": "'second line here'",
+        "box": [
+         0,
+         40,
+         240,
+         20
+        ],
+        "selectable": true
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "down": [
+      13,
+      8
+     ]
+    },
+    {
+     "move": [
+      37,
+      8
+     ]
+    },
+    {
+     "up": [
+      37,
+      8
+     ],
+     "selection": {
+      "anchor": {
+       "path": "0",
+       "layer": 0,
+       "offset": 2
+      },
+      "focus": {
+       "path": "0",
+       "layer": 0,
+       "offset": 6
+      }
+     }
+    },
+    {
+     "key": {
+      "vk": 121,
+      "shift": true
+     },
+     "menu": {
+      "items": [
+       {
+        "label": "Copy",
+        "shortcut": "Ctrl+C",
+        "enabled": true
+       },
+       {
+        "separator": true
+       },
+       {
+        "label": "Select All",
+        "shortcut": "Ctrl+A",
+        "enabled": true
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "a component's contextItems follow the runtime's after a separator; one chosen is a command with the selected text",
+   "kind": "scene",
+   "root": "page",
+   "size": [
+    240,
+    120
+   ],
+   "components": {
+    "page": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "state": {},
+      "interaction": "({ press(s) { return { presses: (s.presses || 0) + 1 } }, click(s) { return { clicks: (s.clicks || 0) + 1 } }, context(s) { return { contexts: (s.contexts || 0) + 1 } } })",
+      "children": [
+       {
+        "use": "text",
+        "bind": "*",
+        "frame": {
+         "l": 0,
+         "t": 0,
+         "w": 240,
+         "h": 120
+        }
+       }
+      ],
+      "layers": [],
+      "contextItems": [
+       {
+        "label": "Ask the agent",
+        "command": "agent.ask"
+       }
+      ]
+     }
+    },
+    "text": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "layers": [
+       {
+        "text": "'hello world'",
+        "box": [
+         0,
+         0,
+         240,
+         20
+        ],
+        "selectable": true
+       },
+       {
+        "text": "'second line here'",
+        "box": [
+         0,
+         40,
+         240,
+         20
+        ],
+        "selectable": true
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "down": [
+      13,
+      8
+     ]
+    },
+    {
+     "move": [
+      37,
+      8
+     ]
+    },
+    {
+     "up": [
+      37,
+      8
+     ],
+     "selection": {
+      "anchor": {
+       "path": "0",
+       "layer": 0,
+       "offset": 2
+      },
+      "focus": {
+       "path": "0",
+       "layer": 0,
+       "offset": 6
+      }
+     }
+    },
+    {
+     "context": [
+      25,
+      8
+     ],
+     "menu": {
+      "items": [
+       {
+        "label": "Copy"
+       },
+       {
+        "separator": true
+       },
+       {
+        "label": "Select All"
+       },
+       {
+        "separator": true
+       },
+       {
+        "label": "Ask the agent",
+        "enabled": true
+       }
+      ]
+     }
+    },
+    {
+     "key": {
+      "vk": 40
+     }
+    },
+    {
+     "key": {
+      "vk": 40
+     }
+    },
+    {
+     "key": {
+      "vk": 40
+     },
+     "menu": {
+      "active": 4
+     }
+    },
+    {
+     "key": {
+      "vk": 13
+     },
+     "menu": null,
+     "commands": [
+      {
+       "method": "agent.ask",
+       "params": {
+        "text": "llo "
+       },
+       "from": "0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "selected text is drawn with a fill per line under its glyphs, in the selection's colour; a line of text placed as without selectable",
+   "kind": "drawlist",
+   "root": "page",
+   "size": [
+    240,
+    120
+   ],
+   "components": {
+    "page": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "state": {},
+      "interaction": "({ press(s) { return { presses: (s.presses || 0) + 1 } }, click(s) { return { clicks: (s.clicks || 0) + 1 } }, context(s) { return { contexts: (s.contexts || 0) + 1 } } })",
+      "children": [
+       {
+        "use": "text",
+        "bind": "*",
+        "frame": {
+         "l": 0,
+         "t": 0,
+         "w": 240,
+         "h": 120
+        }
+       }
+      ],
+      "layers": []
+     }
+    },
+    "text": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "layers": [
+       {
+        "text": "'hello world'",
+        "box": [
+         0,
+         0,
+         240,
+         20
+        ],
+        "selectable": true
+       },
+       {
+        "text": "'second line here'",
+        "box": [
+         0,
+         40,
+         240,
+         20
+        ],
+        "selectable": true
+       }
+      ]
+     }
+    }
+   },
+   "inputs": [
+    {
+     "down": [
+      13,
+      8
+     ]
+    },
+    {
+     "move": [
+      19,
+      48
+     ]
+    },
+    {
+     "up": [
+      19,
+      48
+     ]
+    }
+   ],
+   "expect": {
+    "ops": [
+     {
+      "op": "group",
+      "path": "0",
+      "ops": [
+       {
+        "op": "runs",
+        "fills": [
+         {
+          "rect": [
+           12,
+           3.7,
+           54,
+           16.2
+          ],
+          "color": "#3d7bd9",
+          "alpha": 0.35
+         }
+        ],
+        "lines": [
+         {
+          "start": 0,
+          "end": 11
+         }
+        ]
+       },
+       {
+        "op": "runs",
+        "fills": [
+         {
+          "rect": [
+           0,
+           43.7,
+           18,
+           16.2
+          ],
+          "color": "#3d7bd9",
+          "alpha": 0.35
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "the selection token gives the highlight's colour and opacity",
+   "kind": "drawlist",
+   "root": "page",
+   "size": [
+    240,
+    120
+   ],
+   "components": {
+    "page": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "state": {},
+      "interaction": "({ press(s) { return { presses: (s.presses || 0) + 1 } }, click(s) { return { clicks: (s.clicks || 0) + 1 } }, context(s) { return { contexts: (s.contexts || 0) + 1 } } })",
+      "children": [
+       {
+        "use": "text",
+        "bind": "*",
+        "frame": {
+         "l": 0,
+         "t": 0,
+         "w": 240,
+         "h": 120
+        }
+       }
+      ],
+      "layers": []
+     }
+    },
+    "text": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "layers": [
+       {
+        "text": "'hello world'",
+        "box": [
+         0,
+         0,
+         240,
+         20
+        ],
+        "selectable": true
+       },
+       {
+        "text": "'second line here'",
+        "box": [
+         0,
+         40,
+         240,
+         20
+        ],
+        "selectable": true
+       }
+      ]
+     }
+    }
+   },
+   "inputs": [
+    {
+     "key": {
+      "vk": 65,
+      "ctrl": true
+     }
+    }
+   ],
+   "expect": {
+    "ops": [
+     {
+      "op": "group",
+      "ops": [
+       {
+        "op": "runs",
+        "fills": [
+         {
+          "color": "#ff0000",
+          "alpha": 0.50196
+         }
+        ]
+       },
+       {
+        "op": "runs"
+       }
+      ]
+     }
+    ]
+   },
+   "tokens": [
+    {
+     "selection": {
+      "$value": "#ff000080",
+      "$type": "color"
+     }
+    }
+   ]
+  },
+  {
+   "name": "a runs layer that does not wrap, break or justify is centred, selectable or not",
+   "kind": "drawlist",
+   "root": "page",
+   "size": [
+    240,
+    120
+   ],
+   "components": {
+    "page": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "state": {},
+      "interaction": "({ press(s) { return { presses: (s.presses || 0) + 1 } }, click(s) { return { clicks: (s.clicks || 0) + 1 } }, context(s) { return { contexts: (s.contexts || 0) + 1 } } })",
+      "children": [
+       {
+        "use": "text",
+        "bind": "*",
+        "frame": {
+         "l": 0,
+         "t": 0,
+         "w": 240,
+         "h": 120
+        }
+       }
+      ],
+      "layers": []
+     }
+    },
+    "text": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "layers": [
+       {
+        "runs": [
+         {
+          "text": "'hi'"
+         }
+        ],
+        "box": [
+         0,
+         0,
+         240,
+         20
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "inputs": [],
+   "expect": {
+    "ops": [
+     {
+      "op": "group",
+      "ops": [
+       {
+        "op": "runs",
+        "align": "center"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "a selectable runs layer keeps its default alignment and its line: centred, its baseline where a line of runs has it",
+   "kind": "drawlist",
+   "root": "page",
+   "size": [
+    240,
+    120
+   ],
+   "components": {
+    "page": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "state": {},
+      "interaction": "({ press(s) { return { presses: (s.presses || 0) + 1 } }, click(s) { return { clicks: (s.clicks || 0) + 1 } }, context(s) { return { contexts: (s.contexts || 0) + 1 } } })",
+      "children": [
+       {
+        "use": "text",
+        "bind": "*",
+        "frame": {
+         "l": 0,
+         "t": 0,
+         "w": 240,
+         "h": 120
+        }
+       }
+      ],
+      "layers": []
+     }
+    },
+    "text": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "layers": [
+       {
+        "runs": [
+         {
+          "text": "'hi'"
+         }
+        ],
+        "box": [
+         0,
+         0,
+         240,
+         20
+        ],
+        "selectable": true
+       }
+      ]
+     }
+    }
+   },
+   "inputs": [],
+   "expect": {
+    "ops": [
+     {
+      "op": "group",
+      "ops": [
+       {
+        "op": "runs",
+        "align": "center",
+        "valign": "middle",
+        "lines": [
+         {
+          "start": 0,
+          "end": 2,
+          "x": 114,
+          "baseline": 14.2
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "a soft hyphen on an unbroken line of runs is drawn nowhere: its op's text the four characters drawn",
+   "kind": "drawlist",
+   "root": "page",
+   "size": [
+    240,
+    120
+   ],
+   "components": {
+    "page": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "state": {},
+      "interaction": "({ press(s) { return { presses: (s.presses || 0) + 1 } }, click(s) { return { clicks: (s.clicks || 0) + 1 } }, context(s) { return { contexts: (s.contexts || 0) + 1 } } })",
+      "children": [
+       {
+        "use": "text",
+        "bind": "*",
+        "frame": {
+         "l": 0,
+         "t": 0,
+         "w": 240,
+         "h": 120
+        }
+       }
+      ],
+      "layers": []
+     }
+    },
+    "text": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "layers": [
+       {
+        "runs": [
+         {
+          "text": "'co­op'"
+         }
+        ],
+        "box": [
+         0,
+         0,
+         240,
+         20
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "inputs": [],
+   "expect": {
+    "ops": [
+     {
+      "op": "group",
+      "ops": [
+       {
+        "op": "runs",
+        "runs": [
+         {
+          "text": "coop"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "a soft hyphen on an unbroken selectable line of runs is drawn nowhere: one line, not ended at it",
+   "kind": "drawlist",
+   "root": "page",
+   "size": [
+    240,
+    120
+   ],
+   "components": {
+    "page": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "state": {},
+      "interaction": "({ press(s) { return { presses: (s.presses || 0) + 1 } }, click(s) { return { clicks: (s.clicks || 0) + 1 } }, context(s) { return { contexts: (s.contexts || 0) + 1 } } })",
+      "children": [
+       {
+        "use": "text",
+        "bind": "*",
+        "frame": {
+         "l": 0,
+         "t": 0,
+         "w": 240,
+         "h": 120
+        }
+       }
+      ],
+      "layers": []
+     }
+    },
+    "text": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "layers": [
+       {
+        "runs": [
+         {
+          "text": "'co­op'"
+         }
+        ],
+        "box": [
+         0,
+         0,
+         240,
+         20
+        ],
+        "selectable": true
+       }
+      ]
+     }
+    }
+   },
+   "inputs": [],
+   "expect": {
+    "ops": [
+     {
+      "op": "group",
+      "ops": [
+       {
+        "op": "runs",
+        "lines": [
+         {
+          "start": 0,
+          "end": 5,
+          "hyphen": false,
+          "x": 108
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
