@@ -38,7 +38,7 @@ index or `-1` -, or `null` when none is open; and `absent`: names the root's sta
 which widths it assumes. Those in `tests/selection.json` select text in selectable layers and use the context menu
 over it; they assume the widths a runtime with no face of the layers' family measures in the reference core: every
 unit half the size wide, lines 1.35 sizes apart. The cases in `tests/lines.json` and `tests/decorate.json` assume the
-same widths. The scenes in `tests/parts.json` assume a runtime whose host shows its own menus, which receives a part's
+same widths (no case measures a weight: the runner has no face to tell one by). The scenes in `tests/parts.json` assume a runtime whose host shows its own menus, which receives a part's
 menu as the command `$menu`, and no clipboard text; a runtime that draws part menus itself runs them as such a host.
 `tests/children.json` holds motions in children's places and virtual lists. No step yet chooses a part menu's item or
 sets a selection as a host does, so the suite does not test them.

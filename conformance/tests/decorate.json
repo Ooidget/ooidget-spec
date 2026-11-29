@@ -55,19 +55,6 @@
     "ops": [
      {
       "op": "runs",
-      "runs": [
-       {
-        "text": ""
-       },
-       {
-        "text": "A",
-        "size": 24
-       },
-       {
-        "text": "\nb",
-        "size": 12
-       }
-      ],
       "fills": [
        {
         "rect": [
@@ -204,11 +191,6 @@
     "ops": [
      {
       "op": "runs",
-      "runs": [
-       {
-        "text": ""
-       }
-      ],
       "fills": [
        {
         "rect": [

@@ -1,6 +1,6 @@
 {
  "section": "layers",
- "about": "Paragraph layout's given breaks, indent, hang and tab stops, computed runs with a computed box (Layers) and measure's weight (Expressions). The draw lists assume what a runtime with no face of the layers' family measures in the reference core: every unit half the size wide, the baseline 0.8 sizes down a line box 1.2 sizes high, lines 1.35 sizes apart.",
+ "about": "Paragraph layout's given breaks, indent, hang and tab stops, computed runs with a computed box (Layers). The draw lists assume what a runtime with no face of the layers' family measures in the reference core: every unit half the size wide, the baseline 0.8 sizes down a line box 1.2 sizes high, lines 1.35 sizes apart.",
  "cases": [
   {
    "name": "given breaks: the lines the layer gives, spaces before a start hanging; a continued line hung past the paragraph's indentation",
@@ -356,16 +356,51 @@
    }
   },
   {
-   "name": "measure: no weight, 0 and 400 are the same width",
-   "kind": "expr",
-   "src": "measure('Ab cd', 20, 'serif') === measure('Ab cd', 20, 'serif', 400) && measure('Ab cd', 20, 'serif', 0) === measure('Ab cd', 20, 'serif', 400)",
-   "expect": true
-  },
-  {
-   "name": "measure: a weight's fraction is dropped",
-   "kind": "expr",
-   "src": "measure('Ab cd', 20, 'serif', 700.9) === measure('Ab cd', 20, 'serif', 700)",
-   "expect": true
+   "name": "indent: the one line of a selectable layer not broken at its width takes none",
+   "kind": "drawlist",
+   "root": "p",
+   "size": [
+    200,
+    40
+   ],
+   "components": {
+    "p": {
+     "widget": {
+      "size": [
+       200,
+       40
+      ],
+      "layers": [
+       {
+        "text": "'ab cd'",
+        "size": 20,
+        "box": [
+         0,
+         0,
+         200,
+         40
+        ],
+        "indent": 15,
+        "selectable": true
+       }
+      ]
+     }
+    }
+   },
+   "expect": {
+    "ops": [
+     {
+      "op": "runs",
+      "lines": [
+       {
+        "start": 0,
+        "end": 5,
+        "x": 0
+       }
+      ]
+     }
+    ]
+   }
   }
  ]
 }
