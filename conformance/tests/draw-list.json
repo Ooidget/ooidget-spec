@@ -640,6 +640,82 @@
    }
   },
   {
+   "name": "an image's radius: a number, each corner's, computed, or none, as the layer gives them at any zoom",
+   "kind": "drawlist",
+   "root": "a",
+   "size": [
+    128,
+    128
+   ],
+   "zoom": 2,
+   "components": {
+    "a": {
+     "widget": {
+      "size": [
+       64,
+       64
+      ],
+      "state": {
+       "r": 4
+      },
+      "layers": [
+       {
+        "image": "plate.png",
+        "radius": 6
+       },
+       {
+        "image": "plate.png",
+        "radius": [
+         8,
+         8,
+         0,
+         0
+        ]
+       },
+       {
+        "image": "plate.png",
+        "radiusExpr": "s.r * 2"
+       },
+       {
+        "image": "plate.png"
+       }
+      ]
+     }
+    }
+   },
+   "expect": {
+    "ops": [
+     {
+      "op": "image",
+      "rect": [
+       0,
+       0,
+       64,
+       64
+      ],
+      "radius": 6
+     },
+     {
+      "op": "image",
+      "radius": [
+       8,
+       8,
+       0,
+       0
+      ]
+     },
+     {
+      "op": "image",
+      "radius": 8
+     },
+     {
+      "op": "image",
+      "radius": 0
+     }
+    ]
+   }
+  },
+  {
    "name": "an SVG layer: one document over the instance's box, with the layer's opacity",
    "kind": "drawlist",
    "root": "a",
