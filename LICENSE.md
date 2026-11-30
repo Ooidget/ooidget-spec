@@ -8,6 +8,9 @@ Copyright (c) 2026 Ooidget Contributors.
 - **The logo** (`logo/`): not licensed for reuse; it identifies the Ooidget project. Using it to refer to Ooidget is
   welcome.
 
+The faces under `conformance/app/fonts/` are not under the MIT licence: JetBrains Mono (a subset), Copyright 2020 The
+JetBrains Mono Project Authors, under the [SIL Open Font License 1.1](conformance/app/fonts/JetBrainsMono-OFL.txt).
+
 ## MIT
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated

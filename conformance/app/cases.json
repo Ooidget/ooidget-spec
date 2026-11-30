@@ -1,0 +1,555 @@
+{
+  "section": "app-host",
+  "about": "The application host interface, through a headless window of each runtime: what it must observe, and where a runtime differs.",
+  "cases": [
+    {
+      "name": "state: the root's initial members are its state; what the application sets is not reported back",
+      "steps": [
+        { "open": { "root": "form", "width": 400, "height": 300 } },
+        { "draw": null },
+        { "observe": "opened" },
+        { "set": { "name": "Bea", "count": 2 } },
+        { "draw": null },
+        { "observe": "set" },
+        { "click": [50, 144] },
+        { "draw": null },
+        { "observe": "input" }
+      ],
+      "expect": {
+        "opened": { "state.name": "Ada", "state.count": 0, "changes": [] },
+        "set": { "state.name": "Bea", "state.count": 2, "state.notes": "", "changes": [] },
+        "input": { "state.count": 3, "changes": [{ "count": 3 }] }
+      },
+      "deviations": {
+        "native": {
+          "why": "a root's initial members are reported with the first input after it is shown, as if the interface had written them",
+          "expect": { "input": { "changes": [{ "notes": "", "seen": "" }, { "count": 3 }] } }
+        }
+      }
+    },
+    {
+      "name": "state: a change is reported as a patch of what the interface wrote, and no more",
+      "steps": [
+        { "open": { "root": "form", "width": 400, "height": 300 } },
+        { "draw": null },
+        { "click": [50, 144] },
+        { "draw": null },
+        { "observe": "pressed" }
+      ],
+      "expect": {
+        "pressed": { "state.count": 1, "changes": [{ "count": 1 }], "commands": [["pressed", { "count": 1 }]] }
+      },
+      "deviations": {
+        "native": {
+          "why": "a root's initial members are reported with the first input after it is shown, as if the interface had written them",
+          "expect": {
+            "pressed": { "changes": [{"count":0,"name":"Ada","notes":"","seen":""}, { "count": 1 }] }
+          }
+        }
+      }
+    },
+    {
+      "name": "state: a patch is checked against the root's props, and applied whole or not at all",
+      "steps": [
+        { "open": { "root": "form", "width": 400, "height": 300 } },
+        { "draw": null },
+        { "trySet": { "count": -1 } },
+        { "observe": "range" },
+        { "trySet": { "colour": "red" } },
+        { "observe": "undeclared" },
+        { "trySet": { "count": 3, "name": 5 } },
+        { "observe": "partly" },
+        { "trySet": { "name": "a name longer than twenty characters" } },
+        { "observe": "long" },
+        { "trySet": { "count": 4 } },
+        { "observe": "good" }
+      ],
+      "expect": {
+        "range": { "accepted": false, "state.count": 0 },
+        "undeclared": { "accepted": false, "state.colour": null },
+        "partly": { "accepted": false, "state.count": 0, "state.name": "Ada" },
+        "long": { "accepted": false, "state.name": "Ada" },
+        "good": { "accepted": true, "state.count": 4 }
+      },
+      "deviations": {
+        "native": {
+          "why": "a patch is merged unchecked against the props",
+          "expect": {
+            "range": { "accepted": true, "state.count": -1 },
+            "undeclared": { "accepted": true, "state.colour": "red" },
+            "partly": { "accepted": true, "state.count": 3, "state.name": 5 },
+            "long": { "accepted": true, "state.name": "a name longer than twenty characters" }
+          }
+        }
+      }
+    },
+    {
+      "name": "state: a component without props takes any patch",
+      "steps": [
+        { "open": { "root": "loose", "width": 400, "height": 300 } },
+        { "draw": null },
+        { "trySet": { "whatever": [1, 2] } },
+        { "observe": "set" }
+      ],
+      "expect": { "set": { "accepted": true, "state.whatever": [1, 2], "changes": [] } }
+    },
+    {
+      "name": "state: a method of the root is called, its command and change told; bad arguments and unknown methods fail",
+      "steps": [
+        { "open": { "root": "form", "width": 400, "height": 300 } },
+        { "draw": null },
+        { "call": { "method": "add", "arguments": { "by": 2 } } },
+        { "draw": null },
+        { "observe": "added" },
+        { "call": { "method": "add", "arguments": {} } },
+        { "observe": "misfit" },
+        { "call": { "method": "explode" } },
+        { "observe": "unknown" }
+      ],
+      "expect": {
+        "added": { "accepted": true, "state.count": 2, "changes": [{ "count": 2 }], "commands": [["added", { "by": 2 }]] },
+        "misfit": { "accepted": false, "state.count": 2 },
+        "unknown": { "accepted": false, "state.count": 2 }
+      },
+      "deviations": { "native": { "why": "no operation calls a component's method", "fails": "unknown step call" } }
+    },
+    {
+      "name": "commands: each is given with the instance it is from",
+      "steps": [
+        { "open": { "root": "form", "width": 400, "height": 300 } },
+        { "draw": null },
+        { "click": [50, 144] },
+        { "observe": "pressed" }
+      ],
+      "expect": { "pressed": { "commands": [["pressed", { "count": 1 }]], "from": ["2"] } },
+      "deviations": { "native": { "why": "a command's from is not passed to the application", "expect": { "pressed": { "from": null } } } }
+    },
+    {
+      "name": "commands: window.minimise and window.maximise are the host's, not given to the application",
+      "steps": [
+        { "open": { "root": "form", "width": 400, "height": 300 } },
+        { "draw": null },
+        { "click": [210, 144] },
+        { "draw": null },
+        { "click": [290, 144] },
+        { "draw": null },
+        { "loop": true },
+        { "observe": "pressed" }
+      ],
+      "expect": { "pressed": { "state.seen": "min;max;", "commands": [], "closed": false } }
+    },
+    {
+      "name": "commands: window.close closes the window, and is not given to the application",
+      "steps": [
+        { "open": { "root": "form", "width": 400, "height": 300 } },
+        { "draw": null },
+        { "click": [130, 144] },
+        { "loop": true },
+        { "observe": "pressed" }
+      ],
+      "expect": { "pressed": { "commands": [], "closed": true } }
+    },
+    {
+      "name": "input: a click edits a field, typing and Enter commit it; the cursor follows the pointer",
+      "steps": [
+        { "open": { "root": "form", "width": 400, "height": 300 } },
+        { "draw": null },
+        { "move": [200, 34] },
+        { "observe": "over" },
+        { "click": [200, 34] },
+        { "draw": null },
+        { "type": "!?" },
+        { "key": "Backspace" },
+        { "draw": null },
+        { "observe": "typing" },
+        { "key": "Enter" },
+        { "draw": null },
+        { "observe": "entered" },
+        { "move": [50, 144] },
+        { "observe": "button" },
+        { "move": [380, 280] },
+        { "observe": "page" }
+      ],
+      "expect": {
+        "over": { "cursor": "ibeam", "editing": false },
+        "typing": { "editing": true, "commands": [] },
+        "entered": { "editing": false, "state.name": "Ada!", "commands": [["named", { "value": "Ada!" }]], "changes": [{ "name": "Ada!" }] },
+        "button": { "cursor": "other" },
+        "page": { "cursor": "arrow" }
+      },
+      "deviations": {
+        "native": {
+          "why": "a root's initial members are reported with the first input after it is shown, as if the interface had written them",
+          "expect": {
+            "entered": { "changes": [{"count":0,"name":"Ada","notes":"","seen":""}, { "name": "Ada!" }] }
+          }
+        }
+      }
+    },
+    {
+      "name": "root: a switch with a field's edit under way commits it, and tells its command and change first",
+      "steps": [
+        { "open": { "root": "form", "width": 400, "height": 300 } },
+        { "draw": null },
+        { "click": [200, 34] },
+        { "draw": null },
+        { "type": "!" },
+        { "root": { "root": "other", "state": { "title": "Next" } } },
+        { "observe": "switched" },
+        { "draw": null },
+        { "click": [380, 280] },
+        { "observe": "after" }
+      ],
+      "expect": {
+        "switched": { "accepted": true, "root": "other", "state.title": "Next", "roots": ["other"], "commands": [["named", { "value": "Ada!" }]], "changes": [{ "name": "Ada!" }], "editing": false },
+        "after": { "commands": [["named", { "value": "Ada!" }]], "changes": [{ "name": "Ada!" }] }
+      },
+      "deviations": {
+        "native": {
+          "why": "a root's initial members are reported with the first input after it is shown, as if the interface had written them",
+          "expect": {
+            "switched": { "changes": [{"count":0,"name":"Ada","notes":"","seen":""}, { "name": "Ada!" }] },
+            "after": { "changes": [{"count":0,"name":"Ada","notes":"","seen":""}, { "name": "Ada!" }, { "visits": 0 }] }
+          }
+        }
+      }
+    },
+    {
+      "name": "root: a switch with a multi-line edit under way loses nothing",
+      "steps": [
+        { "open": { "root": "form", "width": 400, "height": 300 } },
+        { "draw": null },
+        { "click": [150, 76] },
+        { "draw": null },
+        { "type": "hi" },
+        { "root": { "root": "other" } },
+        { "observe": "switched" }
+      ],
+      "expect": {
+        "switched": { "root": "other", "commands": [["noted", { "value": "hi" }]], "changes": [{ "notes": "hi" }] }
+      },
+      "deviations": {
+        "native": {
+          "why": "a root's initial members are reported with the first input after it is shown, as if the interface had written them",
+          "expect": {
+            "switched": { "changes": [{"count":0,"name":"Ada","notes":"","seen":""}, { "notes": "hi" }] }
+          }
+        }
+      }
+    },
+    {
+      "name": "root: asked for from a command's handler, it waits; set state and state then act on the waiting root",
+      "steps": [
+        { "open": { "root": "form", "width": 400, "height": 300 } },
+        { "draw": null },
+        { "onCommand": { "command": "pressed", "root": "other", "state": { "title": "Next" }, "set": { "visits": 7 } } },
+        { "click": [50, 144] },
+        { "draw": null },
+        { "observe": "switched" }
+      ],
+      "expect": {
+        "switched": {
+          "root": "other",
+          "roots": ["other"],
+          "state.title": "Next",
+          "state.visits": 7,
+          "switched.accepted": true,
+          "switched.rootInside": "form",
+          "switched.stateInside": { "title": "Next", "visits": 7 },
+          "switched.leaving": [["pressed", { "count": 1 }]],
+          "switched.toldAfter": "{\"count\":1}",
+          "changes": [{ "count": 1 }]
+        }
+      },
+      "deviations": {
+        "native": {
+          "why": "a root's initial members are reported with the first input after it is shown, as if the interface had written them",
+          "expect": {
+            "switched": { "changes": [{"count":0,"name":"Ada","notes":"","seen":""}, { "count": 1 }] }
+          }
+        }
+      }
+    },
+    {
+      "name": "root: one asked for while the old root is left is shown in place of the one waiting",
+      "steps": [
+        { "open": { "root": "form", "width": 400, "height": 300 } },
+        { "draw": null },
+        { "click": [200, 34] },
+        { "draw": null },
+        { "type": "!" },
+        { "onCommand": { "command": "named", "root": "loose", "state": { "anything": 2 } } },
+        { "root": { "root": "other" } },
+        { "observe": "switched" }
+      ],
+      "expect": { "switched": { "root": "loose", "roots": ["loose"], "state.anything": 2 } }
+    },
+    {
+      "name": "root: given back the state it was left with, a root returns as it was, its children's own state too",
+      "steps": [
+        { "open": { "root": "form", "width": 400, "height": 300 } },
+        { "set": { "name": "Bea" } },
+        { "draw": null },
+        { "click": [130, 184] },
+        { "draw": null },
+        { "observe": "before" },
+        { "keep": "form" },
+        { "root": { "root": "other" } },
+        { "draw": null },
+        { "root": { "root": "form", "kept": "form" } },
+        { "draw": null },
+        { "observe": "back" },
+        { "click": [130, 184] },
+        { "draw": null },
+        { "observe": "again" },
+        { "root": { "root": "nothing" } },
+        { "observe": "unknown" }
+      ],
+      "expect": {
+        "before": { "state.name": "Bea", "state.seen": "tally 1" },
+        "back": { "root": "form", "state.name": "Bea", "state.count": 0, "state.seen": "tally 1", "changes": [{ "seen": "tally 1" }] },
+        "again": { "state.seen": "tally 2", "changes": [{ "seen": "tally 1" }, { "seen": "tally 2" }] },
+        "unknown": { "accepted": false, "root": "form", "roots": ["other", "form"] }
+      },
+      "deviations": {
+        "native": {
+          "why": "a root's initial members are reported with the first input after it is shown, as if the interface had written them",
+          "expect": {
+            "back": { "changes": [{ "count": 0, "notes": "", "seen": "" }, { "seen": "tally 1" }, { "title": "Other", "visits": 0 }] },
+            "again": { "changes": [{ "count": 0, "notes": "", "seen": "" }, { "seen": "tally 1" }, { "title": "Other", "visits": 0 }, { "seen": "tally 2" }] }
+          }
+        }
+      }
+    },
+    {
+      "name": "themes and environment: the root reads the themes that apply and the environment given",
+      "steps": [
+        { "environment": { "platform": "macos", "windowFrame": "system" } },
+        { "open": { "root": "form", "width": 400, "height": 300 } },
+        { "draw": null },
+        { "click": [50, 184] },
+        { "draw": null },
+        { "observe": "default" },
+        { "themes": ["Mode/light"] },
+        { "draw": null },
+        { "click": [50, 184] },
+        { "draw": null },
+        { "observe": "light" },
+        { "themes": ["Mode/dark"] },
+        { "draw": null },
+        { "click": [50, 184] },
+        { "draw": null },
+        { "observe": "dark" }
+      ],
+      "expect": {
+        "default": { "state.seen": "macos|system|Mode/light|#111111" },
+        "light": { "state.seen": "macos|system|Mode/light|#111111" },
+        "dark": { "state.seen": "macos|system|Mode/dark|#eeeeee" }
+      },
+      "deviations": {
+        "native": {
+          "why": "the host does not give env.themes: it is empty whatever themes apply",
+          "expect": {
+            "default": { "state.seen": "macos|system||#111111" },
+            "light": { "state.seen": "macos|system||#111111" },
+            "dark": { "state.seen": "macos|system||#eeeeee" }
+          }
+        }
+      }
+    },
+    {
+      "name": "themes: a change of themes loses nothing typed",
+      "steps": [
+        { "open": { "root": "form", "width": 400, "height": 300 } },
+        { "draw": null },
+        { "click": [200, 34] },
+        { "draw": null },
+        { "type": "!" },
+        { "themes": ["Mode/dark"] },
+        { "draw": null },
+        { "observe": "themed" },
+        { "key": "Enter" },
+        { "draw": null },
+        { "observe": "entered" }
+      ],
+      "expect": {
+        "themed": { "state.name": "Ada!" },
+        "entered": { "state.name": "Ada!", "commands": [["named", { "value": "Ada!" }]] }
+      },
+      "deviations": {
+        "native": {
+          "why": "a change of themes ends an edit without committing it: what was typed is lost",
+          "expect": { "themed": { "state.name": "Ada" }, "entered": { "state.name": "Ada", "commands": [] } }
+        }
+      }
+    },
+    {
+      "name": "resize: sizes between two frames are told once, the latest, at the next frame",
+      "steps": [
+        { "open": { "root": "form", "width": 400, "height": 300 } },
+        { "paint": true },
+        { "observe": "opened" },
+        { "resize": [500, 320] },
+        { "resize": [450, 310] },
+        { "resize": [420, 305] },
+        { "observe": "resized" },
+        { "paint": true },
+        { "paint": true },
+        { "observe": "painted" }
+      ],
+      "expect": {
+        "opened": { "resizes": [] },
+        "resized": { "resizes": [], "size": [420, 305] },
+        "painted": { "resizes": [[420, 305]] }
+      }
+    },
+    {
+      "name": "windows: a resize goes no smaller than the root's minimum size, which follows a switch of root",
+      "steps": [
+        { "open": { "root": "form", "width": 400, "height": 300 } },
+        { "observe": "form" },
+        { "resize": [100, 100] },
+        { "observe": "below" },
+        { "resize": [400, 300] },
+        { "root": { "root": "other" } },
+        { "observe": "other" },
+        { "resize": [100, 100] },
+        { "observe": "belowOther" }
+      ],
+      "expect": {
+        "form": { "minTrackSize": [200, 150] },
+        "below": { "size": [200, 150] },
+        "other": { "minTrackSize": [300, 200] },
+        "belowOther": { "size": [300, 200] }
+      },
+      "deviations": {
+        "native": {
+          "why": "not covered: a headless window's resize is not held to the minimum, which the window system holds a person's resize to; only the size it is asked to hold is checked",
+          "expect": { "below": { "size": [100, 100] }, "belowOther": { "size": [100, 100] } }
+        }
+      }
+    },
+    {
+      "name": "windows: closing tells it once; posted work is refused with no window",
+      "steps": [
+        { "open": { "root": "form", "width": 400, "height": 300 } },
+        { "close": true },
+        { "post": "late" },
+        { "loop": true },
+        { "observe": "closed" }
+      ],
+      "expect": { "closed": { "closed": true, "posted": false, "ran": [] } }
+    },
+    {
+      "name": "posted work: run once by the loop, in order",
+      "steps": [
+        { "open": { "root": "form", "width": 400, "height": 300 } },
+        { "post": "a" },
+        { "post": "b" },
+        { "observe": "waiting" },
+        { "loop": true },
+        { "loop": true },
+        { "observe": "ran" }
+      ],
+      "expect": { "waiting": { "posted": true, "ran": [] }, "ran": { "ran": ["a", "b"] } }
+    },
+    {
+      "name": "posted work: what no loop ran before the last window closed runs once, as the application is freed",
+      "steps": [
+        { "open": { "root": "form", "width": 400, "height": 300 } },
+        { "post": "kept" },
+        { "close": true },
+        { "loop": true },
+        { "observe": "closed" },
+        { "free": true },
+        { "observe": "freed" }
+      ],
+      "expect": { "closed": { "posted": true, "ran": [] }, "freed": { "ran": ["kept"] } }
+    },
+    {
+      "name": "selection and clipboard: a drag selects, Ctrl+C copies it",
+      "steps": [
+        { "open": { "root": "form", "width": 400, "height": 300 } },
+        { "draw": null },
+        { "observe": "none" },
+        { "down": [21, 218] },
+        { "move": [300, 218] },
+        { "up": [300, 218] },
+        { "draw": null },
+        { "key": "Ctrl+C" },
+        { "loop": true },
+        { "observe": "copied" }
+      ],
+      "expect": {
+        "none": { "selection": null },
+        "copied": { "selection.text": "hello world", "clipboard": "hello world", "commands": [] }
+      }
+    },
+    {
+      "name": "clipboard: a selection's copy that is refused is told as clipboardFailed, from the loop",
+      "steps": [
+        { "open": { "root": "form", "width": 400, "height": 300 } },
+        { "draw": null },
+        { "down": [21, 218] },
+        { "move": [300, 218] },
+        { "up": [300, 218] },
+        { "draw": null },
+        { "refuseClipboard": true },
+        { "key": "Ctrl+C" },
+        { "observe": "inInput" },
+        { "loop": true },
+        { "loop": true },
+        { "observe": "told" }
+      ],
+      "expect": {
+        "inInput": { "commands": [], "clipboard": "" },
+        "told": { "commands": [["clipboardFailed", {}]], "from": [""] }
+      },
+      "deviations": { "native": { "why": "a command's from is not passed to the application", "expect": { "told": { "from": null } } } }
+    },
+    {
+      "name": "clipboard: the application's own copy answers whether it was taken, and sends no command",
+      "steps": [
+        { "open": { "root": "form", "width": 400, "height": 300 } },
+        { "copy": "taken" },
+        { "observe": "taken" },
+        { "refuseClipboard": true },
+        { "copy": "refused" },
+        { "loop": true },
+        { "observe": "refused" }
+      ],
+      "expect": {
+        "taken": { "copied": true, "clipboard": "taken" },
+        "refused": { "copied": false, "clipboard": "taken", "commands": [] }
+      }
+    },
+    {
+      "name": "selection: set and cleared by the application",
+      "steps": [
+        { "open": { "root": "form", "width": 400, "height": 300 } },
+        { "draw": null },
+        { "select": { "anchor": { "path": "7", "layer": 0, "offset": 0 }, "focus": { "path": "7", "layer": 0, "offset": 5 } } },
+        { "draw": null },
+        { "observe": "set" },
+        { "select": null },
+        { "draw": null },
+        { "observe": "cleared" }
+      ],
+      "expect": {
+        "set": { "selection.text": "hello", "selection.focus.offset": 5, "changes": [] },
+        "cleared": { "selection": null }
+      }
+    },
+    {
+      "name": "text width: what a component's measure gives, with the application's faces",
+      "fonts": [["mono", "fonts/JetBrainsMono-Regular.ttf"]],
+      "steps": [
+        { "measure": { "text": "iiii", "size": 20, "family": "mono" } },
+        { "measure": { "text": "", "size": 20, "family": "mono" } },
+        { "open": { "root": "form", "width": 400, "height": 300 } },
+        { "observe": "measured" }
+      ],
+      "expect": { "measured": { "widths": [48, 0] } }
+    }
+  ]
+}

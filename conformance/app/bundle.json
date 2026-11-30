@@ -1,0 +1,173 @@
+{
+  "components": {
+    "form": {
+      "widget": {
+        "size": [400, 300],
+        "minSize": [200, 150],
+        "state": { "name": "Ada", "notes": "", "count": 0, "seen": "" },
+        "layers": [{ "name": "page", "shape": "rect", "effects": [{ "type": "fill", "color": "#ffffff" }] }],
+        "children": [
+          { "use": "field", "frame": { "l": 20, "t": 20, "w": 200, "h": 28 }, "bind": { "name": "name" } },
+          { "use": "notes", "frame": { "l": 20, "t": 60, "w": 200, "h": 60 }, "bind": { "notes": "notes" } },
+          { "use": "add", "frame": { "l": 20, "t": 130, "w": 60, "h": 28 }, "bind": { "count": "count" } },
+          { "use": "closer", "frame": { "l": 100, "t": 130, "w": 60, "h": 28 } },
+          { "use": "minimiser", "frame": { "l": 180, "t": 130, "w": 60, "h": 28 }, "bind": { "seen": "seen" } },
+          { "use": "maximiser", "frame": { "l": 260, "t": 130, "w": 60, "h": 28 }, "bind": { "seen": "seen" } },
+          { "use": "probe", "frame": { "l": 20, "t": 170, "w": 60, "h": 28 }, "bind": { "seen": "seen" } },
+          { "use": "words", "frame": { "l": 20, "t": 210, "w": 300, "h": 20 } },
+          { "use": "tally", "frame": { "l": 100, "t": 170, "w": 60, "h": 28 }, "bind": { "seen": "seen" } }
+        ]
+      },
+      "interface": {
+        "props": {
+          "name": { "type": "string", "maxLength": 20 },
+          "notes": { "type": "string" },
+          "count": { "type": "integer", "minimum": 0 },
+          "seen": { "type": "string" }
+        },
+        "methods": {
+          "add": {
+            "params": { "type": "object", "properties": { "by": { "type": "integer" } }, "required": ["by"] },
+            "source": "(s, a) => ({ count: s.count + a.by, $cmd: 'added', $args: { by: a.by } })"
+          }
+        }
+      }
+    },
+    "field": {
+      "widget": {
+        "size": [200, 28],
+        "state": { "name": "" },
+        "focusable": true,
+        "role": "textbox",
+        "label": "'Name'",
+        "cursor": "'text'",
+        "layers": [
+          { "name": "face", "shape": "rect", "effects": [{ "type": "fill", "color": "#e5e5ea" }] },
+          {
+            "name": "name",
+            "runs": [{ "text": "s.name" }],
+            "box": [8, 5, 184, 18],
+            "size": 13,
+            "color": "#1d1d1f",
+            "align": "left",
+            "alignBy": "advance",
+            "input": { "text": true, "value": "s.name", "commit": "v !== s.name ? { name: v, $cmd: 'named', $args: { value: v } } : undefined" }
+          }
+        ]
+      }
+    },
+    "notes": {
+      "widget": {
+        "size": [200, 60],
+        "state": { "notes": "" },
+        "focusable": true,
+        "role": "textbox",
+        "label": "'Notes'",
+        "layers": [
+          { "name": "face", "shape": "rect", "effects": [{ "type": "fill", "color": "#e5e5ea" }] },
+          {
+            "name": "notes",
+            "text": "s.notes",
+            "box": [8, 8, 184, 44],
+            "size": 13,
+            "color": "#1d1d1f",
+            "align": "left",
+            "valign": "top",
+            "input": { "text": true, "multiline": true, "value": "s.notes", "commit": "v !== s.notes ? { notes: v, $cmd: 'noted', $args: { value: v } } : undefined" }
+          }
+        ]
+      }
+    },
+    "add": {
+      "widget": {
+        "size": [60, 28],
+        "state": { "count": 0 },
+        "role": "button",
+        "label": "'Add'",
+        "cursor": "'pointer'",
+        "interaction": "({ click(s) { return { count: s.count + 1, $cmd: 'pressed', $args: { count: s.count + 1 } } } })",
+        "layers": [{ "shape": "rect", "effects": [{ "type": "fill", "color": "#d1d1d6" }] }]
+      }
+    },
+    "closer": {
+      "widget": {
+        "size": [60, 28],
+        "role": "button",
+        "label": "'Close'",
+        "interaction": "({ click() { return { $cmd: 'window.close' } } })",
+        "layers": [{ "shape": "rect", "effects": [{ "type": "fill", "color": "#d1d1d6" }] }]
+      }
+    },
+    "minimiser": {
+      "widget": {
+        "size": [60, 28],
+        "state": { "seen": "" },
+        "role": "button",
+        "label": "'Minimise'",
+        "interaction": "({ click(s) { return { seen: s.seen + 'min;', $cmd: 'window.minimise' } } })",
+        "layers": [{ "shape": "rect", "effects": [{ "type": "fill", "color": "#d1d1d6" }] }]
+      }
+    },
+    "maximiser": {
+      "widget": {
+        "size": [60, 28],
+        "state": { "seen": "" },
+        "role": "button",
+        "label": "'Maximise'",
+        "interaction": "({ click(s) { return { seen: s.seen + 'max;', $cmd: 'window.maximise' } } })",
+        "layers": [{ "shape": "rect", "effects": [{ "type": "fill", "color": "#d1d1d6" }] }]
+      }
+    },
+    "probe": {
+      "widget": {
+        "size": [60, 28],
+        "state": { "seen": "" },
+        "role": "button",
+        "label": "'Probe'",
+        "interaction": "({ click() { return { seen: [env.platform, env.windowFrame, env.themes.join(','), token('page.ink')].join('|') } } })",
+        "layers": [{ "shape": "rect", "effects": [{ "type": "fill", "color": "{page.ink}" }] }]
+      }
+    },
+    "tally": {
+      "widget": {
+        "size": [60, 28],
+        "state": { "seen": "", "times": 0 },
+        "role": "button",
+        "label": "'Tally'",
+        "interaction": "({ click(s) { return { times: s.times + 1, seen: 'tally ' + (s.times + 1) } } })",
+        "layers": [{ "shape": "rect", "effects": [{ "type": "fill", "color": "#d1d1d6" }] }]
+      }
+    },
+    "words": {
+      "widget": {
+        "size": [300, 20],
+        "layers": [{ "name": "words", "text": "'hello world'", "box": [0, 0, 300, 20], "size": 13, "color": "#1d1d1f", "align": "left", "valign": "top", "selectable": true }]
+      }
+    },
+    "other": {
+      "widget": {
+        "size": [400, 300],
+        "minSize": [300, 200],
+        "state": { "title": "Other", "visits": 0 },
+        "layers": [{ "shape": "rect", "effects": [{ "type": "fill", "color": "#ffffff" }] }]
+      },
+      "interface": { "props": { "title": { "type": "string" }, "visits": { "type": "integer" } } }
+    },
+    "loose": {
+      "widget": {
+        "size": [400, 300],
+        "state": { "anything": 1 },
+        "layers": [{ "shape": "rect", "effects": [{ "type": "fill", "color": "#ffffff" }] }]
+      }
+    }
+  },
+  "tokens": {
+    "base": { "page": { "ink": { "$type": "color", "$value": "#111111" } } },
+    "night": { "page": { "ink": { "$type": "color", "$value": "#eeeeee" } } },
+    "$themes": [
+      { "group": "Mode", "name": "light", "selectedTokenSets": { "base": "enabled" } },
+      { "group": "Mode", "name": "dark", "selectedTokenSets": { "base": "source", "night": "enabled" } }
+    ],
+    "$metadata": { "tokenSetOrder": ["base", "night"], "activeThemes": ["Mode/light"] }
+  }
+}

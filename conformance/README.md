@@ -81,3 +81,6 @@ the others.
 
 A runtime reports each case passed, failed (with what it got) or not supported (a `kind` or feature outside its
 profile). The suite and its cases are MIT licensed, so any implementation may run it.
+
+[`app/`](app/README.md) holds the cases of the application host interface, which each platform runtime runs through a
+driver of its own.
