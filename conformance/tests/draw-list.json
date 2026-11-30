@@ -2725,6 +2725,85 @@
      }
     ]
    }
+  },
+  {
+   "name": "a paragraph: an inline box - its line as much higher as it reaches past it, its drawing an svg op over the runs",
+   "kind": "drawlist",
+   "root": "p",
+   "size": [
+    40,
+    80
+   ],
+   "components": {
+    "p": {
+     "widget": {
+      "size": [
+       40,
+       80
+      ],
+      "layers": [
+       {
+        "runs": [
+         {
+          "text": "'aa '"
+         },
+         {
+          "text": "'$x y$'",
+          "color": "#ff0000",
+          "inlineBox": {
+           "width": 20,
+           "ascent": 20,
+           "descent": 5,
+           "viewBox": [
+            0,
+            -200,
+            200,
+            250
+           ],
+           "svg": "<path d='M0 0h200' fill='currentColor'/>"
+          }
+         },
+         {
+          "text": "' bb'"
+         }
+        ],
+        "size": 10,
+        "breaking": "greedy",
+        "align": "left"
+       }
+      ]
+     }
+    }
+   },
+   "expect": {
+    "ops": [
+     {
+      "op": "runs",
+      "lines": [
+       {
+        "start": 0,
+        "end": 8,
+        "baseline": 19.0
+       },
+       {
+        "start": 9,
+        "end": 11,
+        "baseline": 33.75
+       }
+      ]
+     },
+     {
+      "op": "svg",
+      "rect": [
+       0,
+       0,
+       40,
+       80
+      ],
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"40\" height=\"80\" viewBox=\"0 0 40 80\"><g transform=\"translate(15 -1) scale(0.1 0.1) translate(0 200)\" fill=\"#ff0000\"><path d=\"M0 0h200\" fill=\"#ff0000\"/></g></svg>"
+     }
+    ]
+   }
   }
  ]
 }

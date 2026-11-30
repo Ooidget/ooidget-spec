@@ -1284,6 +1284,197 @@
    ]
   },
   {
+   "name": "an inline box is one unit of its width: its spaces are no breaks, and its line feed ends no paragraph",
+   "kind": "paragraph",
+   "runs": [
+    {
+     "text": "aa ",
+     "advances": {
+      "*": 10,
+      " ": 10
+     }
+    },
+    {
+     "text": "x y\nz",
+     "box": 50
+    },
+    {
+     "text": " cc dd",
+     "advances": {
+      "*": 10,
+      " ": 10
+     }
+    }
+   ],
+   "width": 80,
+   "options": {
+    "align": "justify"
+   },
+   "expect": [
+    {
+     "start": 0,
+     "end": 8,
+     "width": 80.0,
+     "delta": 0.0,
+     "hyphen": false
+    },
+    {
+     "start": 9,
+     "end": 14,
+     "width": 50.0,
+     "delta": 0.0,
+     "hyphen": false
+    }
+   ]
+  },
+  {
+   "name": "greedy: a box wider than the line stands whole on a line of its own",
+   "kind": "paragraph",
+   "runs": [
+    {
+     "text": "aa ",
+     "advances": {
+      "*": 10,
+      " ": 10
+     }
+    },
+    {
+     "text": "x y",
+     "box": 200
+    },
+    {
+     "text": " cc",
+     "advances": {
+      "*": 10,
+      " ": 10
+     }
+    }
+   ],
+   "width": 100,
+   "expect": [
+    {
+     "start": 0,
+     "end": 2,
+     "width": 20.0,
+     "delta": 0.0,
+     "hyphen": false
+    },
+    {
+     "start": 3,
+     "end": 6,
+     "width": 200.0,
+     "delta": 0.0,
+     "hyphen": false
+    },
+    {
+     "start": 7,
+     "end": 9,
+     "width": 20.0,
+     "delta": 0.0,
+     "hyphen": false
+    }
+   ]
+  },
+  {
+   "name": "optimal: a box wider than the line stays whole on an overfull line (the final pass)",
+   "kind": "paragraph",
+   "runs": [
+    {
+     "text": "aa ",
+     "advances": {
+      "*": 10,
+      " ": 10
+     }
+    },
+    {
+     "text": "x y",
+     "box": 200
+    },
+    {
+     "text": " cc",
+     "advances": {
+      "*": 10,
+      " ": 10
+     }
+    }
+   ],
+   "width": 100,
+   "options": {
+    "breaking": "optimal"
+   },
+   "expect": [
+    {
+     "start": 0,
+     "end": 2,
+     "width": 20.0,
+     "delta": 0.0,
+     "hyphen": false
+    },
+    {
+     "start": 3,
+     "end": 6,
+     "width": 200.0,
+     "delta": 0.0,
+     "hyphen": false
+    },
+    {
+     "start": 7,
+     "end": 9,
+     "width": 20.0,
+     "delta": 0.0,
+     "hyphen": false
+    }
+   ]
+  },
+  {
+   "name": "a box with no space around it stays in its word, which breaks at its edges only",
+   "kind": "paragraph",
+   "runs": [
+    {
+     "text": "(",
+     "advances": {
+      "*": 10,
+      " ": 10
+     }
+    },
+    {
+     "text": "q q",
+     "box": 60
+    },
+    {
+     "text": ")",
+     "advances": {
+      "*": 10,
+      " ": 10
+     }
+    }
+   ],
+   "width": 65,
+   "expect": [
+    {
+     "start": 0,
+     "end": 1,
+     "width": 10.0,
+     "delta": 0.0,
+     "hyphen": false
+    },
+    {
+     "start": 1,
+     "end": 4,
+     "width": 60.0,
+     "delta": 0.0,
+     "hyphen": false
+    },
+    {
+     "start": 4,
+     "end": 5,
+     "width": 10.0,
+     "delta": 0.0,
+     "hyphen": false
+    }
+   ]
+  },
+  {
    "name": "optimal: past the bound of 1024 starts the costliest are dropped, the paragraph's start kept: one line",
    "kind": "paragraph",
    "runs": [

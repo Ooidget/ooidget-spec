@@ -6,7 +6,7 @@ second implementation and not against itself.
     python3 conformance/tools/plref.py --out <file>    writes it there instead (to compare: cmp <file> tests/paragraph.json)
 
 Python 3.8 or later, the standard library only. A paragraph is given as runs, each (text, advances): advances maps a
-character to its advance, "*" any other. Units are UTF-16 code units. lay_out(runs, width, options) gives the lines as
+character to its advance, "*" any other - or, an inline box, (text, {"box": width}). Units are UTF-16 code units. lay_out(runs, width, options) gives the lines as
 the `paragraph` kind expects them. A new case is added to CASES and the file written again, never edited by hand.
 """
 
@@ -55,10 +55,18 @@ class Para:
     def __init__(self, units, unit0):
         self.unit0 = unit0
         self.ch = [u[0] for u in units]
+        # (an inline box's units: the first as wide as the box, none a space, a soft hyphen or, past it, a stop)
+        self.boxed = ["box" in u[1] for u in units]
+        self.inner = [u[1].get("inner", False) for u in units]
         n = len(units)
         self.adv, self.x, self.hy = [0.0] * n, [0.0] * n, [0.0] * n
         x = 0.0
         for k, (u, table, whole) in enumerate(units):
+            if "box" in table:
+                a = float(table["box"])
+                self.x[k], self.adv[k] = x, a
+                x += a
+                continue
             if u == SHY:
                 self.x[k], self.adv[k] = x, 0.0
                 self.hy[k] = float(table.get("-", table["*"]))
@@ -70,20 +78,23 @@ class Para:
         self.breaks = []
         k = 0
         while k < n:
-            if is_space(self.ch[k]):
+            if self.space(k):
                 a = k
-                while k < n and is_space(self.ch[k]):
+                while k < n and self.space(k):
                     k += 1
                 if k < n:
                     self.breaks.append(("space", a, k, 0.0))
                 continue
-            if self.ch[k] == SHY:
+            if self.ch[k] == SHY and not self.boxed[k]:
                 self.breaks.append(("hyphen", k + 1, k + 1, self.hy[k]))
             k += 1
         t = n
-        while t > 0 and is_space(self.ch[t - 1]):
+        while t > 0 and self.space(t - 1):
             t -= 1
         self.breaks.append(("end", t, n, 0.0))
+
+    def space(self, k):
+        return is_space(self.ch[k]) and not self.boxed[k]
 
     def right(self, k):
         return 0.0 if k == 0 else self.x[k - 1] + self.adv[k - 1]
@@ -92,7 +103,7 @@ class Para:
         return self.x[k] if k < self.n else self.right(self.n)
 
     def stop(self, k):
-        return k == 0 or k >= self.n or not (0xDC00 <= ord(self.ch[k]) <= 0xDFFF)
+        return k == 0 or k >= self.n or not (self.inner[k] or 0xDC00 <= ord(self.ch[k]) <= 0xDFFF)
 
     def width(self, s, kind, end, hyphen):
         plain = self.right(end) - self.origin(s) if end > s else 0.0
@@ -101,7 +112,7 @@ class Para:
     def spaces(self, s, end):
         c, w = 0, 0.0
         for k in range(s, end):
-            if is_space(self.ch[k]):
+            if self.space(k):
                 c += 1
                 w += self.adv[k]
         return c, w
@@ -135,11 +146,12 @@ def greedy(p, W):
 def word_break(p, s, end, W):
     k = s + 1
     while k < end:
-        if not is_space(p.ch[k]) and p.x[k] + p.adv[k] - p.origin(s) > W + SLACK:
-            if p.stop(k):
-                return k
-            if k - 1 != s:
-                return k - 1
+        if not p.space(k) and p.right(k + 1) - p.origin(s) > W + SLACK:
+            at = k
+            while at > s and not p.stop(at):
+                at -= 1
+            if at > s:
+                return at
         k += 1
     return None
 
@@ -237,22 +249,28 @@ def lines_of(p, W, o):
     return greedy(p, W)
 
 
-def lay_out(runs, W, options=None):
-    o = dict(DEFAULTS, **(options or {}))
+def paragraphs(runs):
+    """the runs' paragraphs: split at their line feeds, but an inline box's"""
     units = []
     for text, table in runs:
-        for u, whole in utf16(text):
-            units.append((u, table, whole))
+        for k, (u, whole) in enumerate(utf16(text)):
+            mine = {"box": table["box"] if k == 0 else 0, "inner": k > 0} if "box" in table else table
+            units.append((u, mine, whole))
     paras, cur, start = [], [], 0
     for k, u in enumerate(units):
-        if u[0] == "\n":
+        if u[0] == "\n" and "box" not in u[1]:
             paras.append(Para(cur, start))
             cur, start = [], k + 1
         else:
             cur.append(u)
     paras.append(Para(cur, start))
+    return paras
+
+
+def lay_out(runs, W, options=None):
+    o = dict(DEFAULTS, **(options or {}))
     out = []
-    for p in paras:
+    for p in paragraphs(runs):
         for s, end, nxt, kind, hy in lines_of(p, W, o):
             L = p.width(s, kind, end, hy)
             c, sw = p.spaces(s, end)
@@ -300,7 +318,8 @@ def worded(text):
 
 def case(name, runs, width, options=None, note=None):
     lines = lay_out(runs, width, options)
-    c = {"name": name, "kind": "paragraph", "runs": [{"text": t, "advances": a} for t, a in runs], "width": width}
+    given = [{"text": t, "box": a["box"]} if "box" in a else {"text": t, "advances": a} for t, a in runs]
+    c = {"name": name, "kind": "paragraph", "runs": given, "width": width}
     if options:
         c["options"] = options
     c["expect"] = [{k: l[k] for k in ("start", "end", "width", "delta", "hyphen")} for l in lines]
@@ -444,6 +463,28 @@ def cases():
         case("trailing spaces are not counted in the last line's width", [("aa bb   ", EVEN)], 200, J),
         case("an empty paragraph is one empty line", [("", EVEN)], 100, OJ),
         case(
+            "an inline box is one unit of its width: its spaces are no breaks, and its line feed ends no paragraph",
+            [("aa ", EVEN), ("x y\nz", {"box": 50}), (" cc dd", EVEN)],
+            80,
+            J,
+        ),
+        case(
+            "greedy: a box wider than the line stands whole on a line of its own",
+            [("aa ", EVEN), ("x y", {"box": 200}), (" cc", EVEN)],
+            100,
+        ),
+        case(
+            "optimal: a box wider than the line stays whole on an overfull line (the final pass)",
+            [("aa ", EVEN), ("x y", {"box": 200}), (" cc", EVEN)],
+            100,
+            O,
+        ),
+        case(
+            "a box with no space around it stays in its word, which breaks at its edges only",
+            [("(", EVEN), ("q q", {"box": 60}), (")", EVEN)],
+            65,
+        ),
+        case(
             "optimal: past the bound of 1024 starts the costliest are dropped, the paragraph's start kept: one line",
             [(" ".join(["a"] * 5000), EVEN)],
             100000,
@@ -458,12 +499,7 @@ def cases():
 def first_pass_finds(runs, width, options):
     """whether the first pass alone breaks every paragraph of a case's text: a case named for the final pass must not"""
     o = dict(DEFAULTS, **options)
-    text = "".join(t for t, _ in runs)
-    table = runs[0][1]
-    return all(
-        optimal(Para([(u, table, w) for u, w in utf16(t)], 0), width, o, o["tolerance"], False) is not None
-        for t in text.split("\n")
-    )
+    return all(optimal(p, width, o, o["tolerance"], False) is not None for p in paragraphs(runs))
 
 
 def main():
@@ -479,7 +515,7 @@ def main():
         "cases": cases(),
     }
     for c in suite["cases"]:
-        runs = [(r["text"], r["advances"]) for r in c["runs"]]
+        runs = [(r["text"], r["advances"] if "advances" in r else {"box": r["box"]}) for r in c["runs"]]
         assert ("final pass" in c["name"]) != first_pass_finds(runs, c["width"], c.get("options", {})) or c.get(
             "options", {}
         ).get("breaking") != "optimal", c["name"]
