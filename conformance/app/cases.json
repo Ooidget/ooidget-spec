@@ -19,12 +19,6 @@
         "opened": { "state.name": "Ada", "state.count": 0, "changes": [] },
         "set": { "state.name": "Bea", "state.count": 2, "state.notes": "", "changes": [] },
         "input": { "state.count": 3, "changes": [{ "count": 3 }] }
-      },
-      "deviations": {
-        "native": {
-          "why": "a root's initial members are reported with the first input after it is shown, as if the interface had written them",
-          "expect": { "input": { "changes": [{ "notes": "", "seen": "" }, { "count": 3 }] } }
-        }
       }
     },
     {
@@ -38,14 +32,6 @@
       ],
       "expect": {
         "pressed": { "state.count": 1, "changes": [{ "count": 1 }], "commands": [["pressed", { "count": 1 }]] }
-      },
-      "deviations": {
-        "native": {
-          "why": "a root's initial members are reported with the first input after it is shown, as if the interface had written them",
-          "expect": {
-            "pressed": { "changes": [{"count":0,"name":"Ada","notes":"","seen":""}, { "count": 1 }] }
-          }
-        }
       }
     },
     {
@@ -70,17 +56,6 @@
         "partly": { "accepted": false, "state.count": 0, "state.name": "Ada" },
         "long": { "accepted": false, "state.name": "Ada" },
         "good": { "accepted": true, "state.count": 4 }
-      },
-      "deviations": {
-        "native": {
-          "why": "a patch is merged unchecked against the props",
-          "expect": {
-            "range": { "accepted": true, "state.count": -1 },
-            "undeclared": { "accepted": true, "state.colour": "red" },
-            "partly": { "accepted": true, "state.count": 3, "state.name": 5 },
-            "long": { "accepted": true, "state.name": "a name longer than twenty characters" }
-          }
-        }
       }
     },
     {
@@ -176,14 +151,6 @@
         "entered": { "editing": false, "state.name": "Ada!", "commands": [["named", { "value": "Ada!" }]], "changes": [{ "name": "Ada!" }] },
         "button": { "cursor": "other" },
         "page": { "cursor": "arrow" }
-      },
-      "deviations": {
-        "native": {
-          "why": "a root's initial members are reported with the first input after it is shown, as if the interface had written them",
-          "expect": {
-            "entered": { "changes": [{"count":0,"name":"Ada","notes":"","seen":""}, { "name": "Ada!" }] }
-          }
-        }
       }
     },
     {
@@ -203,15 +170,6 @@
       "expect": {
         "switched": { "accepted": true, "root": "other", "state.title": "Next", "roots": ["other"], "commands": [["named", { "value": "Ada!" }]], "changes": [{ "name": "Ada!" }], "editing": false },
         "after": { "commands": [["named", { "value": "Ada!" }]], "changes": [{ "name": "Ada!" }] }
-      },
-      "deviations": {
-        "native": {
-          "why": "a root's initial members are reported with the first input after it is shown, as if the interface had written them",
-          "expect": {
-            "switched": { "changes": [{"count":0,"name":"Ada","notes":"","seen":""}, { "name": "Ada!" }] },
-            "after": { "changes": [{"count":0,"name":"Ada","notes":"","seen":""}, { "name": "Ada!" }, { "visits": 0 }] }
-          }
-        }
       }
     },
     {
@@ -227,14 +185,6 @@
       ],
       "expect": {
         "switched": { "root": "other", "commands": [["noted", { "value": "hi" }]], "changes": [{ "notes": "hi" }] }
-      },
-      "deviations": {
-        "native": {
-          "why": "a root's initial members are reported with the first input after it is shown, as if the interface had written them",
-          "expect": {
-            "switched": { "changes": [{"count":0,"name":"Ada","notes":"","seen":""}, { "notes": "hi" }] }
-          }
-        }
       }
     },
     {
@@ -259,14 +209,6 @@
           "switched.leaving": [["pressed", { "count": 1 }]],
           "switched.toldAfter": "{\"count\":1}",
           "changes": [{ "count": 1 }]
-        }
-      },
-      "deviations": {
-        "native": {
-          "why": "a root's initial members are reported with the first input after it is shown, as if the interface had written them",
-          "expect": {
-            "switched": { "changes": [{"count":0,"name":"Ada","notes":"","seen":""}, { "count": 1 }] }
-          }
         }
       }
     },
@@ -310,15 +252,6 @@
         "back": { "root": "form", "state.name": "Bea", "state.count": 0, "state.seen": "tally 1", "changes": [{ "seen": "tally 1" }] },
         "again": { "state.seen": "tally 2", "changes": [{ "seen": "tally 1" }, { "seen": "tally 2" }] },
         "unknown": { "accepted": false, "root": "form", "roots": ["other", "form"] }
-      },
-      "deviations": {
-        "native": {
-          "why": "a root's initial members are reported with the first input after it is shown, as if the interface had written them",
-          "expect": {
-            "back": { "changes": [{ "count": 0, "notes": "", "seen": "" }, { "seen": "tally 1" }, { "title": "Other", "visits": 0 }] },
-            "again": { "changes": [{ "count": 0, "notes": "", "seen": "" }, { "seen": "tally 1" }, { "title": "Other", "visits": 0 }, { "seen": "tally 2" }] }
-          }
-        }
       }
     },
     {
@@ -345,20 +278,10 @@
         "default": { "state.seen": "macos|system|Mode/light|#111111" },
         "light": { "state.seen": "macos|system|Mode/light|#111111" },
         "dark": { "state.seen": "macos|system|Mode/dark|#eeeeee" }
-      },
-      "deviations": {
-        "native": {
-          "why": "the host does not give env.themes: it is empty whatever themes apply",
-          "expect": {
-            "default": { "state.seen": "macos|system||#111111" },
-            "light": { "state.seen": "macos|system||#111111" },
-            "dark": { "state.seen": "macos|system||#eeeeee" }
-          }
-        }
       }
     },
     {
-      "name": "themes: a change of themes loses nothing typed",
+      "name": "themes: a change of themes keeps the edit under way",
       "steps": [
         { "open": { "root": "form", "width": 400, "height": 300 } },
         { "draw": null },
@@ -368,20 +291,28 @@
         { "themes": ["Mode/dark"] },
         { "draw": null },
         { "observe": "themed" },
+        { "type": "?" },
         { "key": "Enter" },
         { "draw": null },
         { "observe": "entered" }
       ],
       "expect": {
-        "themed": { "state.name": "Ada!" },
-        "entered": { "state.name": "Ada!", "commands": [["named", { "value": "Ada!" }]] }
-      },
-      "deviations": {
-        "native": {
-          "why": "a change of themes ends an edit without committing it: what was typed is lost",
-          "expect": { "themed": { "state.name": "Ada" }, "entered": { "state.name": "Ada", "commands": [] } }
-        }
+        "themed": { "editing": true, "state.name": "Ada", "commands": [] },
+        "entered": { "editing": false, "state.name": "Ada!?", "commands": [["named", { "value": "Ada!?" }]] }
       }
+    },
+    {
+      "name": "themes: a change of themes keeps all the root's state",
+      "steps": [
+        { "open": { "root": "loose", "width": 400, "height": 300 } },
+        { "draw": null },
+        { "set": { "anything": 2, "extra": "kept" } },
+        { "draw": null },
+        { "themes": ["Mode/dark"] },
+        { "draw": null },
+        { "observe": "themed" }
+      ],
+      "expect": { "themed": { "state.anything": 2, "state.extra": "kept" } }
     },
     {
       "name": "resize: sizes between two frames are told once, the latest, at the next frame",
@@ -439,6 +370,37 @@
         { "observe": "closed" }
       ],
       "expect": { "closed": { "closed": true, "posted": false, "ran": [] } }
+    },
+    {
+      "name": "input: Shift with a click on the edited field selects from the caret to there",
+      "steps": [
+        { "open": { "root": "form", "width": 400, "height": 300 } },
+        { "draw": null },
+        { "click": [215, 34] },
+        { "draw": null },
+        { "shiftClick": [22, 34] },
+        { "draw": null },
+        { "type": "Bea" },
+        { "key": "Enter" },
+        { "draw": null },
+        { "observe": "entered" }
+      ],
+      "expect": { "entered": { "state.name": "Bea", "commands": [["named", { "value": "Bea" }]] } }
+    },
+    {
+      "name": "windows: closing leaves the root first: an edit under way is committed and told",
+      "steps": [
+        { "open": { "root": "form", "width": 400, "height": 300 } },
+        { "draw": null },
+        { "click": [200, 34] },
+        { "draw": null },
+        { "type": "!" },
+        { "close": true },
+        { "observe": "closed" }
+      ],
+      "expect": {
+        "closed": { "closed": true, "commands": [["named", { "value": "Ada!" }]], "changes": [{ "name": "Ada!" }] }
+      }
     },
     {
       "name": "posted work: run once by the loop, in order",
