@@ -550,6 +550,360 @@
         { "observe": "measured" }
       ],
       "expect": { "measured": { "widths": [48, 0] } }
+    },
+    {
+      "name": "modules: a function is called with a JSON value, its result as JSON; a module imports another",
+      "steps": [
+        {
+          "addModules": {
+            "components": {
+              "greet": {
+                "module": "import { shout } from \"./words.js\"\nexport function greet (who) { return { text: shout(who.name), length: who.name.length, of: [who.name, 2.5, true, null] } }\n"
+              },
+              "words": {
+                "module": "export const shout = text => `${text.toUpperCase()}!`\n"
+              }
+            }
+          }
+        },
+        {
+          "observe": "added"
+        },
+        {
+          "moduleCall": {
+            "module": "greet",
+            "function": "greet",
+            "argument": {
+              "name": "Zoë 🙂"
+            }
+          }
+        },
+        {
+          "observe": "greeted"
+        }
+      ],
+      "expect": {
+        "added": {
+          "accepted": true
+        },
+        "greeted": {
+          "answered": true,
+          "result": {
+            "text": "ZOË 🙂!",
+            "length": 6,
+            "of": [
+              "Zoë 🙂",
+              2.5,
+              true,
+              null
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "modules: they run apart from the components, without their globals or the host's, with the language's own",
+      "steps": [
+        {
+          "addModules": {
+            "components": {
+              "apart": {
+                "module": "export const globals = () => ['measure', 'capHeight', 'token', 'mix', 'fetch', 'document', 'process', 'setTimeout'].filter(name => name in globalThis)\nexport const builtIns = () => [typeof Date.now(), typeof Math.random()]\n"
+              }
+            }
+          }
+        },
+        {
+          "moduleCall": {
+            "module": "apart",
+            "function": "globals"
+          }
+        },
+        {
+          "observe": "globals"
+        },
+        {
+          "moduleCall": {
+            "module": "apart",
+            "function": "builtIns"
+          }
+        },
+        {
+          "observe": "builtIns"
+        }
+      ],
+      "expect": {
+        "globals": {
+          "answered": true,
+          "result": []
+        },
+        "builtIns": {
+          "answered": true,
+          "result": [
+            "number",
+            "number"
+          ]
+        }
+      }
+    },
+    {
+      "name": "modules: a call before any is added fails",
+      "steps": [
+        {
+          "moduleCall": {
+            "module": "greet",
+            "function": "greet",
+            "argument": {
+              "name": "Ada"
+            }
+          }
+        },
+        {
+          "observe": "early"
+        }
+      ],
+      "expect": {
+        "early": {
+          "answered": false,
+          "result": null
+        }
+      }
+    },
+    {
+      "name": "modules: a call that does not exist, or fails, is not answered; the next one is",
+      "steps": [
+        {
+          "addModules": {
+            "components": {
+              "count": {
+                "module": "let n = 0\nexport const next = () => ++n\nexport const fail = () => { throw new TypeError('no') }\nexport const nothing = () => {}\nexport const word = 'not a function'\n"
+              }
+            }
+          }
+        },
+        {
+          "moduleCall": {
+            "module": "nothing",
+            "function": "next"
+          }
+        },
+        {
+          "observe": "module"
+        },
+        {
+          "moduleCall": {
+            "module": "count",
+            "function": "missing"
+          }
+        },
+        {
+          "observe": "function"
+        },
+        {
+          "moduleCall": {
+            "module": "count",
+            "function": "word"
+          }
+        },
+        {
+          "observe": "notOne"
+        },
+        {
+          "moduleCall": {
+            "module": "count",
+            "function": "fail"
+          }
+        },
+        {
+          "observe": "thrown"
+        },
+        {
+          "moduleCall": {
+            "module": "count",
+            "function": "nothing"
+          }
+        },
+        {
+          "observe": "noValue"
+        },
+        {
+          "moduleCall": {
+            "module": "count",
+            "function": "next"
+          }
+        },
+        {
+          "observe": "after"
+        }
+      ],
+      "expect": {
+        "module": {
+          "answered": false,
+          "result": null
+        },
+        "function": {
+          "answered": false,
+          "result": null
+        },
+        "notOne": {
+          "answered": false,
+          "result": null
+        },
+        "thrown": {
+          "answered": false,
+          "result": null
+        },
+        "noValue": {
+          "answered": false,
+          "result": null
+        },
+        "after": {
+          "answered": true,
+          "result": 1
+        }
+      }
+    },
+    {
+      "name": "modules: what one keeps stays from call to call, and goes with a call that failed",
+      "steps": [
+        {
+          "addModules": {
+            "components": {
+              "count": {
+                "module": "let n = 0\nexport const next = () => ++n\nexport const fail = () => { throw new TypeError('no') }\nexport const nothing = () => {}\nexport const word = 'not a function'\n"
+              }
+            }
+          }
+        },
+        {
+          "moduleCall": {
+            "module": "count",
+            "function": "next"
+          }
+        },
+        {
+          "moduleCall": {
+            "module": "count",
+            "function": "next"
+          }
+        },
+        {
+          "observe": "kept"
+        },
+        {
+          "moduleCall": {
+            "module": "count",
+            "function": "fail"
+          }
+        },
+        {
+          "moduleCall": {
+            "module": "count",
+            "function": "next"
+          }
+        },
+        {
+          "observe": "afresh"
+        }
+      ],
+      "expect": {
+        "kept": {
+          "answered": true,
+          "result": 2
+        },
+        "afresh": {
+          "answered": true,
+          "result": 1
+        }
+      }
+    },
+    {
+      "name": "modules: added again, they are in place of those before",
+      "steps": [
+        {
+          "addModules": {
+            "components": {
+              "count": {
+                "module": "let n = 0\nexport const next = () => ++n\nexport const fail = () => { throw new TypeError('no') }\nexport const nothing = () => {}\nexport const word = 'not a function'\n"
+              }
+            }
+          }
+        },
+        {
+          "moduleCall": {
+            "module": "count",
+            "function": "next"
+          }
+        },
+        {
+          "addModules": {
+            "components": {
+              "words": {
+                "module": "export const shout = text => `${text.toUpperCase()}!`\n"
+              }
+            }
+          }
+        },
+        {
+          "moduleCall": {
+            "module": "count",
+            "function": "next"
+          }
+        },
+        {
+          "observe": "gone"
+        },
+        {
+          "moduleCall": {
+            "module": "words",
+            "function": "shout",
+            "argument": "hi"
+          }
+        },
+        {
+          "observe": "new"
+        }
+      ],
+      "expect": {
+        "gone": {
+          "answered": false,
+          "result": null
+        },
+        "new": {
+          "answered": true,
+          "result": "HI!"
+        }
+      }
+    },
+    {
+      "name": "modules: a call has far more memory than a component's expression",
+      "steps": [
+        {
+          "addModules": {
+            "components": {
+              "large": {
+                "module": "export const fill = megabytes => { const all = []; for (let i = 0; i < megabytes; i++) all.push(new Uint8Array(1 << 20).fill(1)); return all.length }\n"
+              }
+            }
+          }
+        },
+        {
+          "moduleCall": {
+            "module": "large",
+            "function": "fill",
+            "argument": 100
+          }
+        },
+        {
+          "observe": "filled"
+        }
+      ],
+      "expect": {
+        "filled": {
+          "answered": true,
+          "result": 100
+        }
+      }
     }
   ]
 }

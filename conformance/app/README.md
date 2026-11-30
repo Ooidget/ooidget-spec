@@ -48,6 +48,8 @@ of one member. Points and sizes are in design units. A driver's clipboard is its
 | `"measure": { "text", "size", "family"?, "weight"? }` | The application's text width, appended to `widths`. |
 | `"post": label`, `"loop": true`, `"free": true`, `"close": true` | Work posted that appends its label to `ran` (`posted`: accepted); the loop's turn; the application freed; the window closed. |
 | `"onCommand": { "command", "root", "state", "set"? }` | From now on, when the window sends `command`, its handler asks for that root, then sets `set`. |
+| `"addModules": bundle` | The bundle's code modules added to the application; `accepted`. |
+| `"moduleCall": { "module", "function", "argument"? }` | A module's function called (no argument: `null`); `answered`, and `result` (`null` when not). |
 | `"observe": name` | What there is now, kept under that name. |
 
 ## Observations
@@ -55,7 +57,7 @@ of one member. Points and sizes are in design units. A driver's clipboard is its
 `{ name: observation }`. An observation holds: `root`, `state`, `editing`, `cursor` (`"ibeam"`, `"arrow"` or
 `"other"`), `selection`, `size`, `minTrackSize` (`[0, 0]`: none); and, all so far, `commands` (each `"method
 {params}"`), `from`, `changes` (the patches reported), `roots` (those reported shown), `resizes`, `ran`, `widths`,
-`clipboard`, `closed`; `accepted`, `copied` and `posted` of the last step that says; and, once `onCommand` has asked for
+`clipboard`, `closed`; `accepted`, `copied`, `posted`, `answered` and `result` of the last step that says; and, once `onCommand` has asked for
 its root, `switched`: `{ accepted, rootInside` (the root inside the handler)`, stateInside` (the state there, after the
 ask)`, leaving` (the commands told before the new root was shown)`, toldAfter` (the changes told since, as text) `}`.
 Of a closed window only what it was told is observed. A driver may add members of its own.
