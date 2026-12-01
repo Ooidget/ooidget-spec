@@ -1670,6 +1670,226 @@
      }
     }
    ]
+  },
+  {
+   "name": "boxes: one a line would scale below its minScale is not drawn, its stretch text",
+   "kind": "scene",
+   "components": {
+    "area": {
+     "widget": {
+      "size": [
+       100,
+       200
+      ],
+      "focusable": true,
+      "state": {
+       "t": "$x$",
+       "high": 0
+      },
+      "layers": [
+       {
+        "runs": [
+         {
+          "text": "s.t"
+         }
+        ],
+        "box": [
+         0,
+         0,
+         100,
+         200
+        ],
+        "align": "left",
+        "lineHeight": 1.5,
+        "input": {
+         "text": true,
+         "multiline": true,
+         "live": true,
+         "value": "s.t",
+         "commit": "({ t: v })",
+         "decorate": "[{ from: 0, to: text.length, style: { box: \"x\" } }]",
+         "contentHeight": "high"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "root": "area",
+   "size": [
+    100,
+    200
+   ],
+   "steps": [
+    {
+     "apply": {
+      "#boxes": {
+       "x": {
+        "width": 10,
+        "ascent": 1,
+        "descent": 0.5,
+        "svg": "<rect width=\"10\" height=\"1.5\" y=\"-1\"/>",
+        "minScale": 0.8
+       }
+      }
+     }
+    },
+    {
+     "frame": true
+    },
+    {
+     "frame": true
+    },
+    {
+     "frame": true,
+     "expect": {
+      "high": 21
+     }
+    },
+    {
+     "apply": {
+      "#boxes": {
+       "x": {
+        "width": 10,
+        "ascent": 1,
+        "descent": 0.5,
+        "svg": "<rect width=\"10\" height=\"1.5\" y=\"-1\"/>",
+        "minScale": 0.9
+       }
+      }
+     }
+    },
+    {
+     "frame": true
+    },
+    {
+     "frame": true
+    },
+    {
+     "frame": true,
+     "expect": {
+      "high": 18
+     }
+    }
+   ]
+  },
+  {
+   "name": "folds: from a place in the first paragraph, what is before it stays before the box",
+   "kind": "scene",
+   "components": {
+    "area": {
+     "widget": {
+      "size": [
+       100,
+       200
+      ],
+      "focusable": true,
+      "state": {
+       "t": "- $$\nx\n$$",
+       "high": 0
+      },
+      "layers": [
+       {
+        "runs": [
+         {
+          "text": "s.t"
+         }
+        ],
+        "box": [
+         0,
+         0,
+         100,
+         200
+        ],
+        "align": "left",
+        "lineHeight": 1.5,
+        "input": {
+         "text": true,
+         "multiline": true,
+         "live": true,
+         "value": "s.t",
+         "commit": "({ t: v })",
+         "decorate": "state === null ? (text === \"- $$\" ? { spans: [], state: 0 } : []) : text === \"$$\" ? { spans: [], fold: { lines: state + 1, from: 2, box: \"F\" } } : { spans: [], state: state + 1 }",
+         "contentHeight": "high"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "root": "area",
+   "size": [
+    100,
+    200
+   ],
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "frame": true
+    },
+    {
+     "frame": true,
+     "expect": {
+      "high": 54
+     }
+    },
+    {
+     "apply": {
+      "#boxes": {
+       "F": {
+        "width": 11,
+        "ascent": 1,
+        "descent": 0.5,
+        "svg": "<rect width=\"11\" height=\"1.5\" y=\"-1\"/>"
+       }
+      }
+     }
+    },
+    {
+     "frame": true
+    },
+    {
+     "frame": true
+    },
+    {
+     "frame": true,
+     "expect": {
+      "high": 18
+     }
+    },
+    {
+     "down": [
+      3,
+      9
+     ]
+    },
+    {
+     "up": [
+      3,
+      9
+     ]
+    },
+    {
+     "frame": true
+    },
+    {
+     "frame": true
+    },
+    {
+     "frame": true,
+     "expect": {
+      "high": 54
+     }
+    },
+    {
+     "text": "^",
+     "expect": {
+      "t": "^- $$\nx\n$$"
+     }
+    }
+   ]
   }
  ]
 }
