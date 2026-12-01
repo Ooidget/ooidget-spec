@@ -1,6 +1,6 @@
 {
  "section": "layout",
- "about": "Motions in children's frames and when (Motion), and virtual lists (Layout).",
+ "about": "Motions in children's frames and when (Motion), virtual lists (Layout), and an overlay's shown and resized (Interaction).",
  "cases": [
   {
    "name": "motions place children: a frame and a when read m, half way along",
@@ -402,6 +402,135 @@
      }
     ]
    }
+  },
+  {
+   "name": "an overlay shown is told as it is shown, then each time its size changes while it stays shown: not as it comes back at another size",
+   "kind": "scene",
+   "root": "p",
+   "size": [
+    300,
+    100
+   ],
+   "components": {
+    "p": {
+     "widget": {
+      "size": [
+       300,
+       100
+      ],
+      "state": {
+       "open": false,
+       "wide": false,
+       "tall": false,
+       "shows": 0,
+       "sizes": ""
+      },
+      "children": [
+       {
+        "use": "sheet",
+        "when": "s.open",
+        "overlay": true,
+        "frame": {
+         "l": 0,
+         "t": 0,
+         "w": "s.wide ? 200 : 100",
+         "h": "s.tall ? 60 : 40"
+        },
+        "bind": {
+         "shows": "shows",
+         "sizes": "sizes"
+        }
+       }
+      ]
+     }
+    },
+    "sheet": {
+     "widget": {
+      "size": [
+       100,
+       40
+      ],
+      "state": {
+       "shows": 0,
+       "sizes": ""
+      },
+      "interaction": "({ shown(s) { return { shows: s.shows + 1 } }, resized(s, ui) { return { sizes: s.sizes + ui.w + 'x' + ui.h + ';' } } })"
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true,
+     "expect": {
+      "shows": 0
+     }
+    },
+    {
+     "apply": {
+      "open": true
+     }
+    },
+    {
+     "frame": true,
+     "expect": {
+      "shows": 1,
+      "sizes": ""
+     }
+    },
+    {
+     "apply": {
+      "wide": true
+     }
+    },
+    {
+     "frame": true,
+     "expect": {
+      "shows": 1,
+      "sizes": "200x40;"
+     }
+    },
+    {
+     "frame": true,
+     "expect": {
+      "sizes": "200x40;"
+     }
+    },
+    {
+     "apply": {
+      "tall": true
+     }
+    },
+    {
+     "frame": true,
+     "expect": {
+      "sizes": "200x40;200x60;"
+     }
+    },
+    {
+     "apply": {
+      "open": false,
+      "wide": false
+     }
+    },
+    {
+     "frame": true,
+     "expect": {
+      "shows": 1
+     }
+    },
+    {
+     "apply": {
+      "open": true
+     }
+    },
+    {
+     "frame": true,
+     "expect": {
+      "shows": 2,
+      "sizes": "200x40;200x60;"
+     }
+    }
+   ]
   }
  ]
 }

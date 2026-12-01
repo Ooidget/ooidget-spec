@@ -42,7 +42,7 @@ same; they are written by `tools/copyref.py`, a model of the Copy prose independ
 `tools/plref.py` is of paragraphs: a case is added there, never to the file by hand. The cases in `tests/lines.json` and `tests/decorate.json` assume the
 same widths (no case measures a weight: the runner has no face to tell one by). The scenes in `tests/parts.json` assume a runtime whose host shows its own menus, which receives a part's
 menu as the command `$menu`, and no clipboard text; a runtime that draws part menus itself runs them as such a host.
-`tests/children.json` holds motions in children's places and virtual lists. No step yet chooses a part menu's item or
+`tests/children.json` holds motions in children's places, virtual lists and an overlay's `shown` and `resized`. No step yet chooses a part menu's item or
 sets a selection as a host does, so the suite does not test them.
 
 A `drawlist` case is run on a clock that starts at 0 and moves 16 ms before each frame: a frame; then `state`, when
