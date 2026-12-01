@@ -1,6 +1,6 @@
 {
  "section": "layers",
- "about": "Decorated multi-line input (Layers, Decorated input): mixed sizes, blocks and panels, and hidden units. They assume what a runtime with no face of the layers' family measures in the reference core: every unit half the size wide.",
+ "about": "Decorated multi-line input (Layers, Decorated input): mixed sizes, blocks and panels, hidden units, and the host's boxes and folds. They assume what a runtime with no face of the layers' family measures in the reference core: every unit half the size wide.",
  "cases": [
   {
    "name": "mixed sizes: each line as tall as its tallest run",
@@ -390,6 +390,1283 @@
      },
      "expect": {
       "t": "a<<x>>b"
+     }
+    }
+   ]
+  },
+  {
+   "name": "boxes: a line is as high as its box needs; given, changed and removed it is laid out again, and is no state",
+   "kind": "scene",
+   "components": {
+    "area": {
+     "widget": {
+      "size": [
+       100,
+       200
+      ],
+      "focusable": true,
+      "state": {
+       "t": "a$x$b\nc",
+       "high": 0
+      },
+      "layers": [
+       {
+        "runs": [
+         {
+          "text": "s.t"
+         }
+        ],
+        "box": [
+         0,
+         0,
+         100,
+         200
+        ],
+        "align": "left",
+        "lineHeight": 1.5,
+        "input": {
+         "text": true,
+         "multiline": true,
+         "live": true,
+         "value": "s.t",
+         "commit": "({ t: v })",
+         "decorate": "[...text.matchAll(/\\$[^$]*\\$/g)].map((m) => ({ from: m.index, to: m.index + m[0].length, style: { box: m[0] } }))",
+         "contentHeight": "high"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "root": "area",
+   "size": [
+    100,
+    200
+   ],
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "frame": true,
+     "expect": {
+      "high": 36
+     }
+    },
+    {
+     "apply": {
+      "#boxes": {
+       "$x$": {
+        "width": 3,
+        "ascent": 1,
+        "descent": 0.5,
+        "svg": "<rect width=\"3\" height=\"1.5\" y=\"-1\"/>"
+       }
+      }
+     }
+    },
+    {
+     "frame": true
+    },
+    {
+     "frame": true,
+     "expect": {
+      "high": 42
+     }
+    },
+    {
+     "apply": {
+      "#boxes": {
+       "$x$": {
+        "width": 1,
+        "ascent": 4,
+        "descent": 1
+       }
+      }
+     }
+    },
+    {
+     "frame": true
+    },
+    {
+     "frame": true,
+     "expect": {
+      "high": 84
+     }
+    },
+    {
+     "apply": {
+      "#boxes": {
+       "$y$": {
+        "width": 3,
+        "ascent": 1,
+        "descent": 0.5,
+        "svg": "<rect width=\"3\" height=\"1.5\" y=\"-1\"/>"
+       }
+      }
+     }
+    },
+    {
+     "frame": true
+    },
+    {
+     "frame": true,
+     "expect": {
+      "high": 84
+     }
+    },
+    {
+     "apply": {
+      "#boxes": {
+       "$x$": null
+      }
+     }
+    },
+    {
+     "frame": true
+    },
+    {
+     "frame": true,
+     "expect": {
+      "high": 36
+     }
+    },
+    {
+     "apply": {
+      "#boxes": {
+       "$x$": {
+        "width": 3,
+        "ascent": -1,
+        "descent": 1
+       }
+      }
+     }
+    },
+    {
+     "frame": true
+    },
+    {
+     "frame": true,
+     "expect": {
+      "high": 36
+     },
+     "absent": [
+      "#boxes"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "boxes: one unit - a click takes the nearer edge, Left and Right step over it",
+   "kind": "scene",
+   "components": {
+    "area": {
+     "widget": {
+      "size": [
+       100,
+       200
+      ],
+      "focusable": true,
+      "state": {
+       "t": "a$x$b",
+       "high": 0
+      },
+      "layers": [
+       {
+        "runs": [
+         {
+          "text": "s.t"
+         }
+        ],
+        "box": [
+         0,
+         0,
+         100,
+         200
+        ],
+        "align": "left",
+        "lineHeight": 1.5,
+        "input": {
+         "text": true,
+         "multiline": true,
+         "live": true,
+         "value": "s.t",
+         "commit": "({ t: v })",
+         "decorate": "[...text.matchAll(/\\$[^$]*\\$/g)].map((m) => ({ from: m.index, to: m.index + m[0].length, style: { box: m[0] } }))",
+         "contentHeight": "high"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "root": "area",
+   "size": [
+    100,
+    200
+   ],
+   "steps": [
+    {
+     "apply": {
+      "#boxes": {
+       "$x$": {
+        "width": 3,
+        "ascent": 1,
+        "descent": 0.5,
+        "svg": "<rect width=\"3\" height=\"1.5\" y=\"-1\"/>"
+       }
+      }
+     }
+    },
+    {
+     "frame": true
+    },
+    {
+     "down": [
+      23,
+      12
+     ]
+    },
+    {
+     "up": [
+      23,
+      12
+     ]
+    },
+    {
+     "frame": true
+    },
+    {
+     "text": "^",
+     "expect": {
+      "t": "a^$x$b"
+     }
+    },
+    {
+     "key": {
+      "vk": 90,
+      "ctrl": true
+     },
+     "expect": {
+      "t": "a$x$b"
+     }
+    },
+    {
+     "down": [
+      31,
+      12
+     ]
+    },
+    {
+     "up": [
+      31,
+      12
+     ]
+    },
+    {
+     "frame": true
+    },
+    {
+     "text": "^",
+     "expect": {
+      "t": "a$x$^b"
+     }
+    },
+    {
+     "key": {
+      "vk": 90,
+      "ctrl": true
+     },
+     "expect": {
+      "t": "a$x$b"
+     }
+    },
+    {
+     "down": [
+      1,
+      12
+     ]
+    },
+    {
+     "up": [
+      1,
+      12
+     ]
+    },
+    {
+     "frame": true
+    },
+    {
+     "key": {
+      "vk": 39
+     }
+    },
+    {
+     "frame": true
+    },
+    {
+     "key": {
+      "vk": 39
+     }
+    },
+    {
+     "text": "^",
+     "expect": {
+      "t": "a$x$^b"
+     }
+    },
+    {
+     "key": {
+      "vk": 90,
+      "ctrl": true
+     },
+     "expect": {
+      "t": "a$x$b"
+     }
+    },
+    {
+     "down": [
+      90,
+      12
+     ]
+    },
+    {
+     "up": [
+      90,
+      12
+     ]
+    },
+    {
+     "frame": true
+    },
+    {
+     "key": {
+      "vk": 37
+     }
+    },
+    {
+     "key": {
+      "vk": 37
+     }
+    },
+    {
+     "text": "^",
+     "expect": {
+      "t": "a^$x$b"
+     }
+    },
+    {
+     "key": {
+      "vk": 90,
+      "ctrl": true
+     },
+     "expect": {
+      "t": "a$x$b"
+     }
+    }
+   ]
+  },
+  {
+   "name": "boxes: a selection over one covers its source",
+   "kind": "scene",
+   "components": {
+    "area": {
+     "widget": {
+      "size": [
+       100,
+       200
+      ],
+      "focusable": true,
+      "state": {
+       "t": "a$x$b",
+       "high": 0
+      },
+      "layers": [
+       {
+        "runs": [
+         {
+          "text": "s.t"
+         }
+        ],
+        "box": [
+         0,
+         0,
+         100,
+         200
+        ],
+        "align": "left",
+        "lineHeight": 1.5,
+        "input": {
+         "text": true,
+         "multiline": true,
+         "live": true,
+         "value": "s.t",
+         "commit": "({ t: v })",
+         "decorate": "[...text.matchAll(/\\$[^$]*\\$/g)].map((m) => ({ from: m.index, to: m.index + m[0].length, style: { box: m[0] } }))",
+         "contentHeight": "high"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "root": "area",
+   "size": [
+    100,
+    200
+   ],
+   "steps": [
+    {
+     "apply": {
+      "#boxes": {
+       "$x$": {
+        "width": 3,
+        "ascent": 1,
+        "descent": 0.5,
+        "svg": "<rect width=\"3\" height=\"1.5\" y=\"-1\"/>"
+       }
+      }
+     }
+    },
+    {
+     "frame": true
+    },
+    {
+     "down": [
+      1,
+      12
+     ]
+    },
+    {
+     "up": [
+      1,
+      12
+     ]
+    },
+    {
+     "frame": true
+    },
+    {
+     "key": {
+      "vk": 39,
+      "shift": true
+     }
+    },
+    {
+     "key": {
+      "vk": 39,
+      "shift": true
+     }
+    },
+    {
+     "key": {
+      "vk": 67,
+      "ctrl": true
+     },
+     "copied": "a$x$"
+    },
+    {
+     "key": {
+      "vk": 88,
+      "ctrl": true
+     },
+     "expect": {
+      "t": "b"
+     }
+    },
+    {
+     "key": {
+      "vk": 90,
+      "ctrl": true
+     },
+     "expect": {
+      "t": "a$x$b"
+     }
+    },
+    {
+     "frame": true
+    },
+    {
+     "frame": true,
+     "expect": {
+      "high": 24
+     }
+    }
+   ]
+  },
+  {
+   "name": "boxes: with the caret strictly inside, the stretch is text",
+   "kind": "scene",
+   "components": {
+    "area": {
+     "widget": {
+      "size": [
+       100,
+       200
+      ],
+      "focusable": true,
+      "state": {
+       "t": "a$xyz$b",
+       "high": 0
+      },
+      "layers": [
+       {
+        "runs": [
+         {
+          "text": "s.t"
+         }
+        ],
+        "box": [
+         0,
+         0,
+         100,
+         200
+        ],
+        "align": "left",
+        "lineHeight": 1.5,
+        "input": {
+         "text": true,
+         "multiline": true,
+         "live": true,
+         "value": "s.t",
+         "commit": "({ t: v })",
+         "decorate": "[...text.matchAll(/\\$[^$]*\\$/g)].map((m) => ({ from: m.index, to: m.index + m[0].length, style: { box: m[0] } }))",
+         "contentHeight": "high"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "root": "area",
+   "size": [
+    100,
+    200
+   ],
+   "steps": [
+    {
+     "down": [
+      19,
+      9
+     ]
+    },
+    {
+     "up": [
+      19,
+      9
+     ]
+    },
+    {
+     "frame": true
+    },
+    {
+     "apply": {
+      "#boxes": {
+       "$xyz$": {
+        "width": 3,
+        "ascent": 1,
+        "descent": 0.5,
+        "svg": "<rect width=\"3\" height=\"1.5\" y=\"-1\"/>"
+       }
+      }
+     }
+    },
+    {
+     "frame": true
+    },
+    {
+     "frame": true,
+     "expect": {
+      "high": 18
+     }
+    },
+    {
+     "key": {
+      "vk": 35
+     }
+    },
+    {
+     "frame": true
+    },
+    {
+     "frame": true,
+     "expect": {
+      "high": 24
+     }
+    }
+   ]
+  },
+  {
+   "name": "boxes: one wider than its lines is scaled to fit them",
+   "kind": "scene",
+   "components": {
+    "area": {
+     "widget": {
+      "size": [
+       60,
+       200
+      ],
+      "focusable": true,
+      "state": {
+       "t": "$x$",
+       "high": 0
+      },
+      "layers": [
+       {
+        "runs": [
+         {
+          "text": "s.t"
+         }
+        ],
+        "box": [
+         0,
+         0,
+         60,
+         200
+        ],
+        "align": "left",
+        "lineHeight": 1.5,
+        "input": {
+         "text": true,
+         "multiline": true,
+         "live": true,
+         "value": "s.t",
+         "commit": "({ t: v })",
+         "decorate": "[...text.matchAll(/\\$[^$]*\\$/g)].map((m) => ({ from: m.index, to: m.index + m[0].length, style: { box: m[0] } }))",
+         "contentHeight": "high"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "root": "area",
+   "size": [
+    60,
+    200
+   ],
+   "steps": [
+    {
+     "apply": {
+      "#boxes": {
+       "$x$": {
+        "width": 10,
+        "ascent": 2,
+        "descent": 1
+       }
+      }
+     }
+    },
+    {
+     "frame": true
+    },
+    {
+     "frame": true,
+     "expect": {
+      "high": 24
+     }
+    }
+   ]
+  },
+  {
+   "name": "folds: drawn as one box while the caret is in none of its paragraphs; Right enters it at its start",
+   "kind": "scene",
+   "components": {
+    "area": {
+     "widget": {
+      "size": [
+       100,
+       200
+      ],
+      "focusable": true,
+      "state": {
+       "t": "a\n$$\nx\n$$\nb",
+       "high": 0
+      },
+      "layers": [
+       {
+        "runs": [
+         {
+          "text": "s.t"
+         }
+        ],
+        "box": [
+         0,
+         0,
+         100,
+         200
+        ],
+        "align": "left",
+        "lineHeight": 1.5,
+        "input": {
+         "text": true,
+         "multiline": true,
+         "live": true,
+         "value": "s.t",
+         "commit": "({ t: v })",
+         "decorate": "state === null ? (text === \"$$\" ? { spans: [], state: 0 } : []) : text === \"$$\" ? { spans: [], fold: { lines: state + 1, box: \"F\", error: \"#ff0000\" } } : { spans: [], state: state + 1 }",
+         "contentHeight": "high"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "root": "area",
+   "size": [
+    100,
+    200
+   ],
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "frame": true,
+     "expect": {
+      "high": 90
+     }
+    },
+    {
+     "apply": {
+      "#boxes": {
+       "F": {
+        "width": 3,
+        "ascent": 1,
+        "descent": 0.5,
+        "svg": "<rect width=\"3\" height=\"1.5\" y=\"-1\"/>"
+       }
+      }
+     }
+    },
+    {
+     "frame": true
+    },
+    {
+     "frame": true,
+     "expect": {
+      "high": 60
+     }
+    },
+    {
+     "down": [
+      90,
+      9
+     ]
+    },
+    {
+     "up": [
+      90,
+      9
+     ]
+    },
+    {
+     "frame": true
+    },
+    {
+     "frame": true
+    },
+    {
+     "frame": true,
+     "expect": {
+      "high": 60
+     }
+    },
+    {
+     "key": {
+      "vk": 39
+     }
+    },
+    {
+     "frame": true
+    },
+    {
+     "frame": true,
+     "expect": {
+      "high": 90
+     }
+    },
+    {
+     "text": "^",
+     "expect": {
+      "t": "a\n^$$\nx\n$$\nb"
+     }
+    },
+    {
+     "key": {
+      "vk": 90,
+      "ctrl": true
+     },
+     "expect": {
+      "t": "a\n$$\nx\n$$\nb"
+     }
+    }
+   ]
+  },
+  {
+   "name": "folds: Down enters at its start, Up at its end, whatever the goal x",
+   "kind": "scene",
+   "components": {
+    "area": {
+     "widget": {
+      "size": [
+       100,
+       200
+      ],
+      "focusable": true,
+      "state": {
+       "t": "abcdef\n$$\nx\n$$\nabcdef",
+       "high": 0
+      },
+      "layers": [
+       {
+        "runs": [
+         {
+          "text": "s.t"
+         }
+        ],
+        "box": [
+         0,
+         0,
+         100,
+         200
+        ],
+        "align": "left",
+        "lineHeight": 1.5,
+        "input": {
+         "text": true,
+         "multiline": true,
+         "live": true,
+         "value": "s.t",
+         "commit": "({ t: v })",
+         "decorate": "state === null ? (text === \"$$\" ? { spans: [], state: 0 } : []) : text === \"$$\" ? { spans: [], fold: { lines: state + 1, box: \"F\", error: \"#ff0000\" } } : { spans: [], state: state + 1 }",
+         "contentHeight": "high"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "root": "area",
+   "size": [
+    100,
+    200
+   ],
+   "steps": [
+    {
+     "apply": {
+      "#boxes": {
+       "F": {
+        "width": 8,
+        "ascent": 1,
+        "descent": 0.5
+       }
+      }
+     }
+    },
+    {
+     "frame": true
+    },
+    {
+     "down": [
+      30,
+      9
+     ]
+    },
+    {
+     "up": [
+      30,
+      9
+     ]
+    },
+    {
+     "frame": true
+    },
+    {
+     "key": {
+      "vk": 40
+     }
+    },
+    {
+     "frame": true
+    },
+    {
+     "frame": true,
+     "expect": {
+      "high": 90
+     }
+    },
+    {
+     "text": "^",
+     "expect": {
+      "t": "abcdef\n^$$\nx\n$$\nabcdef"
+     }
+    },
+    {
+     "key": {
+      "vk": 90,
+      "ctrl": true
+     },
+     "expect": {
+      "t": "abcdef\n$$\nx\n$$\nabcdef"
+     }
+    },
+    {
+     "down": [
+      12,
+      81
+     ]
+    },
+    {
+     "up": [
+      12,
+      81
+     ]
+    },
+    {
+     "frame": true
+    },
+    {
+     "frame": true
+    },
+    {
+     "frame": true,
+     "expect": {
+      "high": 60
+     }
+    },
+    {
+     "key": {
+      "vk": 38
+     }
+    },
+    {
+     "frame": true
+    },
+    {
+     "frame": true,
+     "expect": {
+      "high": 90
+     }
+    },
+    {
+     "text": "^",
+     "expect": {
+      "t": "abcdef\n$$\nx\n$$^\nabcdef"
+     }
+    },
+    {
+     "key": {
+      "vk": 90,
+      "ctrl": true
+     },
+     "expect": {
+      "t": "abcdef\n$$\nx\n$$\nabcdef"
+     }
+    }
+   ]
+  },
+  {
+   "name": "folds: a selection over one keeps it and copies its source; an error or no box leaves the paragraphs",
+   "kind": "scene",
+   "components": {
+    "area": {
+     "widget": {
+      "size": [
+       100,
+       200
+      ],
+      "focusable": true,
+      "state": {
+       "t": "a\n$$\nx\n$$\nb",
+       "high": 0
+      },
+      "layers": [
+       {
+        "runs": [
+         {
+          "text": "s.t"
+         }
+        ],
+        "box": [
+         0,
+         0,
+         100,
+         200
+        ],
+        "align": "left",
+        "lineHeight": 1.5,
+        "input": {
+         "text": true,
+         "multiline": true,
+         "live": true,
+         "value": "s.t",
+         "commit": "({ t: v })",
+         "decorate": "state === null ? (text === \"$$\" ? { spans: [], state: 0 } : []) : text === \"$$\" ? { spans: [], fold: { lines: state + 1, box: \"F\", error: \"#ff0000\" } } : { spans: [], state: state + 1 }",
+         "contentHeight": "high"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "root": "area",
+   "size": [
+    100,
+    200
+   ],
+   "steps": [
+    {
+     "apply": {
+      "#boxes": {
+       "F": {
+        "width": 3,
+        "ascent": 1,
+        "descent": 0.5,
+        "svg": "<rect width=\"3\" height=\"1.5\" y=\"-1\"/>"
+       }
+      }
+     }
+    },
+    {
+     "frame": true
+    },
+    {
+     "down": [
+      90,
+      9
+     ]
+    },
+    {
+     "up": [
+      90,
+      9
+     ]
+    },
+    {
+     "frame": true
+    },
+    {
+     "down": [
+      0,
+      9
+     ]
+    },
+    {
+     "move": [
+      6,
+      51
+     ]
+    },
+    {
+     "up": [
+      6,
+      51
+     ]
+    },
+    {
+     "frame": true
+    },
+    {
+     "frame": true,
+     "expect": {
+      "high": 60
+     }
+    },
+    {
+     "key": {
+      "vk": 67,
+      "ctrl": true
+     },
+     "copied": "a\n$$\nx\n$$\nb"
+    },
+    {
+     "apply": {
+      "#boxes": {
+       "F": {
+        "error": true
+       }
+      }
+     }
+    },
+    {
+     "frame": true
+    },
+    {
+     "frame": true,
+     "expect": {
+      "high": 90
+     }
+    },
+    {
+     "apply": {
+      "#boxes": {
+       "F": null
+      }
+     }
+    },
+    {
+     "frame": true
+    },
+    {
+     "frame": true,
+     "expect": {
+      "high": 90
+     }
+    }
+   ]
+  },
+  {
+   "name": "boxes: a span cut by others is one box; hidden at its start it has none",
+   "kind": "scene",
+   "components": {
+    "area": {
+     "widget": {
+      "size": [
+       100,
+       200
+      ],
+      "focusable": true,
+      "state": {
+       "t": "abcd",
+       "high": 0
+      },
+      "layers": [
+       {
+        "runs": [
+         {
+          "text": "s.t"
+         }
+        ],
+        "box": [
+         0,
+         0,
+         100,
+         200
+        ],
+        "align": "left",
+        "lineHeight": 1.5,
+        "input": {
+         "text": true,
+         "multiline": true,
+         "live": true,
+         "value": "s.t",
+         "commit": "({ t: v })",
+         "decorate": "[{ from: 0, to: 4, style: { box: \"B\" } }, { from: 2, to: 3, style: { size: 24 } }]",
+         "contentHeight": "high"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "root": "area",
+   "size": [
+    100,
+    200
+   ],
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "frame": true,
+     "expect": {
+      "high": 36
+     }
+    },
+    {
+     "apply": {
+      "#boxes": {
+       "B": {
+        "width": 3,
+        "ascent": 1,
+        "descent": 0.5,
+        "svg": "<rect width=\"3\" height=\"1.5\" y=\"-1\"/>"
+       }
+      }
+     }
+    },
+    {
+     "frame": true
+    },
+    {
+     "frame": true,
+     "expect": {
+      "high": 24
+     }
+    }
+   ]
+  },
+  {
+   "name": "boxes: hidden at its start, a box span has no box",
+   "kind": "scene",
+   "components": {
+    "area": {
+     "widget": {
+      "size": [
+       100,
+       200
+      ],
+      "focusable": true,
+      "state": {
+       "t": "abcd",
+       "high": 0
+      },
+      "layers": [
+       {
+        "runs": [
+         {
+          "text": "s.t"
+         }
+        ],
+        "box": [
+         0,
+         0,
+         100,
+         200
+        ],
+        "align": "left",
+        "lineHeight": 1.5,
+        "input": {
+         "text": true,
+         "multiline": true,
+         "live": true,
+         "value": "s.t",
+         "commit": "({ t: v })",
+         "decorate": "[{ from: 0, to: 4, style: { box: \"B\" } }, { from: 0, to: 2, style: { hidden: true } }]",
+         "contentHeight": "high"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "root": "area",
+   "size": [
+    100,
+    200
+   ],
+   "steps": [
+    {
+     "apply": {
+      "#boxes": {
+       "B": {
+        "width": 3,
+        "ascent": 1,
+        "descent": 0.5,
+        "svg": "<rect width=\"3\" height=\"1.5\" y=\"-1\"/>"
+       }
+      }
+     }
+    },
+    {
+     "frame": true
+    },
+    {
+     "frame": true,
+     "expect": {
+      "high": 18
      }
     }
    ]
