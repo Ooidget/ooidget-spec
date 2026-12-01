@@ -1,6 +1,6 @@
 {
  "section": "layers",
- "about": "Text input: a multi-line input's line breaks, caret keys, wrapping, scroll and pointer placement (Layers, Multi-line input), driven as scenes with typed text.",
+ "about": "Text input: a multi-line input's line breaks, caret keys, wrapping, scroll pointer placement and places (Layers, Multi-line input), the keys an input passes on and an edit a part asks for by name, driven as scenes with typed text.",
  "cases": [
   {
    "name": "a multi-line input: Return types a line break, Ctrl+Return ends the edit and commits",
@@ -568,6 +568,761 @@
      "expect": {
       "t": "az",
       "saved": 1
+     }
+    }
+   ]
+  },
+  {
+   "name": "a place given through goTo begins the edit there, its line at the top of the box, and is taken",
+   "kind": "scene",
+   "root": "area",
+   "size": [
+    100,
+    27
+   ],
+   "components": {
+    "area": {
+     "widget": {
+      "size": [
+       100,
+       27
+      ],
+      "focusable": true,
+      "state": {
+       "t": "ab\ncd\nef\ngh\nij\nkl",
+       "to": -1,
+       "top": 0,
+       "at": -1
+      },
+      "layers": [
+       {
+        "runs": [
+         {
+          "text": "s.t"
+         }
+        ],
+        "box": [
+         0,
+         0,
+         100,
+         27
+        ],
+        "size": 10,
+        "align": "left",
+        "input": {
+         "text": true,
+         "multiline": true,
+         "live": true,
+         "value": "s.t",
+         "commit": "({ t: v })",
+         "scroll": "top",
+         "goTo": "to",
+         "place": "at"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "apply": {
+      "to": 9
+     }
+    },
+    {
+     "frame": true
+    },
+    {
+     "frame": true,
+     "expect": {
+      "to": -1,
+      "top": 40.5,
+      "at": 9
+     }
+    },
+    {
+     "text": "X",
+     "expect": {
+      "t": "ab\ncd\nef\nXgh\nij\nkl"
+     }
+    },
+    {
+     "apply": {
+      "to": 3
+     }
+    },
+    {
+     "frame": true
+    },
+    {
+     "frame": true,
+     "expect": {
+      "to": -1,
+      "top": 13.5,
+      "at": 3
+     }
+    },
+    {
+     "text": "Y",
+     "expect": {
+      "t": "ab\nYcd\nef\nXgh\nij\nkl"
+     }
+    }
+   ]
+  },
+  {
+   "name": "a goTo place past the text is its end, the view as far as the text allows",
+   "kind": "scene",
+   "root": "area",
+   "size": [
+    100,
+    27
+   ],
+   "components": {
+    "area": {
+     "widget": {
+      "size": [
+       100,
+       27
+      ],
+      "focusable": true,
+      "state": {
+       "t": "ab\ncd\nef\ngh\nij\nkl",
+       "to": -1,
+       "top": 0,
+       "at": -1
+      },
+      "layers": [
+       {
+        "runs": [
+         {
+          "text": "s.t"
+         }
+        ],
+        "box": [
+         0,
+         0,
+         100,
+         27
+        ],
+        "size": 10,
+        "align": "left",
+        "input": {
+         "text": true,
+         "multiline": true,
+         "live": true,
+         "value": "s.t",
+         "commit": "({ t: v })",
+         "scroll": "top",
+         "goTo": "to",
+         "place": "at"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "apply": {
+      "to": 1000
+     }
+    },
+    {
+     "frame": true
+    },
+    {
+     "frame": true,
+     "expect": {
+      "to": -1,
+      "top": 54.0,
+      "at": 17
+     }
+    },
+    {
+     "text": "Z",
+     "expect": {
+      "t": "ab\ncd\nef\ngh\nij\nklZ"
+     }
+    }
+   ]
+  },
+  {
+   "name": "a goTo place on the second unit of a surrogate pair is the first's",
+   "kind": "scene",
+   "root": "area",
+   "size": [
+    100,
+    27
+   ],
+   "components": {
+    "area": {
+     "widget": {
+      "size": [
+       100,
+       27
+      ],
+      "focusable": true,
+      "state": {
+       "t": "a😀b",
+       "to": -1,
+       "top": 0,
+       "at": -1
+      },
+      "layers": [
+       {
+        "runs": [
+         {
+          "text": "s.t"
+         }
+        ],
+        "box": [
+         0,
+         0,
+         100,
+         27
+        ],
+        "size": 10,
+        "align": "left",
+        "input": {
+         "text": true,
+         "multiline": true,
+         "live": true,
+         "value": "s.t",
+         "commit": "({ t: v })",
+         "scroll": "top",
+         "goTo": "to",
+         "place": "at"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "apply": {
+      "to": 2
+     }
+    },
+    {
+     "frame": true
+    },
+    {
+     "frame": true,
+     "expect": {
+      "to": -1,
+      "at": 1
+     }
+    },
+    {
+     "text": "X",
+     "expect": {
+      "t": "aX😀b"
+     }
+    }
+   ]
+  },
+  {
+   "name": "a disabled instance leaves its goTo place and begins no edit",
+   "kind": "scene",
+   "root": "area",
+   "size": [
+    100,
+    27
+   ],
+   "components": {
+    "area": {
+     "widget": {
+      "size": [
+       100,
+       27
+      ],
+      "focusable": true,
+      "state": {
+       "t": "ab\ncd\nef\ngh\nij\nkl",
+       "to": -1,
+       "top": 0,
+       "at": -1,
+       "disabled": true
+      },
+      "layers": [
+       {
+        "runs": [
+         {
+          "text": "s.t"
+         }
+        ],
+        "box": [
+         0,
+         0,
+         100,
+         27
+        ],
+        "size": 10,
+        "align": "left",
+        "input": {
+         "text": true,
+         "multiline": true,
+         "live": true,
+         "value": "s.t",
+         "commit": "({ t: v })",
+         "scroll": "top",
+         "goTo": "to",
+         "place": "at"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "apply": {
+      "to": 9
+     }
+    },
+    {
+     "frame": true
+    },
+    {
+     "frame": true,
+     "expect": {
+      "to": 9,
+      "top": 0
+     }
+    },
+    {
+     "text": "X",
+     "expect": {
+      "t": "ab\ncd\nef\ngh\nij\nkl"
+     }
+    }
+   ]
+  },
+  {
+   "name": "the place member is the caret's while it is in sight, else where the first line in sight starts",
+   "kind": "scene",
+   "root": "area",
+   "size": [
+    100,
+    27
+   ],
+   "components": {
+    "area": {
+     "widget": {
+      "size": [
+       100,
+       27
+      ],
+      "focusable": true,
+      "state": {
+       "t": "ab\ncd\nef\ngh\nij\nkl",
+       "top": 0,
+       "at": -1
+      },
+      "layers": [
+       {
+        "runs": [
+         {
+          "text": "s.t"
+         }
+        ],
+        "box": [
+         0,
+         0,
+         100,
+         27
+        ],
+        "size": 10,
+        "align": "left",
+        "input": {
+         "text": true,
+         "multiline": true,
+         "live": true,
+         "value": "s.t",
+         "commit": "({ t: v })",
+         "scroll": "top",
+         "place": "at"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "frame": true,
+     "expect": {
+      "at": 0
+     }
+    },
+    {
+     "apply": {
+      "top": 40.5
+     }
+    },
+    {
+     "frame": true
+    },
+    {
+     "frame": true,
+     "expect": {
+      "at": 9
+     }
+    },
+    {
+     "apply": {
+      "top": 0
+     }
+    },
+    {
+     "frame": true
+    },
+    {
+     "frame": true,
+     "expect": {
+      "at": 0
+     }
+    },
+    {
+     "down": [
+      5,
+      20.25
+     ],
+     "up": [
+      5,
+      20.25
+     ]
+    },
+    {
+     "frame": true
+    },
+    {
+     "frame": true,
+     "expect": {
+      "at": 4
+     }
+    },
+    {
+     "text": "X"
+    },
+    {
+     "frame": true
+    },
+    {
+     "frame": true,
+     "expect": {
+      "at": 5,
+      "t": "ab\ncXd\nef\ngh\nij\nkl"
+     }
+    },
+    {
+     "apply": {
+      "top": 54.0
+     }
+    },
+    {
+     "frame": true
+    },
+    {
+     "frame": true,
+     "expect": {
+      "at": 13
+     }
+    },
+    {
+     "apply": {
+      "top": 0
+     }
+    },
+    {
+     "frame": true
+    },
+    {
+     "frame": true,
+     "expect": {
+      "at": 5
+     }
+    },
+    {
+     "key": {
+      "key": "Escape",
+      "code": "Escape",
+      "vk": 27
+     }
+    },
+    {
+     "frame": true
+    },
+    {
+     "frame": true,
+     "expect": {
+      "at": 5
+     }
+    },
+    {
+     "apply": {
+      "at": -1
+     }
+    },
+    {
+     "frame": true
+    },
+    {
+     "frame": true,
+     "expect": {
+      "at": 0
+     }
+    }
+   ]
+  },
+  {
+   "name": "the keys an input passes reach its part's key handler, Shift as held, and the edit goes on; others stay the edit's",
+   "kind": "scene",
+   "root": "field",
+   "size": [
+    100,
+    14
+   ],
+   "components": {
+    "field": {
+     "widget": {
+      "size": [
+       100,
+       14
+      ],
+      "focusable": true,
+      "state": {
+       "t": "ab",
+       "keys": ""
+      },
+      "layers": [
+       {
+        "runs": [
+         {
+          "text": "s.t"
+         }
+        ],
+        "box": [
+         0,
+         0,
+         100,
+         14
+        ],
+        "size": 10,
+        "align": "left",
+        "input": {
+         "text": true,
+         "live": true,
+         "value": "s.t",
+         "commit": "({ t: v })",
+         "passKeys": [
+          "Enter",
+          "Escape",
+          "F3"
+         ]
+        }
+       }
+      ],
+      "interaction": "({ key(s, k) { return { keys: s.keys + (k.shift ? 'Shift+' : '') + k.key + ' ' } } })"
+     }
+    }
+   },
+   "steps": [
+    {
+     "down": [
+      95,
+      7
+     ],
+     "up": [
+      95,
+      7
+     ]
+    },
+    {
+     "key": {
+      "key": "Enter",
+      "code": "Enter",
+      "vk": 13
+     }
+    },
+    {
+     "key": {
+      "key": "Enter",
+      "code": "Enter",
+      "vk": 13,
+      "shift": true
+     }
+    },
+    {
+     "key": {
+      "key": "F3",
+      "code": "F3",
+      "vk": 114
+     }
+    },
+    {
+     "key": {
+      "key": "Escape",
+      "code": "Escape",
+      "vk": 27
+     },
+     "expect": {
+      "keys": "Enter Shift+Enter F3 Escape ",
+      "t": "ab"
+     }
+    },
+    {
+     "text": "c",
+     "expect": {
+      "t": "abc"
+     }
+    },
+    {
+     "key": {
+      "key": "Home",
+      "code": "Home",
+      "vk": 36
+     },
+     "expect": {
+      "keys": "Enter Shift+Enter F3 Escape "
+     }
+    },
+    {
+     "text": "<",
+     "expect": {
+      "t": "<abc"
+     }
+    }
+   ]
+  },
+  {
+   "name": "$edit naming a part under the instance begins that part's input, all selected; a part that is not there, none",
+   "kind": "scene",
+   "root": "panel",
+   "size": [
+    100,
+    40
+   ],
+   "components": {
+    "panel": {
+     "widget": {
+      "size": [
+       100,
+       40
+      ],
+      "focusable": true,
+      "state": {
+       "t": "ab"
+      },
+      "children": [
+       {
+        "use": "name",
+        "frame": {
+         "l": 0,
+         "t": 20,
+         "w": 100,
+         "h": 14
+        },
+        "bind": {
+         "t": "t"
+        }
+       }
+      ],
+      "interaction": "({ key(s, k) { if (k.key === 'F3') return { $edit: '0' }; if (k.key === 'F4') return { $edit: '7' } } })"
+     }
+    },
+    "name": {
+     "widget": {
+      "size": [
+       100,
+       14
+      ],
+      "state": {
+       "t": ""
+      },
+      "layers": [
+       {
+        "runs": [
+         {
+          "text": "s.t"
+         }
+        ],
+        "box": [
+         0,
+         0,
+         100,
+         14
+        ],
+        "size": 10,
+        "align": "left",
+        "input": {
+         "text": true,
+         "activate": "key",
+         "live": true,
+         "value": "s.t",
+         "commit": "({ t: v })"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "down": [
+      5,
+      5
+     ],
+     "up": [
+      5,
+      5
+     ]
+    },
+    {
+     "key": {
+      "key": "F4",
+      "code": "F4",
+      "vk": 115
+     }
+    },
+    {
+     "text": "x",
+     "expect": {
+      "t": "ab"
+     }
+    },
+    {
+     "key": {
+      "key": "F3",
+      "code": "F3",
+      "vk": 114
+     }
+    },
+    {
+     "frame": true
+    },
+    {
+     "text": "z",
+     "expect": {
+      "t": "z"
      }
     }
    ]

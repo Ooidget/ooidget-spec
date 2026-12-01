@@ -429,6 +429,18 @@
       "expect": { "closed": { "posted": true, "ran": [] }, "freed": { "ran": ["kept"] } }
     },
     {
+      "name": "selection and clipboard: a table's cells are copied with tabs in a row and a line feed between rows",
+      "steps": [
+        { "open": { "root": "table", "width": 400, "height": 300 } },
+        { "draw": null },
+        { "key": "Ctrl+A" },
+        { "key": "Ctrl+C" },
+        { "loop": true },
+        { "observe": "copied" }
+      ],
+      "expect": { "copied": { "clipboard": "a\tb\nc\td", "commands": [] } }
+    },
+    {
       "name": "selection and clipboard: a drag selects, Ctrl+C copies it",
       "steps": [
         { "open": { "root": "form", "width": 400, "height": 300 } },

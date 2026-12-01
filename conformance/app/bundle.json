@@ -153,6 +153,17 @@
       },
       "interface": { "props": { "title": { "type": "string" }, "visits": { "type": "integer" } } }
     },
+    "table": {
+      "widget": {
+        "size": [400, 300],
+        "layers": [
+          { "text": "'a'", "box": [20, 20, 60, 20], "selectable": true, "cell": { "table": "t", "row": 0 } },
+          { "text": "'b'", "box": [80, 20, 60, 20], "selectable": true, "cell": { "table": "t", "row": 0 } },
+          { "text": "'c'", "box": [20, 40, 60, 20], "selectable": true, "cell": { "table": "t", "row": 1 } },
+          { "text": "'d'", "box": [80, 40, 60, 20], "selectable": true, "cell": { "table": "t", "row": 1 } }
+        ]
+      }
+    },
     "loose": {
       "widget": {
         "size": [400, 300],

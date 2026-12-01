@@ -37,7 +37,9 @@ index or `-1` -, or `null` when none is open; and `absent`: names the root's sta
 `tests/editing.json` type into multi-line inputs; where an answer would depend on the face's widths, the case says
 which widths it assumes. Those in `tests/selection.json` select text in selectable layers and use the context menu
 over it; they assume the widths a runtime with no face of the layers' family measures in the reference core: every
-unit half the size wide, lines 1.35 sizes apart. The cases in `tests/lines.json` and `tests/decorate.json` assume the
+unit half the size wide, lines 1.35 sizes apart. Those in `tests/copy.json`, which copy tables' cells, assume the
+same; they are written by `tools/copyref.py`, a model of the Copy prose independent of any runtime, as
+`tools/plref.py` is of paragraphs: a case is added there, never to the file by hand. The cases in `tests/lines.json` and `tests/decorate.json` assume the
 same widths (no case measures a weight: the runner has no face to tell one by). The scenes in `tests/parts.json` assume a runtime whose host shows its own menus, which receives a part's
 menu as the command `$menu`, and no clipboard text; a runtime that draws part menus itself runs them as such a host.
 `tests/children.json` holds motions in children's places and virtual lists. No step yet chooses a part menu's item or

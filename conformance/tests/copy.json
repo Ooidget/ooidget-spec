@@ -1,0 +1,1280 @@
+{
+ "section": "layers",
+ "about": "Text selection's copy: layers' parts joined by a blank line, a table's cells by tabs in a row and line feeds between rows (Layers, Text selection). They assume the widths a runtime with no face of the layers' family measures in the reference core: every unit half the size wide. Written by tools/copyref.py.",
+ "cases": [
+  {
+   "name": "a copy joins a table's cells with tabs and its rows with line feeds, a blank line around it",
+   "kind": "scene",
+   "root": "page",
+   "size": [
+    240,
+    120
+   ],
+   "components": {
+    "page": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "state": {},
+      "layers": [
+       {
+        "text": "\"intro\"",
+        "box": [
+         0,
+         0,
+         240,
+         20
+        ],
+        "selectable": true
+       },
+       {
+        "text": "\"ab\"",
+        "box": [
+         0,
+         20,
+         240,
+         20
+        ],
+        "selectable": true,
+        "cell": {
+         "table": "t",
+         "row": 0
+        }
+       },
+       {
+        "text": "\"cd\"",
+        "box": [
+         0,
+         40,
+         240,
+         20
+        ],
+        "selectable": true,
+        "cell": {
+         "table": "t",
+         "row": 0
+        }
+       },
+       {
+        "text": "\"ef\"",
+        "box": [
+         0,
+         60,
+         240,
+         20
+        ],
+        "selectable": true,
+        "cell": {
+         "table": "t",
+         "row": 1
+        }
+       },
+       {
+        "text": "\"gh\"",
+        "box": [
+         0,
+         80,
+         240,
+         20
+        ],
+        "selectable": true,
+        "cell": {
+         "table": "t",
+         "row": 1
+        }
+       },
+       {
+        "text": "\"outro\"",
+        "box": [
+         0,
+         100,
+         240,
+         20
+        ],
+        "selectable": true
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "key": {
+      "vk": 65,
+      "ctrl": true
+     }
+    },
+    {
+     "key": {
+      "vk": 67,
+      "ctrl": true
+     },
+     "copied": "intro\n\nab\tcd\nef\tgh\n\noutro"
+    }
+   ]
+  },
+  {
+   "name": "a copy from within one cell to within a later row's",
+   "kind": "scene",
+   "root": "page",
+   "size": [
+    240,
+    120
+   ],
+   "components": {
+    "page": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "state": {},
+      "layers": [
+       {
+        "text": "\"intro\"",
+        "box": [
+         0,
+         0,
+         240,
+         20
+        ],
+        "selectable": true
+       },
+       {
+        "text": "\"ab\"",
+        "box": [
+         0,
+         20,
+         240,
+         20
+        ],
+        "selectable": true,
+        "cell": {
+         "table": "t",
+         "row": 0
+        }
+       },
+       {
+        "text": "\"cd\"",
+        "box": [
+         0,
+         40,
+         240,
+         20
+        ],
+        "selectable": true,
+        "cell": {
+         "table": "t",
+         "row": 0
+        }
+       },
+       {
+        "text": "\"ef\"",
+        "box": [
+         0,
+         60,
+         240,
+         20
+        ],
+        "selectable": true,
+        "cell": {
+         "table": "t",
+         "row": 1
+        }
+       },
+       {
+        "text": "\"gh\"",
+        "box": [
+         0,
+         80,
+         240,
+         20
+        ],
+        "selectable": true,
+        "cell": {
+         "table": "t",
+         "row": 1
+        }
+       },
+       {
+        "text": "\"outro\"",
+        "box": [
+         0,
+         100,
+         240,
+         20
+        ],
+        "selectable": true
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "down": [
+      6,
+      30
+     ]
+    },
+    {
+     "move": [
+      6,
+      90
+     ]
+    },
+    {
+     "up": [
+      6,
+      90
+     ],
+     "selection": {
+      "anchor": {
+       "path": "",
+       "layer": 1,
+       "offset": 1
+      },
+      "focus": {
+       "path": "",
+       "layer": 4,
+       "offset": 1
+      }
+     }
+    },
+    {
+     "key": {
+      "vk": 67,
+      "ctrl": true
+     },
+     "copied": "b\tcd\nef\tg"
+    }
+   ]
+  },
+  {
+   "name": "a copy within one row",
+   "kind": "scene",
+   "root": "page",
+   "size": [
+    240,
+    120
+   ],
+   "components": {
+    "page": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "state": {},
+      "layers": [
+       {
+        "text": "\"intro\"",
+        "box": [
+         0,
+         0,
+         240,
+         20
+        ],
+        "selectable": true
+       },
+       {
+        "text": "\"ab\"",
+        "box": [
+         0,
+         20,
+         240,
+         20
+        ],
+        "selectable": true,
+        "cell": {
+         "table": "t",
+         "row": 0
+        }
+       },
+       {
+        "text": "\"cd\"",
+        "box": [
+         0,
+         40,
+         240,
+         20
+        ],
+        "selectable": true,
+        "cell": {
+         "table": "t",
+         "row": 0
+        }
+       },
+       {
+        "text": "\"ef\"",
+        "box": [
+         0,
+         60,
+         240,
+         20
+        ],
+        "selectable": true,
+        "cell": {
+         "table": "t",
+         "row": 1
+        }
+       },
+       {
+        "text": "\"gh\"",
+        "box": [
+         0,
+         80,
+         240,
+         20
+        ],
+        "selectable": true,
+        "cell": {
+         "table": "t",
+         "row": 1
+        }
+       },
+       {
+        "text": "\"outro\"",
+        "box": [
+         0,
+         100,
+         240,
+         20
+        ],
+        "selectable": true
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "down": [
+      0,
+      70
+     ]
+    },
+    {
+     "move": [
+      12,
+      90
+     ]
+    },
+    {
+     "up": [
+      12,
+      90
+     ],
+     "selection": {
+      "anchor": {
+       "path": "",
+       "layer": 3,
+       "offset": 0
+      },
+      "focus": {
+       "path": "",
+       "layer": 4,
+       "offset": 2
+      }
+     }
+    },
+    {
+     "key": {
+      "vk": 67,
+      "ctrl": true
+     },
+     "copied": "ef\tgh"
+    }
+   ]
+  },
+  {
+   "name": "an empty cell within the selection keeps its column",
+   "kind": "scene",
+   "root": "page",
+   "size": [
+    240,
+    180
+   ],
+   "components": {
+    "page": {
+     "widget": {
+      "size": [
+       240,
+       180
+      ],
+      "state": {},
+      "layers": [
+       {
+        "text": "\"ab\"",
+        "box": [
+         0,
+         0,
+         240,
+         20
+        ],
+        "selectable": true,
+        "cell": {
+         "table": 1,
+         "row": 0
+        }
+       },
+       {
+        "text": "\"\"",
+        "box": [
+         0,
+         20,
+         240,
+         20
+        ],
+        "selectable": true,
+        "cell": {
+         "table": 1,
+         "row": 0
+        }
+       },
+       {
+        "text": "\"ef\"",
+        "box": [
+         0,
+         40,
+         240,
+         20
+        ],
+        "selectable": true,
+        "cell": {
+         "table": 1,
+         "row": 0
+        }
+       },
+       {
+        "text": "\"\"",
+        "box": [
+         0,
+         60,
+         240,
+         20
+        ],
+        "selectable": true,
+        "cell": {
+         "table": 1,
+         "row": 1
+        }
+       },
+       {
+        "text": "\"gh\"",
+        "box": [
+         0,
+         80,
+         240,
+         20
+        ],
+        "selectable": true,
+        "cell": {
+         "table": 1,
+         "row": 1
+        }
+       },
+       {
+        "text": "\"\"",
+        "box": [
+         0,
+         100,
+         240,
+         20
+        ],
+        "selectable": true,
+        "cell": {
+         "table": 1,
+         "row": 1
+        }
+       },
+       {
+        "text": "\"ij\"",
+        "box": [
+         0,
+         120,
+         240,
+         20
+        ],
+        "selectable": true,
+        "cell": {
+         "table": 1,
+         "row": 2
+        }
+       },
+       {
+        "text": "\"kl\"",
+        "box": [
+         0,
+         140,
+         240,
+         20
+        ],
+        "selectable": true,
+        "cell": {
+         "table": 1,
+         "row": 2
+        }
+       },
+       {
+        "text": "\"mn\"",
+        "box": [
+         0,
+         160,
+         240,
+         20
+        ],
+        "selectable": true,
+        "cell": {
+         "table": 1,
+         "row": 2
+        }
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "key": {
+      "vk": 65,
+      "ctrl": true
+     }
+    },
+    {
+     "key": {
+      "vk": 67,
+      "ctrl": true
+     },
+     "copied": "ab\t\tef\n\tgh\t\nij\tkl\tmn"
+    }
+   ]
+  },
+  {
+   "name": "an empty cell with no runs keeps its column too",
+   "kind": "scene",
+   "root": "page",
+   "size": [
+    240,
+    180
+   ],
+   "components": {
+    "page": {
+     "widget": {
+      "size": [
+       240,
+       180
+      ],
+      "state": {},
+      "layers": [
+       {
+        "text": "\"ab\"",
+        "box": [
+         0,
+         0,
+         240,
+         20
+        ],
+        "selectable": true,
+        "cell": {
+         "table": 1,
+         "row": 0
+        }
+       },
+       {
+        "runs": [],
+        "box": [
+         0,
+         20,
+         240,
+         20
+        ],
+        "selectable": true,
+        "cell": {
+         "table": 1,
+         "row": 0
+        }
+       },
+       {
+        "text": "\"ef\"",
+        "box": [
+         0,
+         40,
+         240,
+         20
+        ],
+        "selectable": true,
+        "cell": {
+         "table": 1,
+         "row": 0
+        }
+       },
+       {
+        "runs": [],
+        "box": [
+         0,
+         60,
+         240,
+         20
+        ],
+        "selectable": true,
+        "cell": {
+         "table": 1,
+         "row": 1
+        }
+       },
+       {
+        "text": "\"gh\"",
+        "box": [
+         0,
+         80,
+         240,
+         20
+        ],
+        "selectable": true,
+        "cell": {
+         "table": 1,
+         "row": 1
+        }
+       },
+       {
+        "runs": [],
+        "box": [
+         0,
+         100,
+         240,
+         20
+        ],
+        "selectable": true,
+        "cell": {
+         "table": 1,
+         "row": 1
+        }
+       },
+       {
+        "text": "\"ij\"",
+        "box": [
+         0,
+         120,
+         240,
+         20
+        ],
+        "selectable": true,
+        "cell": {
+         "table": 1,
+         "row": 2
+        }
+       },
+       {
+        "text": "\"kl\"",
+        "box": [
+         0,
+         140,
+         240,
+         20
+        ],
+        "selectable": true,
+        "cell": {
+         "table": 1,
+         "row": 2
+        }
+       },
+       {
+        "text": "\"mn\"",
+        "box": [
+         0,
+         160,
+         240,
+         20
+        ],
+        "selectable": true,
+        "cell": {
+         "table": 1,
+         "row": 2
+        }
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "key": {
+      "vk": 65,
+      "ctrl": true
+     }
+    },
+    {
+     "key": {
+      "vk": 67,
+      "ctrl": true
+     },
+     "copied": "ab\t\tef\n\tgh\t\nij\tkl\tmn"
+    }
+   ]
+  },
+  {
+   "name": "a boundary cell the selection leaves nothing of gives none",
+   "kind": "scene",
+   "root": "page",
+   "size": [
+    240,
+    80
+   ],
+   "components": {
+    "page": {
+     "widget": {
+      "size": [
+       240,
+       80
+      ],
+      "state": {},
+      "layers": [
+       {
+        "text": "\"ab\"",
+        "box": [
+         0,
+         0,
+         240,
+         20
+        ],
+        "selectable": true,
+        "cell": {
+         "table": "t",
+         "row": 0
+        }
+       },
+       {
+        "text": "\"cd\"",
+        "box": [
+         0,
+         20,
+         240,
+         20
+        ],
+        "selectable": true,
+        "cell": {
+         "table": "t",
+         "row": 0
+        }
+       },
+       {
+        "text": "\"ef\"",
+        "box": [
+         0,
+         40,
+         240,
+         20
+        ],
+        "selectable": true,
+        "cell": {
+         "table": "t",
+         "row": 1
+        }
+       },
+       {
+        "text": "\"gh\"",
+        "box": [
+         0,
+         60,
+         240,
+         20
+        ],
+        "selectable": true,
+        "cell": {
+         "table": "t",
+         "row": 1
+        }
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "down": [
+      12,
+      10
+     ]
+    },
+    {
+     "move": [
+      12,
+      70
+     ]
+    },
+    {
+     "up": [
+      12,
+      70
+     ],
+     "selection": {
+      "anchor": {
+       "path": "",
+       "layer": 0,
+       "offset": 2
+      },
+      "focus": {
+       "path": "",
+       "layer": 3,
+       "offset": 2
+      }
+     }
+    },
+    {
+     "key": {
+      "vk": 67,
+      "ctrl": true
+     },
+     "copied": "cd\nef\tgh"
+    }
+   ]
+  },
+  {
+   "name": "two tables one after the other have a blank line between them",
+   "kind": "scene",
+   "root": "page",
+   "size": [
+    240,
+    80
+   ],
+   "components": {
+    "page": {
+     "widget": {
+      "size": [
+       240,
+       80
+      ],
+      "state": {},
+      "layers": [
+       {
+        "text": "\"ab\"",
+        "box": [
+         0,
+         0,
+         240,
+         20
+        ],
+        "selectable": true,
+        "cell": {
+         "table": "a",
+         "row": 0
+        }
+       },
+       {
+        "text": "\"cd\"",
+        "box": [
+         0,
+         20,
+         240,
+         20
+        ],
+        "selectable": true,
+        "cell": {
+         "table": "a",
+         "row": 0
+        }
+       },
+       {
+        "text": "\"ef\"",
+        "box": [
+         0,
+         40,
+         240,
+         20
+        ],
+        "selectable": true,
+        "cell": {
+         "table": "b",
+         "row": 0
+        }
+       },
+       {
+        "text": "\"gh\"",
+        "box": [
+         0,
+         60,
+         240,
+         20
+        ],
+        "selectable": true,
+        "cell": {
+         "table": "b",
+         "row": 0
+        }
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "key": {
+      "vk": 65,
+      "ctrl": true
+     }
+    },
+    {
+     "key": {
+      "vk": 67,
+      "ctrl": true
+     },
+     "copied": "ab\tcd\n\nef\tgh"
+    }
+   ]
+  },
+  {
+   "name": "a layer whose cell names no row, or is no object, is no cell",
+   "kind": "scene",
+   "root": "page",
+   "size": [
+    240,
+    100
+   ],
+   "components": {
+    "page": {
+     "widget": {
+      "size": [
+       240,
+       100
+      ],
+      "state": {},
+      "layers": [
+       {
+        "text": "\"ab\"",
+        "box": [
+         0,
+         0,
+         240,
+         20
+        ],
+        "selectable": true,
+        "cell": {
+         "table": "t",
+         "row": 0
+        }
+       },
+       {
+        "text": "\"cd\"",
+        "box": [
+         0,
+         20,
+         240,
+         20
+        ],
+        "selectable": true,
+        "cell": {
+         "table": "t"
+        }
+       },
+       {
+        "text": "\"ef\"",
+        "box": [
+         0,
+         40,
+         240,
+         20
+        ],
+        "selectable": true,
+        "cell": "t"
+       },
+       {
+        "text": "\"gh\"",
+        "box": [
+         0,
+         60,
+         240,
+         20
+        ],
+        "selectable": true,
+        "cell": {
+         "table": "t",
+         "row": 0
+        }
+       },
+       {
+        "text": "\"ij\"",
+        "box": [
+         0,
+         80,
+         240,
+         20
+        ],
+        "selectable": true,
+        "cell": {
+         "table": "t",
+         "row": 0
+        }
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "key": {
+      "vk": 65,
+      "ctrl": true
+     }
+    },
+    {
+     "key": {
+      "vk": 67,
+      "ctrl": true
+     },
+     "copied": "ab\n\ncd\n\nef\n\ngh\tij"
+    }
+   ]
+  },
+  {
+   "name": "a table and a row compare as values: the number 1 is not the string 1",
+   "kind": "scene",
+   "root": "page",
+   "size": [
+    240,
+    40
+   ],
+   "components": {
+    "page": {
+     "widget": {
+      "size": [
+       240,
+       40
+      ],
+      "state": {},
+      "layers": [
+       {
+        "text": "\"ab\"",
+        "box": [
+         0,
+         0,
+         240,
+         20
+        ],
+        "selectable": true,
+        "cell": {
+         "table": 1,
+         "row": 0
+        }
+       },
+       {
+        "text": "\"cd\"",
+        "box": [
+         0,
+         20,
+         240,
+         20
+        ],
+        "selectable": true,
+        "cell": {
+         "table": "1",
+         "row": 0
+        }
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "key": {
+      "vk": 65,
+      "ctrl": true
+     }
+    },
+    {
+     "key": {
+      "vk": 67,
+      "ctrl": true
+     },
+     "copied": "ab\n\ncd"
+    }
+   ]
+  },
+  {
+   "name": "a computed cell (cellExpr) joins as a given one",
+   "kind": "scene",
+   "root": "page",
+   "size": [
+    240,
+    80
+   ],
+   "components": {
+    "page": {
+     "widget": {
+      "size": [
+       240,
+       80
+      ],
+      "state": {
+       "table": 1
+      },
+      "layers": [
+       {
+        "text": "\"ab\"",
+        "box": [
+         0,
+         0,
+         240,
+         20
+        ],
+        "selectable": true,
+        "cellExpr": "({ table: s.table, row: 0 })"
+       },
+       {
+        "text": "\"cd\"",
+        "box": [
+         0,
+         20,
+         240,
+         20
+        ],
+        "selectable": true,
+        "cellExpr": "({ table: s.table, row: 0 })"
+       },
+       {
+        "text": "\"ef\"",
+        "box": [
+         0,
+         40,
+         240,
+         20
+        ],
+        "selectable": true,
+        "cellExpr": "({ table: s.table, row: 1 })"
+       },
+       {
+        "text": "\"gh\"",
+        "box": [
+         0,
+         60,
+         240,
+         20
+        ],
+        "selectable": true,
+        "cellExpr": "({ table: s.table, row: 1 })"
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "key": {
+      "vk": 65,
+      "ctrl": true
+     }
+    },
+    {
+     "key": {
+      "vk": 67,
+      "ctrl": true
+     },
+     "copied": "ab\tcd\nef\tgh"
+    }
+   ]
+  },
+  {
+   "name": "a layer that is no cell and empty gives nothing",
+   "kind": "scene",
+   "root": "page",
+   "size": [
+    240,
+    60
+   ],
+   "components": {
+    "page": {
+     "widget": {
+      "size": [
+       240,
+       60
+      ],
+      "state": {},
+      "layers": [
+       {
+        "text": "\"ab\"",
+        "box": [
+         0,
+         0,
+         240,
+         20
+        ],
+        "selectable": true
+       },
+       {
+        "text": "\"\"",
+        "box": [
+         0,
+         20,
+         240,
+         20
+        ],
+        "selectable": true
+       },
+       {
+        "text": "\"cd\"",
+        "box": [
+         0,
+         40,
+         240,
+         20
+        ],
+        "selectable": true
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "key": {
+      "vk": 65,
+      "ctrl": true
+     }
+    },
+    {
+     "key": {
+      "vk": 67,
+      "ctrl": true
+     },
+     "copied": "ab\n\ncd"
+    }
+   ]
+  }
+ ]
+}
