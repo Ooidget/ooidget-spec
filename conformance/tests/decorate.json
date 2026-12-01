@@ -1890,6 +1890,182 @@
      }
     }
    ]
+  },
+  {
+   "name": "blocks: a paragraph that watches is asked within while the caret is in the block it joins",
+   "kind": "scene",
+   "root": "area",
+   "size": [
+    100,
+    200
+   ],
+   "components": {
+    "area": {
+     "widget": {
+      "size": [
+       100,
+       200
+      ],
+      "focusable": true,
+      "state": {
+       "t": "a\n#\nb\n#",
+       "high": 0
+      },
+      "layers": [
+       {
+        "runs": [
+         {
+          "text": "s.t"
+         }
+        ],
+        "box": [
+         0,
+         0,
+         100,
+         200
+        ],
+        "align": "left",
+        "lineHeight": 1.5,
+        "input": {
+         "text": true,
+         "multiline": true,
+         "live": true,
+         "value": "s.t",
+         "commit": "({ t: v })",
+         "decorate": "text === '#' ? { spans: [{ from: 0, to: 1, style: { size: within ? 24 : 12 } }], state: !state, joins: !!state, watches: true } : { spans: [], state, joins: !!state }",
+         "contentHeight": "high"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "frame": true,
+     "expect": {
+      "high": 72
+     }
+    },
+    {
+     "down": [
+      3,
+      45
+     ],
+     "up": [
+      3,
+      45
+     ]
+    },
+    {
+     "frame": true
+    },
+    {
+     "frame": true,
+     "expect": {
+      "high": 108
+     }
+    },
+    {
+     "key": {
+      "vk": 38
+     }
+    },
+    {
+     "key": {
+      "vk": 38
+     }
+    },
+    {
+     "frame": true
+    },
+    {
+     "frame": true,
+     "expect": {
+      "high": 72
+     }
+    }
+   ]
+  },
+  {
+   "name": "decorateData: the state member it names is the function's last argument, and another asks again",
+   "kind": "scene",
+   "root": "area",
+   "size": [
+    100,
+    200
+   ],
+   "components": {
+    "area": {
+     "widget": {
+      "size": [
+       100,
+       200
+      ],
+      "focusable": true,
+      "state": {
+       "t": "a\nb",
+       "high": 0,
+       "big": 12
+      },
+      "layers": [
+       {
+        "runs": [
+         {
+          "text": "s.t"
+         }
+        ],
+        "box": [
+         0,
+         0,
+         100,
+         200
+        ],
+        "align": "left",
+        "lineHeight": 1.5,
+        "input": {
+         "text": true,
+         "multiline": true,
+         "live": true,
+         "value": "s.t",
+         "commit": "({ t: v })",
+         "decorate": "[{ from: 0, to: text.length, style: { size: data } }]",
+         "contentHeight": "high",
+         "decorateData": "big"
+        }
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "frame": true,
+     "expect": {
+      "high": 36
+     }
+    },
+    {
+     "apply": {
+      "big": 24
+     }
+    },
+    {
+     "frame": true
+    },
+    {
+     "frame": true,
+     "expect": {
+      "high": 72
+     }
+    }
+   ]
   }
  ]
 }

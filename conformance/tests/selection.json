@@ -3359,6 +3359,202 @@
      }
     ]
    }
+  },
+  {
+   "name": "context menu: items with a swatch, one after another, are one row: Down reaches it, Right moves along it, Enter gives its command",
+   "kind": "scene",
+   "root": "page",
+   "size": [
+    240,
+    200
+   ],
+   "components": {
+    "page": {
+     "widget": {
+      "size": [
+       240,
+       200
+      ],
+      "state": {},
+      "children": [
+       {
+        "use": "text",
+        "bind": "*",
+        "frame": {
+         "l": 0,
+         "t": 0,
+         "w": 240,
+         "h": 120
+        }
+       }
+      ],
+      "layers": []
+     }
+    },
+    "text": {
+     "widget": {
+      "size": [
+       240,
+       120
+      ],
+      "contextItems": [
+       {
+        "label": "red",
+        "command": "red",
+        "swatch": "#ff0000"
+       },
+       {
+        "label": "green",
+        "command": "green",
+        "swatch": "#00ff00"
+       }
+      ],
+      "layers": [
+       {
+        "text": "'hello world'",
+        "box": [
+         0,
+         0,
+         240,
+         20
+        ],
+        "selectable": true
+       }
+      ]
+     }
+    }
+   },
+   "steps": [
+    {
+     "frame": true
+    },
+    {
+     "down": [
+      13,
+      8
+     ]
+    },
+    {
+     "move": [
+      37,
+      8
+     ]
+    },
+    {
+     "up": [
+      37,
+      8
+     ]
+    },
+    {
+     "context": [
+      25,
+      8
+     ],
+     "menu": {
+      "items": [
+       {
+        "label": "Copy"
+       },
+       {
+        "separator": true
+       },
+       {
+        "label": "Select All"
+       },
+       {
+        "separator": true
+       },
+       {
+        "label": "red",
+        "command": "red",
+        "swatch": "#ff0000"
+       },
+       {
+        "label": "green",
+        "command": "green",
+        "swatch": "#00ff00"
+       }
+      ],
+      "active": -1
+     }
+    },
+    {
+     "key": {
+      "vk": 40
+     },
+     "menu": {
+      "active": 0
+     }
+    },
+    {
+     "key": {
+      "vk": 40
+     },
+     "menu": {
+      "active": 2
+     }
+    },
+    {
+     "key": {
+      "vk": 40
+     },
+     "menu": {
+      "active": 4
+     }
+    },
+    {
+     "key": {
+      "vk": 39
+     },
+     "menu": {
+      "active": 5
+     }
+    },
+    {
+     "key": {
+      "vk": 39
+     },
+     "menu": {
+      "active": 5
+     }
+    },
+    {
+     "key": {
+      "vk": 40
+     },
+     "menu": {
+      "active": 0
+     }
+    },
+    {
+     "key": {
+      "vk": 38
+     },
+     "menu": {
+      "active": 4
+     }
+    },
+    {
+     "key": {
+      "vk": 39
+     },
+     "menu": {
+      "active": 5
+     }
+    },
+    {
+     "key": {
+      "vk": 13
+     },
+     "menu": null,
+     "commands": [
+      {
+       "method": "green"
+      }
+     ]
+    }
+   ]
   }
  ]
 }
