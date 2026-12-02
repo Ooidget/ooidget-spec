@@ -219,7 +219,7 @@
    }
   },
   {
-   "name": "given breaks: taken in ascending order, those outside the text or repeated passed over; no hyphen at a given break after a soft hyphen",
+   "name": "given breaks: taken in ascending order, those outside the text or repeated passed over; a given break after a soft hyphen ends its line at a hyphen",
    "kind": "drawlist",
    "root": "p",
    "size": [
@@ -266,7 +266,7 @@
         "x": 0,
         "baseline": 17.5,
         "delta": 0,
-        "hyphen": false
+        "hyphen": true
        },
        {
         "start": 4,
