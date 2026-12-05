@@ -314,7 +314,7 @@ host hooks). For everything else the spec **references an existing open standard
 
 | Layer | What | Licence |
 |---|---|---|
-| **Ooidget** (`Ooidget/spec`, `Ooidget/ooidget`, later `ooidget-web` and bindings) | the format, its schema and conformance tests; everything needed to author and bake components (styles, tokens, shared behaviours, filmstrip baking); the reference core with its C ABI; the web export and runtime | MIT |
+| **Ooidget** (`Ooidget/spec`, `Ooidget/ooidget`, later `ooidget-web` and bindings) | the format, its schema and conformance tests; everything needed to author components (styles, tokens, shared behaviours); the reference core with its C ABI; the web export and runtime | MIT |
 | **Editor** | the IDE on top (editors, panels, preview, image-to-widget), the Client/Server collaboration and the MCP tooling | MIT |
 | **Applications** | an app that uses Ooidget directly, with its own implementations and adaptations (host primitives, slots, painters) for its own needs; its whole UI authored as ooidgets in the editor | their own |
 
@@ -324,7 +324,7 @@ Everything first-party in the Ooidget repositories is MIT; third-party material 
 
 Rules that keep this split clean:
 
-- **Anything a component file needs, Ooidget owns.** If a component cannot be read, drawn or baked without the editor,
+- **Anything a component file needs, Ooidget owns.** If a component cannot be read or drawn without the editor,
   that part belongs in the spec or the reference core, not in the editor. The editor adds editing and serving, never format.
 - **Everything UI exports to the web.** Every editor and application UI is ooidgets, so it runs in the web runtime. App
   specifics come in through the spec's host hooks (`slot`, `primitive`, `paint`, `$cmd`), each with a web
@@ -341,7 +341,6 @@ parts that still apply: the editor over spec files, and an application through t
 1. **Move format code out of Ooidget UI.**
    - Expression evaluation (`WidgetExpr`), frame layout, styles and tokens resolution, and the draw list move from
      `ooidget-ui-core/OoidgetHost` into `ooidget`.
-   - Baking (`ooidget-ui-bake`) moves into an open `the baker`.
    - `ooidget-ui-web`'s runtime becomes `ooidget-web`.
 2. **`WidgetHost` keeps rendering only:** it walks the core's draw list onto its Direct2D or Skia `Canvas`. Behind a
    flag, compared screen by screen with today's path before the old path is removed.

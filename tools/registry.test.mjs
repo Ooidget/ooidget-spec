@@ -35,10 +35,10 @@ test('refused: unregistered prefix, bad version, missing fallback, foreign featu
 })
 
 test('names are uppercase; a lowercase spelling only as its legacy', () => {
-  assert.deepEqual(check({ prefixes, extensions: [ext({ name: 'ACME_SOLID', legacy: ['ACME_solid'] })] }), [])
-  for (const name of ['ACME_solid', 'ACME_Solid']) assert.ok(check({ prefixes, extensions: [ext({ name })] }).some((e) => e.includes('not PREFIX_name')), name)
-  assert.ok(check({ prefixes, extensions: [ext({ name: 'ACME_SOLID', legacy: ['ACME_other'] })] }).some((e) => e.includes('NAME in lowercase')))
-  assert.ok(check({ prefixes, extensions: [ext({ name: 'ACME_SOLID', legacy: ['ACME_solid'] }), ext({ name: 'ACME_PAINT', legacy: ['ACME_solid'] })] }).some((e) => e.includes('registered already') || e.includes('NAME in lowercase')))
+  assert.deepEqual(check({ prefixes, extensions: [ext({ name: 'ACME_CHARTS', legacy: ['ACME_charts'] })] }), [])
+  for (const name of ['ACME_charts', 'ACME_Charts']) assert.ok(check({ prefixes, extensions: [ext({ name })] }).some((e) => e.includes('not PREFIX_name')), name)
+  assert.ok(check({ prefixes, extensions: [ext({ name: 'ACME_CHARTS', legacy: ['ACME_other'] })] }).some((e) => e.includes('NAME in lowercase')))
+  assert.ok(check({ prefixes, extensions: [ext({ name: 'ACME_CHARTS', legacy: ['ACME_charts'] }), ext({ name: 'ACME_LEGENDS', legacy: ['ACME_charts'] })] }).some((e) => e.includes('registered already') || e.includes('NAME in lowercase')))
 })
 
 test('mutual enhancement is allowed', () => {

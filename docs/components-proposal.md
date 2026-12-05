@@ -5,8 +5,8 @@ Status: proposal, not normative. No conformance test covers any item below; each
 This proposal is written against the Editor's Draft 0.1 (27 October 2026) pages [index](/spec), [document](/spec/document),
 [layers](/spec/layers), [children](/spec/children), [interaction](/spec/interaction), [input](/spec/input),
 [interface](/spec/interface), [styles-tokens](/spec/styles-tokens), [conformance](/spec/conformance),
-[extensions](/spec/extensions), [embedded](/spec/embedded), [host](/spec/host), [processing](/spec/processing),
-[solids](/spec/solids), [baked](/spec/baked) and [changes](/spec/changes). It uses their terms: *widget*, *interaction*,
+[extensions](/spec/extensions), [embedded](/spec/embedded), [host](/spec/host), [processing](/spec/processing)
+and [changes](/spec/changes). It uses their terms: *widget*, *interaction*,
 *shared interaction*, *state patch*, *view*, *instance path*, *token set*. It does not repeat what they define.
 
 ## Already in the spec
@@ -219,8 +219,8 @@ names, selected by the host; neither `$themes`, `env.themes` nor `env.tokens` ap
 Status: proposal, undecided.
 
 Today a [bundle](/spec/document#bundles) carries `assets` as `data:` URLs, which cost a third more than the bytes, and
-the whole object is parsed before anything draws. [Baked](/spec/baked#files) pictures are a folder of files fetched by
-URL, and [fonts](/spec/document#fonts) are assets. An option is a packed form of a bundle: a ZIP archive
+the whole object is parsed before anything draws. Pictures are files fetched by URL, and
+[fonts](/spec/document#fonts) are assets. An option is a packed form of a bundle: a ZIP archive
 [ISO/IEC 21320-1] holding `bundle.json` and the files by name, with its own media type, in which an entry of `assets`
 names a member. Packing and unpacking would be lossless, as for a project folder.
 

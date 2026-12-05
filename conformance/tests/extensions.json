@@ -3,35 +3,35 @@
  "about": "Resolving a document's extensions against what a runtime provides, as the Extensions page specifies: versions, requires and enhances, features, and the cases a runtime without each registered extension must pass. Written by tools/registry.mjs from registry/extensions.json.",
  "cases": [
   {
-   "name": "both present: the baker gains its Solid feature",
+   "name": "both present: Themes gains its Charts feature",
    "kind": "extensions",
    "definitions": {
-    "ACME_SOLID": {
+    "ACME_CHARTS": {
      "requires": [],
      "enhances": [],
      "features": {}
     },
-    "ACME_BAKE": {
+    "ACME_THEMES": {
      "legacy": [
-      "ACME_bake"
+      "ACME_themes"
      ],
      "requires": [],
      "enhances": [
       {
-       "name": "ACME_SOLID",
+       "name": "ACME_CHARTS",
        "version": "1.0"
       }
      ],
      "features": {
-      "ACME_BAKE.SOLID": [
-       "ACME_SOLID"
+      "ACME_THEMES.CHARTS": [
+       "ACME_CHARTS"
       ]
      }
     },
-    "ACME_PAINT": {
+    "ACME_LEGENDS": {
      "requires": [
       {
-       "name": "ACME_SOLID",
+       "name": "ACME_CHARTS",
        "version": "1.2"
       }
      ],
@@ -40,17 +40,17 @@
     }
    },
    "runtime": {
-    "ACME_SOLID": "1.3",
-    "ACME_BAKE": "1.0"
+    "ACME_CHARTS": "1.3",
+    "ACME_THEMES": "1.0"
    },
    "document": {
     "extensionsUsed": [
      {
-      "name": "ACME_SOLID",
+      "name": "ACME_CHARTS",
       "version": "1.0"
      },
      {
-      "name": "ACME_BAKE",
+      "name": "ACME_THEMES",
       "version": "1.0"
      }
     ]
@@ -59,16 +59,16 @@
     "refused": false,
     "missing": [],
     "extensions": {
-     "ACME_SOLID": {
+     "ACME_CHARTS": {
       "supported": true,
       "required": false,
       "features": []
      },
-     "ACME_BAKE": {
+     "ACME_THEMES": {
       "supported": true,
       "required": false,
       "features": [
-       "ACME_BAKE.SOLID"
+       "ACME_THEMES.CHARTS"
       ]
      }
     }
@@ -78,32 +78,32 @@
    "name": "a legacy spelling is the same extension",
    "kind": "extensions",
    "definitions": {
-    "ACME_SOLID": {
+    "ACME_CHARTS": {
      "requires": [],
      "enhances": [],
      "features": {}
     },
-    "ACME_BAKE": {
+    "ACME_THEMES": {
      "legacy": [
-      "ACME_bake"
+      "ACME_themes"
      ],
      "requires": [],
      "enhances": [
       {
-       "name": "ACME_SOLID",
+       "name": "ACME_CHARTS",
        "version": "1.0"
       }
      ],
      "features": {
-      "ACME_BAKE.SOLID": [
-       "ACME_SOLID"
+      "ACME_THEMES.CHARTS": [
+       "ACME_CHARTS"
       ]
      }
     },
-    "ACME_PAINT": {
+    "ACME_LEGENDS": {
      "requires": [
       {
-       "name": "ACME_SOLID",
+       "name": "ACME_CHARTS",
        "version": "1.2"
       }
      ],
@@ -112,18 +112,18 @@
     }
    },
    "runtime": {
-    "ACME_BAKE": "1.0"
+    "ACME_THEMES": "1.0"
    },
    "document": {
     "extensionsRequired": [
-     "ACME_bake"
+     "ACME_themes"
     ]
    },
    "expect": {
     "refused": false,
     "missing": [],
     "extensions": {
-     "ACME_BAKE": {
+     "ACME_THEMES": {
       "supported": true,
       "required": true,
       "features": []
@@ -132,35 +132,35 @@
    }
   },
   {
-   "name": "The baker alone works, without its Solid feature",
+   "name": "Themes alone works, without its Charts feature",
    "kind": "extensions",
    "definitions": {
-    "ACME_SOLID": {
+    "ACME_CHARTS": {
      "requires": [],
      "enhances": [],
      "features": {}
     },
-    "ACME_BAKE": {
+    "ACME_THEMES": {
      "legacy": [
-      "ACME_bake"
+      "ACME_themes"
      ],
      "requires": [],
      "enhances": [
       {
-       "name": "ACME_SOLID",
+       "name": "ACME_CHARTS",
        "version": "1.0"
       }
      ],
      "features": {
-      "ACME_BAKE.SOLID": [
-       "ACME_SOLID"
+      "ACME_THEMES.CHARTS": [
+       "ACME_CHARTS"
       ]
      }
     },
-    "ACME_PAINT": {
+    "ACME_LEGENDS": {
      "requires": [
       {
-       "name": "ACME_SOLID",
+       "name": "ACME_CHARTS",
        "version": "1.2"
       }
      ],
@@ -169,16 +169,16 @@
     }
    },
    "runtime": {
-    "ACME_BAKE": "1.0"
+    "ACME_THEMES": "1.0"
    },
    "document": {
     "extensionsUsed": [
      {
-      "name": "ACME_SOLID",
+      "name": "ACME_CHARTS",
       "version": "1.0"
      },
      {
-      "name": "ACME_BAKE",
+      "name": "ACME_THEMES",
       "version": "1.0"
      }
     ]
@@ -187,12 +187,12 @@
     "refused": false,
     "missing": [],
     "extensions": {
-     "ACME_SOLID": {
+     "ACME_CHARTS": {
       "supported": false,
       "required": false,
       "features": []
      },
-     "ACME_BAKE": {
+     "ACME_THEMES": {
       "supported": true,
       "required": false,
       "features": []
@@ -204,32 +204,32 @@
    "name": "a required feature that is inactive refuses the document",
    "kind": "extensions",
    "definitions": {
-    "ACME_SOLID": {
+    "ACME_CHARTS": {
      "requires": [],
      "enhances": [],
      "features": {}
     },
-    "ACME_BAKE": {
+    "ACME_THEMES": {
      "legacy": [
-      "ACME_bake"
+      "ACME_themes"
      ],
      "requires": [],
      "enhances": [
       {
-       "name": "ACME_SOLID",
+       "name": "ACME_CHARTS",
        "version": "1.0"
       }
      ],
      "features": {
-      "ACME_BAKE.SOLID": [
-       "ACME_SOLID"
+      "ACME_THEMES.CHARTS": [
+       "ACME_CHARTS"
       ]
      }
     },
-    "ACME_PAINT": {
+    "ACME_LEGENDS": {
      "requires": [
       {
-       "name": "ACME_SOLID",
+       "name": "ACME_CHARTS",
        "version": "1.2"
       }
      ],
@@ -238,18 +238,18 @@
     }
    },
    "runtime": {
-    "ACME_BAKE": "1.0"
+    "ACME_THEMES": "1.0"
    },
    "document": {
     "extensionsUsed": [
-     "ACME_SOLID"
+     "ACME_CHARTS"
     ],
     "extensionsRequired": [
      {
-      "name": "ACME_BAKE",
+      "name": "ACME_THEMES",
       "version": "1.0",
       "features": [
-       "ACME_BAKE.SOLID"
+       "ACME_THEMES.CHARTS"
       ]
      }
     ]
@@ -257,15 +257,15 @@
    "expect": {
     "refused": true,
     "missing": [
-     "ACME_BAKE.SOLID"
+     "ACME_THEMES.CHARTS"
     ],
     "extensions": {
-     "ACME_SOLID": {
+     "ACME_CHARTS": {
       "supported": false,
       "required": false,
       "features": []
      },
-     "ACME_BAKE": {
+     "ACME_THEMES": {
       "supported": true,
       "required": true,
       "features": []
@@ -277,32 +277,32 @@
    "name": "a missing requirement makes its dependant unsupported",
    "kind": "extensions",
    "definitions": {
-    "ACME_SOLID": {
+    "ACME_CHARTS": {
      "requires": [],
      "enhances": [],
      "features": {}
     },
-    "ACME_BAKE": {
+    "ACME_THEMES": {
      "legacy": [
-      "ACME_bake"
+      "ACME_themes"
      ],
      "requires": [],
      "enhances": [
       {
-       "name": "ACME_SOLID",
+       "name": "ACME_CHARTS",
        "version": "1.0"
       }
      ],
      "features": {
-      "ACME_BAKE.SOLID": [
-       "ACME_SOLID"
+      "ACME_THEMES.CHARTS": [
+       "ACME_CHARTS"
       ]
      }
     },
-    "ACME_PAINT": {
+    "ACME_LEGENDS": {
      "requires": [
       {
-       "name": "ACME_SOLID",
+       "name": "ACME_CHARTS",
        "version": "1.2"
       }
      ],
@@ -311,23 +311,23 @@
     }
    },
    "runtime": {
-    "ACME_PAINT": "1.0"
+    "ACME_LEGENDS": "1.0"
    },
    "document": {
     "extensionsUsed": [
-     "ACME_PAINT"
+     "ACME_LEGENDS"
     ]
    },
    "expect": {
     "refused": false,
     "missing": [],
     "extensions": {
-     "ACME_PAINT": {
+     "ACME_LEGENDS": {
       "supported": false,
       "required": false,
       "features": []
      },
-     "ACME_SOLID": {
+     "ACME_CHARTS": {
       "supported": false,
       "required": false,
       "features": []
@@ -339,32 +339,32 @@
    "name": "a requirement below its minimum version is missing",
    "kind": "extensions",
    "definitions": {
-    "ACME_SOLID": {
+    "ACME_CHARTS": {
      "requires": [],
      "enhances": [],
      "features": {}
     },
-    "ACME_BAKE": {
+    "ACME_THEMES": {
      "legacy": [
-      "ACME_bake"
+      "ACME_themes"
      ],
      "requires": [],
      "enhances": [
       {
-       "name": "ACME_SOLID",
+       "name": "ACME_CHARTS",
        "version": "1.0"
       }
      ],
      "features": {
-      "ACME_BAKE.SOLID": [
-       "ACME_SOLID"
+      "ACME_THEMES.CHARTS": [
+       "ACME_CHARTS"
       ]
      }
     },
-    "ACME_PAINT": {
+    "ACME_LEGENDS": {
      "requires": [
       {
-       "name": "ACME_SOLID",
+       "name": "ACME_CHARTS",
        "version": "1.2"
       }
      ],
@@ -373,24 +373,24 @@
     }
    },
    "runtime": {
-    "ACME_PAINT": "1.0",
-    "ACME_SOLID": "1.1"
+    "ACME_LEGENDS": "1.0",
+    "ACME_CHARTS": "1.1"
    },
    "document": {
     "extensionsUsed": [
-     "ACME_PAINT"
+     "ACME_LEGENDS"
     ]
    },
    "expect": {
     "refused": false,
     "missing": [],
     "extensions": {
-     "ACME_PAINT": {
+     "ACME_LEGENDS": {
       "supported": false,
       "required": false,
       "features": []
      },
-     "ACME_SOLID": {
+     "ACME_CHARTS": {
       "supported": false,
       "required": false,
       "features": []
@@ -402,32 +402,32 @@
    "name": "required propagates through requires",
    "kind": "extensions",
    "definitions": {
-    "ACME_SOLID": {
+    "ACME_CHARTS": {
      "requires": [],
      "enhances": [],
      "features": {}
     },
-    "ACME_BAKE": {
+    "ACME_THEMES": {
      "legacy": [
-      "ACME_bake"
+      "ACME_themes"
      ],
      "requires": [],
      "enhances": [
       {
-       "name": "ACME_SOLID",
+       "name": "ACME_CHARTS",
        "version": "1.0"
       }
      ],
      "features": {
-      "ACME_BAKE.SOLID": [
-       "ACME_SOLID"
+      "ACME_THEMES.CHARTS": [
+       "ACME_CHARTS"
       ]
      }
     },
-    "ACME_PAINT": {
+    "ACME_LEGENDS": {
      "requires": [
       {
-       "name": "ACME_SOLID",
+       "name": "ACME_CHARTS",
        "version": "1.2"
       }
      ],
@@ -436,26 +436,26 @@
     }
    },
    "runtime": {
-    "ACME_PAINT": "1.0"
+    "ACME_LEGENDS": "1.0"
    },
    "document": {
     "extensionsRequired": [
-     "ACME_PAINT"
+     "ACME_LEGENDS"
     ]
    },
    "expect": {
     "refused": true,
     "missing": [
-     "ACME_PAINT",
-     "ACME_SOLID"
+     "ACME_CHARTS",
+     "ACME_LEGENDS"
     ],
     "extensions": {
-     "ACME_PAINT": {
+     "ACME_LEGENDS": {
       "supported": false,
       "required": true,
       "features": []
      },
-     "ACME_SOLID": {
+     "ACME_CHARTS": {
       "supported": false,
       "required": true,
       "features": []
@@ -467,32 +467,32 @@
    "name": "required does not propagate through enhances",
    "kind": "extensions",
    "definitions": {
-    "ACME_SOLID": {
+    "ACME_CHARTS": {
      "requires": [],
      "enhances": [],
      "features": {}
     },
-    "ACME_BAKE": {
+    "ACME_THEMES": {
      "legacy": [
-      "ACME_bake"
+      "ACME_themes"
      ],
      "requires": [],
      "enhances": [
       {
-       "name": "ACME_SOLID",
+       "name": "ACME_CHARTS",
        "version": "1.0"
       }
      ],
      "features": {
-      "ACME_BAKE.SOLID": [
-       "ACME_SOLID"
+      "ACME_THEMES.CHARTS": [
+       "ACME_CHARTS"
       ]
      }
     },
-    "ACME_PAINT": {
+    "ACME_LEGENDS": {
      "requires": [
       {
-       "name": "ACME_SOLID",
+       "name": "ACME_CHARTS",
        "version": "1.2"
       }
      ],
@@ -501,18 +501,18 @@
     }
    },
    "runtime": {
-    "ACME_BAKE": "1.0"
+    "ACME_THEMES": "1.0"
    },
    "document": {
     "extensionsRequired": [
-     "ACME_BAKE"
+     "ACME_THEMES"
     ]
    },
    "expect": {
     "refused": false,
     "missing": [],
     "extensions": {
-     "ACME_BAKE": {
+     "ACME_THEMES": {
       "supported": true,
       "required": true,
       "features": []
@@ -524,32 +524,32 @@
    "name": "another major version is unsupported",
    "kind": "extensions",
    "definitions": {
-    "ACME_SOLID": {
+    "ACME_CHARTS": {
      "requires": [],
      "enhances": [],
      "features": {}
     },
-    "ACME_BAKE": {
+    "ACME_THEMES": {
      "legacy": [
-      "ACME_bake"
+      "ACME_themes"
      ],
      "requires": [],
      "enhances": [
       {
-       "name": "ACME_SOLID",
+       "name": "ACME_CHARTS",
        "version": "1.0"
       }
      ],
      "features": {
-      "ACME_BAKE.SOLID": [
-       "ACME_SOLID"
+      "ACME_THEMES.CHARTS": [
+       "ACME_CHARTS"
       ]
      }
     },
-    "ACME_PAINT": {
+    "ACME_LEGENDS": {
      "requires": [
       {
-       "name": "ACME_SOLID",
+       "name": "ACME_CHARTS",
        "version": "1.2"
       }
      ],
@@ -558,12 +558,12 @@
     }
    },
    "runtime": {
-    "ACME_SOLID": "2.0"
+    "ACME_CHARTS": "2.0"
    },
    "document": {
     "extensionsUsed": [
      {
-      "name": "ACME_SOLID",
+      "name": "ACME_CHARTS",
       "version": "1.0"
      }
     ]
@@ -572,7 +572,7 @@
     "refused": false,
     "missing": [],
     "extensions": {
-     "ACME_SOLID": {
+     "ACME_CHARTS": {
       "supported": false,
       "required": false,
       "features": []
@@ -584,32 +584,32 @@
    "name": "a lower minor version is unsupported",
    "kind": "extensions",
    "definitions": {
-    "ACME_SOLID": {
+    "ACME_CHARTS": {
      "requires": [],
      "enhances": [],
      "features": {}
     },
-    "ACME_BAKE": {
+    "ACME_THEMES": {
      "legacy": [
-      "ACME_bake"
+      "ACME_themes"
      ],
      "requires": [],
      "enhances": [
       {
-       "name": "ACME_SOLID",
+       "name": "ACME_CHARTS",
        "version": "1.0"
       }
      ],
      "features": {
-      "ACME_BAKE.SOLID": [
-       "ACME_SOLID"
+      "ACME_THEMES.CHARTS": [
+       "ACME_CHARTS"
       ]
      }
     },
-    "ACME_PAINT": {
+    "ACME_LEGENDS": {
      "requires": [
       {
-       "name": "ACME_SOLID",
+       "name": "ACME_CHARTS",
        "version": "1.2"
       }
      ],
@@ -618,12 +618,12 @@
     }
    },
    "runtime": {
-    "ACME_SOLID": "1.1"
+    "ACME_CHARTS": "1.1"
    },
    "document": {
     "extensionsRequired": [
      {
-      "name": "ACME_SOLID",
+      "name": "ACME_CHARTS",
       "version": "1.2"
      }
     ]
@@ -631,10 +631,10 @@
    "expect": {
     "refused": true,
     "missing": [
-     "ACME_SOLID"
+     "ACME_CHARTS"
     ],
     "extensions": {
-     "ACME_SOLID": {
+     "ACME_CHARTS": {
       "supported": false,
       "required": true,
       "features": []
@@ -646,32 +646,32 @@
    "name": "a name alone means any version",
    "kind": "extensions",
    "definitions": {
-    "ACME_SOLID": {
+    "ACME_CHARTS": {
      "requires": [],
      "enhances": [],
      "features": {}
     },
-    "ACME_BAKE": {
+    "ACME_THEMES": {
      "legacy": [
-      "ACME_bake"
+      "ACME_themes"
      ],
      "requires": [],
      "enhances": [
       {
-       "name": "ACME_SOLID",
+       "name": "ACME_CHARTS",
        "version": "1.0"
       }
      ],
      "features": {
-      "ACME_BAKE.SOLID": [
-       "ACME_SOLID"
+      "ACME_THEMES.CHARTS": [
+       "ACME_CHARTS"
       ]
      }
     },
-    "ACME_PAINT": {
+    "ACME_LEGENDS": {
      "requires": [
       {
-       "name": "ACME_SOLID",
+       "name": "ACME_CHARTS",
        "version": "1.2"
       }
      ],
@@ -680,18 +680,18 @@
     }
    },
    "runtime": {
-    "ACME_SOLID": "7.4"
+    "ACME_CHARTS": "7.4"
    },
    "document": {
     "extensionsRequired": [
-     "ACME_SOLID"
+     "ACME_CHARTS"
     ]
    },
    "expect": {
     "refused": false,
     "missing": [],
     "extensions": {
-     "ACME_SOLID": {
+     "ACME_CHARTS": {
       "supported": true,
       "required": true,
       "features": []
@@ -748,27 +748,6 @@
      "requires": [],
      "enhances": [],
      "features": {}
-    },
-    "ACME_SOLID": {
-     "legacy": [],
-     "requires": [],
-     "enhances": [],
-     "features": {}
-    },
-    "ACME_BAKE": {
-     "legacy": [],
-     "requires": [],
-     "enhances": [
-      {
-       "name": "ACME_SOLID",
-       "version": "1.0"
-      }
-     ],
-     "features": {
-      "ACME_BAKE.SOLID": [
-       "ACME_SOLID"
-      ]
-     }
     }
    },
    "runtime": {},
@@ -819,27 +798,6 @@
      "requires": [],
      "enhances": [],
      "features": {}
-    },
-    "ACME_SOLID": {
-     "legacy": [],
-     "requires": [],
-     "enhances": [],
-     "features": {}
-    },
-    "ACME_BAKE": {
-     "legacy": [],
-     "requires": [],
-     "enhances": [
-      {
-       "name": "ACME_SOLID",
-       "version": "1.0"
-      }
-     ],
-     "features": {
-      "ACME_BAKE.SOLID": [
-       "ACME_SOLID"
-      ]
-     }
     }
    },
    "runtime": {},
@@ -892,27 +850,6 @@
      "requires": [],
      "enhances": [],
      "features": {}
-    },
-    "ACME_SOLID": {
-     "legacy": [],
-     "requires": [],
-     "enhances": [],
-     "features": {}
-    },
-    "ACME_BAKE": {
-     "legacy": [],
-     "requires": [],
-     "enhances": [
-      {
-       "name": "ACME_SOLID",
-       "version": "1.0"
-      }
-     ],
-     "features": {
-      "ACME_BAKE.SOLID": [
-       "ACME_SOLID"
-      ]
-     }
     }
    },
    "runtime": {
@@ -962,27 +899,6 @@
      "requires": [],
      "enhances": [],
      "features": {}
-    },
-    "ACME_SOLID": {
-     "legacy": [],
-     "requires": [],
-     "enhances": [],
-     "features": {}
-    },
-    "ACME_BAKE": {
-     "legacy": [],
-     "requires": [],
-     "enhances": [
-      {
-       "name": "ACME_SOLID",
-       "version": "1.0"
-      }
-     ],
-     "features": {
-      "ACME_BAKE.SOLID": [
-       "ACME_SOLID"
-      ]
-     }
     }
    },
    "runtime": {},
@@ -1033,27 +949,6 @@
      "requires": [],
      "enhances": [],
      "features": {}
-    },
-    "ACME_SOLID": {
-     "legacy": [],
-     "requires": [],
-     "enhances": [],
-     "features": {}
-    },
-    "ACME_BAKE": {
-     "legacy": [],
-     "requires": [],
-     "enhances": [
-      {
-       "name": "ACME_SOLID",
-       "version": "1.0"
-      }
-     ],
-     "features": {
-      "ACME_BAKE.SOLID": [
-       "ACME_SOLID"
-      ]
-     }
     }
    },
    "runtime": {},
@@ -1106,27 +1001,6 @@
      "requires": [],
      "enhances": [],
      "features": {}
-    },
-    "ACME_SOLID": {
-     "legacy": [],
-     "requires": [],
-     "enhances": [],
-     "features": {}
-    },
-    "ACME_BAKE": {
-     "legacy": [],
-     "requires": [],
-     "enhances": [
-      {
-       "name": "ACME_SOLID",
-       "version": "1.0"
-      }
-     ],
-     "features": {
-      "ACME_BAKE.SOLID": [
-       "ACME_SOLID"
-      ]
-     }
     }
    },
    "runtime": {
@@ -1176,27 +1050,6 @@
      "requires": [],
      "enhances": [],
      "features": {}
-    },
-    "ACME_SOLID": {
-     "legacy": [],
-     "requires": [],
-     "enhances": [],
-     "features": {}
-    },
-    "ACME_BAKE": {
-     "legacy": [],
-     "requires": [],
-     "enhances": [
-      {
-       "name": "ACME_SOLID",
-       "version": "1.0"
-      }
-     ],
-     "features": {
-      "ACME_BAKE.SOLID": [
-       "ACME_SOLID"
-      ]
-     }
     }
    },
    "runtime": {},
@@ -1247,27 +1100,6 @@
      "requires": [],
      "enhances": [],
      "features": {}
-    },
-    "ACME_SOLID": {
-     "legacy": [],
-     "requires": [],
-     "enhances": [],
-     "features": {}
-    },
-    "ACME_BAKE": {
-     "legacy": [],
-     "requires": [],
-     "enhances": [
-      {
-       "name": "ACME_SOLID",
-       "version": "1.0"
-      }
-     ],
-     "features": {
-      "ACME_BAKE.SOLID": [
-       "ACME_SOLID"
-      ]
-     }
     }
    },
    "runtime": {},
@@ -1320,27 +1152,6 @@
      "requires": [],
      "enhances": [],
      "features": {}
-    },
-    "ACME_SOLID": {
-     "legacy": [],
-     "requires": [],
-     "enhances": [],
-     "features": {}
-    },
-    "ACME_BAKE": {
-     "legacy": [],
-     "requires": [],
-     "enhances": [
-      {
-       "name": "ACME_SOLID",
-       "version": "1.0"
-      }
-     ],
-     "features": {
-      "ACME_BAKE.SOLID": [
-       "ACME_SOLID"
-      ]
-     }
     }
    },
    "runtime": {
@@ -1357,294 +1168,6 @@
     "extensions": {
      "OOIDGET_EMBEDDED": {
       "supported": true,
-      "required": true,
-      "features": []
-     }
-    }
-   }
-  },
-  {
-   "name": "ACME_SOLID absent, used",
-   "kind": "extensions",
-   "definitions": {
-    "OOIDGET_APP": {
-     "legacy": [
-      "OOIDGET_app"
-     ],
-     "requires": [],
-     "enhances": [],
-     "features": {}
-    },
-    "OOIDGET_VARIANTS": {
-     "legacy": [
-      "OOIDGET_variants"
-     ],
-     "requires": [],
-     "enhances": [],
-     "features": {}
-    },
-    "OOIDGET_EMBEDDED": {
-     "legacy": [
-      "OOIDGET_embedded"
-     ],
-     "requires": [],
-     "enhances": [],
-     "features": {}
-    },
-    "ACME_SOLID": {
-     "legacy": [],
-     "requires": [],
-     "enhances": [],
-     "features": {}
-    },
-    "ACME_BAKE": {
-     "legacy": [],
-     "requires": [],
-     "enhances": [
-      {
-       "name": "ACME_SOLID",
-       "version": "1.0"
-      }
-     ],
-     "features": {
-      "ACME_BAKE.SOLID": [
-       "ACME_SOLID"
-      ]
-     }
-    }
-   },
-   "runtime": {},
-   "document": {
-    "extensionsUsed": [
-     {
-      "name": "ACME_SOLID",
-      "version": "1.0"
-     }
-    ]
-   },
-   "expect": {
-    "refused": false,
-    "missing": [],
-    "extensions": {
-     "ACME_SOLID": {
-      "supported": false,
-      "required": false,
-      "features": []
-     }
-    }
-   }
-  },
-  {
-   "name": "ACME_SOLID absent, required",
-   "kind": "extensions",
-   "definitions": {
-    "OOIDGET_APP": {
-     "legacy": [
-      "OOIDGET_app"
-     ],
-     "requires": [],
-     "enhances": [],
-     "features": {}
-    },
-    "OOIDGET_VARIANTS": {
-     "legacy": [
-      "OOIDGET_variants"
-     ],
-     "requires": [],
-     "enhances": [],
-     "features": {}
-    },
-    "OOIDGET_EMBEDDED": {
-     "legacy": [
-      "OOIDGET_embedded"
-     ],
-     "requires": [],
-     "enhances": [],
-     "features": {}
-    },
-    "ACME_SOLID": {
-     "legacy": [],
-     "requires": [],
-     "enhances": [],
-     "features": {}
-    },
-    "ACME_BAKE": {
-     "legacy": [],
-     "requires": [],
-     "enhances": [
-      {
-       "name": "ACME_SOLID",
-       "version": "1.0"
-      }
-     ],
-     "features": {
-      "ACME_BAKE.SOLID": [
-       "ACME_SOLID"
-      ]
-     }
-    }
-   },
-   "runtime": {},
-   "document": {
-    "extensionsRequired": [
-     {
-      "name": "ACME_SOLID",
-      "version": "1.0"
-     }
-    ]
-   },
-   "expect": {
-    "refused": true,
-    "missing": [
-     "ACME_SOLID"
-    ],
-    "extensions": {
-     "ACME_SOLID": {
-      "supported": false,
-      "required": true,
-      "features": []
-     }
-    }
-   }
-  },
-  {
-   "name": "ACME_BAKE absent, used",
-   "kind": "extensions",
-   "definitions": {
-    "OOIDGET_APP": {
-     "legacy": [
-      "OOIDGET_app"
-     ],
-     "requires": [],
-     "enhances": [],
-     "features": {}
-    },
-    "OOIDGET_VARIANTS": {
-     "legacy": [
-      "OOIDGET_variants"
-     ],
-     "requires": [],
-     "enhances": [],
-     "features": {}
-    },
-    "OOIDGET_EMBEDDED": {
-     "legacy": [
-      "OOIDGET_embedded"
-     ],
-     "requires": [],
-     "enhances": [],
-     "features": {}
-    },
-    "ACME_SOLID": {
-     "legacy": [],
-     "requires": [],
-     "enhances": [],
-     "features": {}
-    },
-    "ACME_BAKE": {
-     "legacy": [],
-     "requires": [],
-     "enhances": [
-      {
-       "name": "ACME_SOLID",
-       "version": "1.0"
-      }
-     ],
-     "features": {
-      "ACME_BAKE.SOLID": [
-       "ACME_SOLID"
-      ]
-     }
-    }
-   },
-   "runtime": {},
-   "document": {
-    "extensionsUsed": [
-     {
-      "name": "ACME_BAKE",
-      "version": "1.0"
-     }
-    ]
-   },
-   "expect": {
-    "refused": false,
-    "missing": [],
-    "extensions": {
-     "ACME_BAKE": {
-      "supported": false,
-      "required": false,
-      "features": []
-     }
-    }
-   }
-  },
-  {
-   "name": "ACME_BAKE absent, required",
-   "kind": "extensions",
-   "definitions": {
-    "OOIDGET_APP": {
-     "legacy": [
-      "OOIDGET_app"
-     ],
-     "requires": [],
-     "enhances": [],
-     "features": {}
-    },
-    "OOIDGET_VARIANTS": {
-     "legacy": [
-      "OOIDGET_variants"
-     ],
-     "requires": [],
-     "enhances": [],
-     "features": {}
-    },
-    "OOIDGET_EMBEDDED": {
-     "legacy": [
-      "OOIDGET_embedded"
-     ],
-     "requires": [],
-     "enhances": [],
-     "features": {}
-    },
-    "ACME_SOLID": {
-     "legacy": [],
-     "requires": [],
-     "enhances": [],
-     "features": {}
-    },
-    "ACME_BAKE": {
-     "legacy": [],
-     "requires": [],
-     "enhances": [
-      {
-       "name": "ACME_SOLID",
-       "version": "1.0"
-      }
-     ],
-     "features": {
-      "ACME_BAKE.SOLID": [
-       "ACME_SOLID"
-      ]
-     }
-    }
-   },
-   "runtime": {},
-   "document": {
-    "extensionsRequired": [
-     {
-      "name": "ACME_BAKE",
-      "version": "1.0"
-     }
-    ]
-   },
-   "expect": {
-    "refused": true,
-    "missing": [
-     "ACME_BAKE"
-    ],
-    "extensions": {
-     "ACME_BAKE": {
-      "supported": false,
       "required": true,
       "features": []
      }
