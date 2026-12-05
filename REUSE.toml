@@ -2,12 +2,12 @@
 # When several annotations match a file, the last one is the one that counts.
 version = 1
 SPDX-PackageName = "Ooidget specification"
-SPDX-PackageSupplier = "da-z"
+SPDX-PackageSupplier = "Ooidget Contributors"
 
 [[annotations]]
 path = "**"
 precedence = "closest"
-SPDX-FileCopyrightText = "2026 da-z"
+SPDX-FileCopyrightText = "2026 Ooidget Contributors"
 SPDX-License-Identifier = "MIT"
 
 # mit.py: annotations
@@ -16,7 +16,7 @@ SPDX-License-Identifier = "MIT"
 [[annotations]]
 path = ["logo/ooidget-avatar.png", "logo/ooidget-avatar.svg", "logo/ooidget.svg", "logo/ooidget-mono.svg"]
 precedence = "override"
-SPDX-FileCopyrightText = "2026 da-z"
+SPDX-FileCopyrightText = "2026 Ooidget Contributors"
 SPDX-License-Identifier = "LicenseRef-Ooidget-Logo"
 
 # JetBrains Mono (a subset)

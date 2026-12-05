@@ -11,7 +11,7 @@ This repository holds the spec: the document and the conformance tests. Implemen
 
 ## Licence
 
-MIT (`LICENSE`), copyright (c) 2026 da-z: the document, the JSON Schema, the conformance tests and the examples, so that
+MIT (`LICENSE`), copyright (c) 2026 Ooidget Contributors: the document, the JSON Schema, the conformance tests and the examples, so that
 anyone may implement Ooidget, in any product. The logo (`logo/`) is not licensed for reuse: it identifies the project;
 using it to refer to Ooidget is welcome. The fonts under `conformance/app/fonts/` are JetBrains Mono, OFL-1.1
 (`THIRD-PARTY.md`).
