@@ -310,29 +310,17 @@ host hooks). For everything else the spec **references an existing open standard
 | **Penpot** (open design format) and **Figma** | how a design tool's components, variants and tokens map to files |
 | **visionOS** windows and ornaments; **OpenXR** | panels in 3D space and spatial input, for the VR profile |
 
-## 5. Products on top: open and commercial
-
-> Internal planning. Take this section out (or rewrite it as "who builds on Ooidget") before the repo is opened.
+## 5. Products on top
 
 | Layer | What | Licence |
 |---|---|---|
-| **Ooidget** (`Ooidget/spec`, `Ooidget/ooidget`, later `ooidget-web` and bindings) | the format, its schema and conformance tests; everything needed to author and bake components (styles, tokens, shared behaviours, filmstrip baking); the reference core with its C ABI; the web export and runtime | spec: open (CC BY, MIT); runtimes: AGPL-3.0 or commercial |
-| **The editor** | the commercial IDE on top: the editor (editors, panels, preview, image-to-widget), the Client/Server collaboration and the MCP tooling | proprietary |
-| **Applications** | an app that uses Ooidget directly, with its own implementations and adaptations (host primitives, slots, painters) for its own needs; its whole UI authored as ooidgets in the editor | proprietary |
+| **Ooidget** (`Ooidget/spec`, `Ooidget/ooidget`, later `ooidget-web` and bindings) | the format, its schema and conformance tests; everything needed to author and bake components (styles, tokens, shared behaviours, filmstrip baking); the reference core with its C ABI; the web export and runtime | MIT |
+| **Editor** | the IDE on top (editors, panels, preview, image-to-widget), the Client/Server collaboration and the MCP tooling | MIT |
+| **Applications** | an app that uses Ooidget directly, with its own implementations and adaptations (host primitives, slots, painters) for its own needs; its whole UI authored as ooidgets in the editor | their own |
 
-### Licences (decided)
+### Licence
 
-| Part | Licence | Why |
-|---|---|---|
-| Spec document | CC BY 4.0 | anyone may implement and quote it |
-| JSON Schema, conformance tests, examples | MIT | usable in any product, open or closed |
-| Reference implementations (core, web runtime, bindings) | **dual: AGPL-3.0 or commercial**, like JUCE before v8 and Qt | free for open source, education and hobbyists; closed-source products pay |
-| Commercial runtime tiers | JUCE-style: free under a revenue threshold (about $20k a year); Indie and Pro seats above it; education free | small users are not taxed; companies pay |
-| The editor (IDE, Client/Server, MCP) | proprietary, Pixelmator-style: a one-time purchase, paid major upgrades, free updates within a version; an education discount | simple to buy and to run; no subscription |
-
-Contributions to the runtimes need a CLA, so that they can be offered under both licences. The `0.0.0` placeholders on
-npm and crates.io carry MIT, but hold no code; real versions carry the dual licence. To do before selling: a lawyer
-reviews the commercial licence text and the CLA.
+Everything first-party in the Ooidget repositories is MIT; third-party material keeps its own licence.
 
 Rules that keep this split clean:
 

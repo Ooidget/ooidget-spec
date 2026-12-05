@@ -417,11 +417,10 @@ the same entry points and checks.
 
 ## 5. Licensing and IP boundary
 
-- **The open spec** (CC BY) holds the mechanism, the registry, and every `OOIDGET_` and `EXT_` definition.
+- **The open spec** (MIT) holds the mechanism, the registry, and every `OOIDGET_` and `EXT_` definition.
 - **A proprietary extension** has, in public, only its registry entry: name, owner, dependencies, extension points
   used, and a one-line fallback. Its spec, conformance cases and plugin ship privately, under the vendor's licence.
-- **The ABI headers** (`ooidget_plugin.h`, `ooidget_c`) are under a permissive licence, so building a plugin against
-  them never makes the plugin AGPL. This needs a licensing decision, because the runtimes are AGPL or commercial (D3).
+- **The ABI headers** (`ooidget_plugin.h`, `ooidget_c`) are MIT, as the runtimes are, so a plugin may take any licence (D3).
 - **Our own case.** Solid and the baker become vendor-prefixed and proprietary. The public site today publishes full
   `OOIDGET_solids` and `OOIDGET_baked` pages, which contradicts that, so this must be decided (D1, D2).
 
@@ -467,7 +466,7 @@ the same entry points and checks.
 |---|---|---|
 | D1 | Our prefix for proprietary extensions. Keep `OOIDGET_` for Solid and the baker, or use a vendor prefix? | **A vendor prefix** (for example the company's name), and keep `OOIDGET_` for open, ratified extensions only. Otherwise third parties can't tell what is open. |
 | D2 | What to do with the public `solids.md` and `baked.md` pages | **Withdraw them** from the open site into Solid's and the baker's private specs, leaving registry entries. If any part should stay open (say frame playback), split it out as `OOIDGET_frames`. |
-| D3 | The licence of `ooidget_plugin.h` and `ooidget_c` headers | **MIT, with an explicit linking exception** in the runtime licence for plugins, so proprietary plugins are possible for everyone. |
+| D3 | The licence of `ooidget_plugin.h` and `ooidget_c` headers | Decided: **MIT**, headers and runtimes alike, so plugins of any licence are possible for everyone. |
 | D4 | the baker's packaging: one package with the optional `VENDOR_bake.solid` feature, or a separate playback-only runtime package for shipping apps | **One extension, one package**, with the feature `enhances` Solid. Also offer a slim build for apps (playback only, no tracer). That is a build choice, not a second extension. |
 | D5 | Document version syntax: a minimum `MAJOR.MINOR`, or semver ranges | **Minimum `MAJOR.MINOR`**, as glTF and Vulkan do. Ranges add little and complicate validators. |
 | D6 | Several providers for one extension | **One active provider per extension.** The highest version wins, and the user can pin a provider in the editor. |

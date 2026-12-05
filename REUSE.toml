@@ -1,0 +1,27 @@
+# Copyright and licence of every file (https://reuse.software): ours (MIT) unless an annotation below says whose.
+# When several annotations match a file, the last one is the one that counts.
+version = 1
+SPDX-PackageName = "Ooidget specification"
+SPDX-PackageSupplier = "da-z"
+
+[[annotations]]
+path = "**"
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 da-z"
+SPDX-License-Identifier = "MIT"
+
+# mit.py: annotations
+
+# The Ooidget logo: ours, not licensed for reuse
+[[annotations]]
+path = ["logo/ooidget-avatar.png", "logo/ooidget-avatar.svg", "logo/ooidget.svg", "logo/ooidget-mono.svg"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 da-z"
+SPDX-License-Identifier = "LicenseRef-Ooidget-Logo"
+
+# JetBrains Mono (a subset)
+[[annotations]]
+path = ["conformance/app/fonts/JetBrainsMono-Regular.ttf", "conformance/app/fonts/JetBrainsMono-OFL.txt"]
+precedence = "override"
+SPDX-FileCopyrightText = "2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)"
+SPDX-License-Identifier = "OFL-1.1"

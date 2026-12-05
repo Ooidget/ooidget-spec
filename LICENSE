@@ -1,17 +1,6 @@
-# Licence
+MIT License
 
-Copyright (c) 2026 Ooidget Contributors.
-
-- **The specification document** (`docs/`, `spec/`): [Creative Commons Attribution 4.0](LICENSE-CC-BY-4.0).
-- **The JSON Schema, conformance tests and examples** (`schema/`, `conformance/`, `examples/`): the MIT licence below,
-  so that anyone may implement Ooidget, in any product, open or closed.
-- **The logo** (`logo/`): not licensed for reuse; it identifies the Ooidget project. Using it to refer to Ooidget is
-  welcome.
-
-The faces under `conformance/app/fonts/` are not under the MIT licence: JetBrains Mono (a subset), Copyright 2020 The
-JetBrains Mono Project Authors, under the [SIL Open Font License 1.1](conformance/app/fonts/JetBrainsMono-OFL.txt).
-
-## MIT
+Copyright (c) 2026 da-z
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
 documentation files (the "Software"), to deal in the Software without restriction, including without limitation the
