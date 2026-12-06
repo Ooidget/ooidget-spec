@@ -14,7 +14,7 @@ const casesPath = join(root, 'conformance', 'tests', 'extensions.json')
 
 const PREFIX = /^[A-Z][A-Z0-9]{1,15}$/
 const NAME = /^([A-Z][A-Z0-9]{1,15})_[A-Z][A-Z0-9_]*$/
-const LEGACY = /^([A-Z][A-Z0-9]{1,15})_[a-z][a-z0-9_]*$/   // (a name's first spelling, read still: its NAME in lowercase)
+const LEGACY = /^([A-Z][A-Z0-9]{1,15})_[a-z][a-z0-9_]*$/ // (a name's first spelling, read still: its NAME in lowercase)
 const VERSION = /^(0|[1-9]\d*)\.(0|[1-9]\d*)$/
 const STATUS = ['ratified', 'draft', 'vendor']
 const POINTS = ['members', 'layers', 'operations', 'effects', 'expressions', 'events', 'renderers', 'points']
@@ -25,7 +25,8 @@ const parseVersion = (v) => v.split('.').map(Number)
 // a provided version satisfies a minimum: the same major, and a minor at least the minimum's
 export function satisfies(provided, minimum) {
   if (minimum == null) return true
-  const [pm, pn] = parseVersion(provided), [mm, mn] = parseVersion(minimum)
+  const [pm, pn] = parseVersion(provided),
+    [mm, mn] = parseVersion(minimum)
   return pm === mm && pn >= mn
 }
 
@@ -35,20 +36,32 @@ export function resolve(definitions, runtime, document) {
   const current = new Map()
   for (const [n, d] of Object.entries(definitions)) for (const old of d.legacy ?? []) current.set(old, n)
   const spelt = (n) => current.get(n) ?? n
-  const entry = (e) => typeof e === 'string' ? { name: spelt(e), version: null, features: [] } : { name: spelt(e.name), version: e.version ?? null, features: e.features ?? [] }
+  const entry = (e) =>
+    typeof e === 'string'
+      ? { name: spelt(e), version: null, features: [] }
+      : { name: spelt(e.name), version: e.version ?? null, features: e.features ?? [] }
   const def = (n) => definitions[n] ?? { requires: [], enhances: [], features: {} }
-  const used = new Map(), required = new Map()
+  const used = new Map(),
+    required = new Map()
   for (const e of (document.extensionsUsed ?? []).map(entry)) used.set(e.name, e)
-  for (const e of (document.extensionsRequired ?? []).map(entry)) { required.set(e.name, e); if (!used.has(e.name)) used.set(e.name, e) }
+  for (const e of (document.extensionsRequired ?? []).map(entry)) {
+    required.set(e.name, e)
+    if (!used.has(e.name)) used.set(e.name, e)
+  }
 
   // closure: an extension's requirements are used, and required when it is
   const close = (map) => {
     const queue = [...map.keys()]
     while (queue.length) {
-      for (const r of def(queue.shift()).requires) if (!map.has(r.name)) { map.set(r.name, { name: r.name, version: r.version, features: [] }); queue.push(r.name) }
+      for (const r of def(queue.shift()).requires)
+        if (!map.has(r.name)) {
+          map.set(r.name, { name: r.name, version: r.version, features: [] })
+          queue.push(r.name)
+        }
     }
   }
-  close(used); close(required)
+  close(used)
+  close(required)
 
   // support: provided at the document's minimum, and every requirement provided at the definition's minimum
   const memo = new Map()
@@ -62,14 +75,20 @@ export function resolve(definitions, runtime, document) {
     memo.set(key, ok)
     return ok
   }
-  const dependency = (owner, n) => def(owner).requires.concat(def(owner).enhances).find((d) => d.name === n)
+  const dependency = (owner, n) =>
+    def(owner)
+      .requires.concat(def(owner).enhances)
+      .find((d) => d.name === n)
 
   const extensions = {}
   for (const [n, e] of used) {
     const ok = supported(n, e.version)
-    const features = !ok ? [] : Object.entries(def(n).features)
-      .filter(([, deps]) => deps.every((d) => supported(d, dependency(n, d)?.version ?? null)))
-      .map(([f]) => f).sort()
+    const features = !ok
+      ? []
+      : Object.entries(def(n).features)
+          .filter(([, deps]) => deps.every((d) => supported(d, dependency(n, d)?.version ?? null)))
+          .map(([f]) => f)
+          .sort()
     extensions[n] = { supported: ok, required: required.has(n), features }
   }
   const missing = []
@@ -81,10 +100,9 @@ export function resolve(definitions, runtime, document) {
   return { refused: missing.length > 0, missing, extensions }
 }
 
-// ---- checking the registry
+// ---- checking the registry (each stage appends its complaints to `errors`, in the order the rules are listed)
 
-export function check(registry) {
-  const errors = []
+function checkPrefixes(registry, errors) {
   const prefixes = new Set()
   for (const p of registry.prefixes) {
     if (!PREFIX.test(p.prefix)) errors.push(`prefix ${p.prefix}: 2 to 16 uppercase letters and digits, a letter first`)
@@ -92,51 +110,94 @@ export function check(registry) {
     for (const k of ['owner', 'contact', 'since']) if (!p[k]) errors.push(`prefix ${p.prefix}: no ${k}`)
     prefixes.add(p.prefix)
   }
-  const names = new Map(registry.extensions.map((e) => [e.name, e]))
-  if (names.size !== registry.extensions.length) errors.push('an extension is registered twice')
+  return prefixes
+}
+
+function checkLegacySpellings(registry, names, errors) {
   const spellings = new Set(names.keys())
-  for (const e of registry.extensions) for (const old of e.legacy ?? []) {
-    if (!LEGACY.test(old) || old.toUpperCase() !== e.name) errors.push(`extension ${e.name}: legacy ${old} is not its name with NAME in lowercase`)
-    if (spellings.has(old)) errors.push(`extension ${e.name}: legacy ${old} is registered already`)
-    spellings.add(old)
-  }
-  for (const e of registry.extensions) {
-    const at = `extension ${e.name}`
-    const m = NAME.exec(e.name ?? '')
-    if (!m) { errors.push(`${at}: not PREFIX_name`); continue }
-    if (!prefixes.has(m[1])) errors.push(`${at}: prefix ${m[1]} is not registered`)
-    if (!STATUS.includes(e.status)) errors.push(`${at}: status is one of ${STATUS.join(', ')}`)
-    if (m[1] === 'OOIDGET' && e.status === 'vendor') errors.push(`${at}: an OOIDGET extension is ratified or a draft`)
-    if (m[1] !== 'OOIDGET' && m[1] !== 'EXT' && e.status !== 'vendor') errors.push(`${at}: a vendor's extension has status vendor`)
-    if (!VERSION.test(e.version ?? '')) errors.push(`${at}: version is MAJOR.MINOR`)
-    if (!['open', 'proprietary'].includes(e.licence)) errors.push(`${at}: licence is open or proprietary`)
-    if (e.licence === 'open' && !e.definition) errors.push(`${at}: an open extension has a public definition`)
-    if ((m[1] === 'OOIDGET' || m[1] === 'EXT') && e.licence !== 'open') errors.push(`${at}: OOIDGET and EXT extensions are open`)
-    if (!e.fallback) errors.push(`${at}: no fallback`)
-    for (const p of e.points ?? []) if (!POINTS.includes(p)) errors.push(`${at}: unknown extension point ${p}`)
-    const deps = new Set()
-    for (const kind of ['requires', 'enhances']) for (const d of e[kind] ?? []) {
+  for (const e of registry.extensions)
+    for (const old of e.legacy ?? []) {
+      if (!LEGACY.test(old) || old.toUpperCase() !== e.name)
+        errors.push(`extension ${e.name}: legacy ${old} is not its name with NAME in lowercase`)
+      if (spellings.has(old)) errors.push(`extension ${e.name}: legacy ${old} is registered already`)
+      spellings.add(old)
+    }
+}
+
+const isOurs = (m) => m[1] === 'OOIDGET' || m[1] === 'EXT'
+
+// an extension's prefix and status: who may register it, and what state it may be in
+function checkStatus(e, m, prefixes, errors) {
+  const at = `extension ${e.name}`
+  if (!prefixes.has(m[1])) errors.push(`${at}: prefix ${m[1]} is not registered`)
+  if (!STATUS.includes(e.status)) errors.push(`${at}: status is one of ${STATUS.join(', ')}`)
+  if (m[1] === 'OOIDGET' && e.status === 'vendor') errors.push(`${at}: an OOIDGET extension is ratified or a draft`)
+  if (!isOurs(m) && e.status !== 'vendor') errors.push(`${at}: a vendor's extension has status vendor`)
+}
+
+// its version, licence, fallback and extension points
+function checkTerms(e, m, errors) {
+  const at = `extension ${e.name}`
+  if (!VERSION.test(e.version ?? '')) errors.push(`${at}: version is MAJOR.MINOR`)
+  if (!['open', 'proprietary'].includes(e.licence)) errors.push(`${at}: licence is open or proprietary`)
+  if (e.licence === 'open' && !e.definition) errors.push(`${at}: an open extension has a public definition`)
+  if (isOurs(m) && e.licence !== 'open') errors.push(`${at}: OOIDGET and EXT extensions are open`)
+  if (!e.fallback) errors.push(`${at}: no fallback`)
+  for (const p of e.points ?? []) if (!POINTS.includes(p)) errors.push(`${at}: unknown extension point ${p}`)
+}
+
+// what an extension requires and enhances, and the features that name those
+function checkDependencies(e, names, errors) {
+  const at = `extension ${e.name}`
+  const deps = new Set()
+  for (const kind of ['requires', 'enhances'])
+    for (const d of e[kind] ?? []) {
       if (!names.has(d.name)) errors.push(`${at}: ${kind} ${d.name}, which is not registered`)
       if (!VERSION.test(d.version ?? '')) errors.push(`${at}: ${kind} ${d.name} without a MAJOR.MINOR minimum`)
       if (deps.has(d.name)) errors.push(`${at}: depends on ${d.name} twice`)
       if (d.name === e.name) errors.push(`${at}: depends on itself`)
       deps.add(d.name)
     }
-    for (const [f, fd] of Object.entries(e.features ?? {})) {
-      if (!f.startsWith(e.name + '.')) errors.push(`${at}: feature ${f} is not named ${e.name}.something`)
-      for (const d of fd) if (!deps.has(d)) errors.push(`${at}: feature ${f} needs ${d}, which it neither requires nor enhances`)
-    }
+  for (const [f, fd] of Object.entries(e.features ?? {})) {
+    if (!f.startsWith(e.name + '.')) errors.push(`${at}: feature ${f} is not named ${e.name}.something`)
+    for (const d of fd)
+      if (!deps.has(d)) errors.push(`${at}: feature ${f} needs ${d}, which it neither requires nor enhances`)
   }
-  // no cycle of requires
+}
+
+// no cycle of requires
+function checkCycles(names, errors) {
   const state = new Map()
   const visit = (n, path) => {
     if (state.get(n) === 'done') return
-    if (state.get(n) === 'open') { errors.push(`a cycle of requires: ${[...path, n].join(' -> ')}`); return }
+    if (state.get(n) === 'open') {
+      errors.push(`a cycle of requires: ${[...path, n].join(' -> ')}`)
+      return
+    }
     state.set(n, 'open')
     for (const d of names.get(n)?.requires ?? []) visit(d.name, [...path, n])
     state.set(n, 'done')
   }
   for (const n of names.keys()) visit(n, [])
+}
+
+export function check(registry) {
+  const errors = []
+  const prefixes = checkPrefixes(registry, errors)
+  const names = new Map(registry.extensions.map((e) => [e.name, e]))
+  if (names.size !== registry.extensions.length) errors.push('an extension is registered twice')
+  checkLegacySpellings(registry, names, errors)
+  for (const e of registry.extensions) {
+    const m = NAME.exec(e.name ?? '')
+    if (!m) {
+      errors.push(`extension ${e.name}: not PREFIX_name`)
+      continue
+    }
+    checkStatus(e, m, prefixes, errors)
+    checkTerms(e, m, errors)
+    checkDependencies(e, names, errors)
+  }
+  checkCycles(names, errors)
   return errors
 }
 
@@ -146,39 +207,163 @@ export function check(registry) {
 // with ACME_CHARTS present, charts too (enhances); ACME_LEGENDS requires ACME_CHARTS.
 const example = {
   ACME_CHARTS: { requires: [], enhances: [], features: {} },
-  ACME_THEMES: { legacy: ['ACME_themes'], requires: [], enhances: [{ name: 'ACME_CHARTS', version: '1.0' }], features: { 'ACME_THEMES.CHARTS': ['ACME_CHARTS'] } },
+  ACME_THEMES: {
+    legacy: ['ACME_themes'],
+    requires: [],
+    enhances: [{ name: 'ACME_CHARTS', version: '1.0' }],
+    features: { 'ACME_THEMES.CHARTS': ['ACME_CHARTS'] },
+  },
   ACME_LEGENDS: { requires: [{ name: 'ACME_CHARTS', version: '1.2' }], enhances: [], features: {} },
 }
-const both = { extensionsUsed: [{ name: 'ACME_CHARTS', version: '1.0' }, { name: 'ACME_THEMES', version: '1.0' }] }
+const both = {
+  extensionsUsed: [
+    { name: 'ACME_CHARTS', version: '1.0' },
+    { name: 'ACME_THEMES', version: '1.0' },
+  ],
+}
 const resolutionCases = [
-  ['both present: Themes gains its Charts feature', example, { ACME_CHARTS: '1.3', ACME_THEMES: '1.0' }, both,
-    { refused: false, missing: [], extensions: { ACME_CHARTS: { supported: true, required: false, features: [] }, ACME_THEMES: { supported: true, required: false, features: ['ACME_THEMES.CHARTS'] } } }],
-  ['a legacy spelling is the same extension', example, { ACME_THEMES: '1.0' }, { extensionsRequired: ['ACME_themes'] },
-    { refused: false, missing: [], extensions: { ACME_THEMES: { supported: true, required: true, features: [] } } }],
-  ['Themes alone works, without its Charts feature', example, { ACME_THEMES: '1.0' }, both,
-    { refused: false, missing: [], extensions: { ACME_CHARTS: { supported: false, required: false, features: [] }, ACME_THEMES: { supported: true, required: false, features: [] } } }],
-  ['a required feature that is inactive refuses the document', example, { ACME_THEMES: '1.0' },
-    { extensionsUsed: ['ACME_CHARTS'], extensionsRequired: [{ name: 'ACME_THEMES', version: '1.0', features: ['ACME_THEMES.CHARTS'] }] },
-    { refused: true, missing: ['ACME_THEMES.CHARTS'], extensions: { ACME_CHARTS: { supported: false, required: false, features: [] }, ACME_THEMES: { supported: true, required: true, features: [] } } }],
-  ['a missing requirement makes its dependant unsupported', example, { ACME_LEGENDS: '1.0' }, { extensionsUsed: ['ACME_LEGENDS'] },
-    { refused: false, missing: [], extensions: { ACME_LEGENDS: { supported: false, required: false, features: [] }, ACME_CHARTS: { supported: false, required: false, features: [] } } }],
-  ['a requirement below its minimum version is missing', example, { ACME_LEGENDS: '1.0', ACME_CHARTS: '1.1' }, { extensionsUsed: ['ACME_LEGENDS'] },
-    { refused: false, missing: [], extensions: { ACME_LEGENDS: { supported: false, required: false, features: [] }, ACME_CHARTS: { supported: false, required: false, features: [] } } }],
-  ['required propagates through requires', example, { ACME_LEGENDS: '1.0' }, { extensionsRequired: ['ACME_LEGENDS'] },
-    { refused: true, missing: ['ACME_CHARTS', 'ACME_LEGENDS'], extensions: { ACME_LEGENDS: { supported: false, required: true, features: [] }, ACME_CHARTS: { supported: false, required: true, features: [] } } }],
-  ['required does not propagate through enhances', example, { ACME_THEMES: '1.0' }, { extensionsRequired: ['ACME_THEMES'] },
-    { refused: false, missing: [], extensions: { ACME_THEMES: { supported: true, required: true, features: [] } } }],
-  ['another major version is unsupported', example, { ACME_CHARTS: '2.0' }, { extensionsUsed: [{ name: 'ACME_CHARTS', version: '1.0' }] },
-    { refused: false, missing: [], extensions: { ACME_CHARTS: { supported: false, required: false, features: [] } } }],
-  ['a lower minor version is unsupported', example, { ACME_CHARTS: '1.1' }, { extensionsRequired: [{ name: 'ACME_CHARTS', version: '1.2' }] },
-    { refused: true, missing: ['ACME_CHARTS'], extensions: { ACME_CHARTS: { supported: false, required: true, features: [] } } }],
-  ['a name alone means any version', example, { ACME_CHARTS: '7.4' }, { extensionsRequired: ['ACME_CHARTS'] },
-    { refused: false, missing: [], extensions: { ACME_CHARTS: { supported: true, required: true, features: [] } } }],
-  ['an extension the runtime has never heard of, used only, is skipped', {}, {}, { extensionsUsed: ['ACME_UNKNOWN'] },
-    { refused: false, missing: [], extensions: { ACME_UNKNOWN: { supported: false, required: false, features: [] } } }],
+  [
+    'both present: Themes gains its Charts feature',
+    example,
+    { ACME_CHARTS: '1.3', ACME_THEMES: '1.0' },
+    both,
+    {
+      refused: false,
+      missing: [],
+      extensions: {
+        ACME_CHARTS: { supported: true, required: false, features: [] },
+        ACME_THEMES: { supported: true, required: false, features: ['ACME_THEMES.CHARTS'] },
+      },
+    },
+  ],
+  [
+    'a legacy spelling is the same extension',
+    example,
+    { ACME_THEMES: '1.0' },
+    { extensionsRequired: ['ACME_themes'] },
+    { refused: false, missing: [], extensions: { ACME_THEMES: { supported: true, required: true, features: [] } } },
+  ],
+  [
+    'Themes alone works, without its Charts feature',
+    example,
+    { ACME_THEMES: '1.0' },
+    both,
+    {
+      refused: false,
+      missing: [],
+      extensions: {
+        ACME_CHARTS: { supported: false, required: false, features: [] },
+        ACME_THEMES: { supported: true, required: false, features: [] },
+      },
+    },
+  ],
+  [
+    'a required feature that is inactive refuses the document',
+    example,
+    { ACME_THEMES: '1.0' },
+    {
+      extensionsUsed: ['ACME_CHARTS'],
+      extensionsRequired: [{ name: 'ACME_THEMES', version: '1.0', features: ['ACME_THEMES.CHARTS'] }],
+    },
+    {
+      refused: true,
+      missing: ['ACME_THEMES.CHARTS'],
+      extensions: {
+        ACME_CHARTS: { supported: false, required: false, features: [] },
+        ACME_THEMES: { supported: true, required: true, features: [] },
+      },
+    },
+  ],
+  [
+    'a missing requirement makes its dependant unsupported',
+    example,
+    { ACME_LEGENDS: '1.0' },
+    { extensionsUsed: ['ACME_LEGENDS'] },
+    {
+      refused: false,
+      missing: [],
+      extensions: {
+        ACME_LEGENDS: { supported: false, required: false, features: [] },
+        ACME_CHARTS: { supported: false, required: false, features: [] },
+      },
+    },
+  ],
+  [
+    'a requirement below its minimum version is missing',
+    example,
+    { ACME_LEGENDS: '1.0', ACME_CHARTS: '1.1' },
+    { extensionsUsed: ['ACME_LEGENDS'] },
+    {
+      refused: false,
+      missing: [],
+      extensions: {
+        ACME_LEGENDS: { supported: false, required: false, features: [] },
+        ACME_CHARTS: { supported: false, required: false, features: [] },
+      },
+    },
+  ],
+  [
+    'required propagates through requires',
+    example,
+    { ACME_LEGENDS: '1.0' },
+    { extensionsRequired: ['ACME_LEGENDS'] },
+    {
+      refused: true,
+      missing: ['ACME_CHARTS', 'ACME_LEGENDS'],
+      extensions: {
+        ACME_LEGENDS: { supported: false, required: true, features: [] },
+        ACME_CHARTS: { supported: false, required: true, features: [] },
+      },
+    },
+  ],
+  [
+    'required does not propagate through enhances',
+    example,
+    { ACME_THEMES: '1.0' },
+    { extensionsRequired: ['ACME_THEMES'] },
+    { refused: false, missing: [], extensions: { ACME_THEMES: { supported: true, required: true, features: [] } } },
+  ],
+  [
+    'another major version is unsupported',
+    example,
+    { ACME_CHARTS: '2.0' },
+    { extensionsUsed: [{ name: 'ACME_CHARTS', version: '1.0' }] },
+    { refused: false, missing: [], extensions: { ACME_CHARTS: { supported: false, required: false, features: [] } } },
+  ],
+  [
+    'a lower minor version is unsupported',
+    example,
+    { ACME_CHARTS: '1.1' },
+    { extensionsRequired: [{ name: 'ACME_CHARTS', version: '1.2' }] },
+    {
+      refused: true,
+      missing: ['ACME_CHARTS'],
+      extensions: { ACME_CHARTS: { supported: false, required: true, features: [] } },
+    },
+  ],
+  [
+    'a name alone means any version',
+    example,
+    { ACME_CHARTS: '7.4' },
+    { extensionsRequired: ['ACME_CHARTS'] },
+    { refused: false, missing: [], extensions: { ACME_CHARTS: { supported: true, required: true, features: [] } } },
+  ],
+  [
+    'an extension the runtime has never heard of, used only, is skipped',
+    {},
+    {},
+    { extensionsUsed: ['ACME_UNKNOWN'] },
+    { refused: false, missing: [], extensions: { ACME_UNKNOWN: { supported: false, required: false, features: [] } } },
+  ],
 ]
 
-const definitionsOf = (registry) => Object.fromEntries(registry.extensions.map((e) => [e.name, { legacy: e.legacy ?? [], requires: e.requires, enhances: e.enhances, features: e.features }]))
+const definitionsOf = (registry) =>
+  Object.fromEntries(
+    registry.extensions.map((e) => [
+      e.name,
+      { legacy: e.legacy ?? [], requires: e.requires, enhances: e.enhances, features: e.features },
+    ]),
+  )
 
 export function cases(registry) {
   const out = []
@@ -190,31 +375,61 @@ export function cases(registry) {
   const definitions = definitionsOf(registry)
   for (const e of registry.extensions) {
     for (const req of [false, true]) {
-      const document = req ? { extensionsRequired: [{ name: e.name, version: e.version }] } : { extensionsUsed: [{ name: e.name, version: e.version }] }
+      const document = req
+        ? { extensionsRequired: [{ name: e.name, version: e.version }] }
+        : { extensionsUsed: [{ name: e.name, version: e.version }] }
       const expect = resolve(definitions, {}, document)
-      out.push({ name: `${e.name} absent, ${req ? 'required' : 'used'}`, kind: 'extensions', definitions, runtime: {}, document, expect })
+      out.push({
+        name: `${e.name} absent, ${req ? 'required' : 'used'}`,
+        kind: 'extensions',
+        definitions,
+        runtime: {},
+        document,
+        expect,
+      })
     }
-    for (const old of e.legacy ?? []) {   // (its old spelling: the same extension, provided or not)
+    for (const old of e.legacy ?? []) {
+      // (its old spelling: the same extension, provided or not)
       const document = { extensionsRequired: [old] }
       const runtime = { [e.name]: e.version }
       const expect = resolve(definitions, runtime, document)
       assert.equal(expect.refused, false, old)
-      out.push({ name: `${old}, the legacy spelling, is ${e.name}`, kind: 'extensions', definitions, runtime, document, expect })
+      out.push({
+        name: `${old}, the legacy spelling, is ${e.name}`,
+        kind: 'extensions',
+        definitions,
+        runtime,
+        document,
+        expect,
+      })
     }
   }
-  return { section: 'extensions', about: 'Resolving a document\'s extensions against what a runtime provides, as the Extensions page specifies: versions, requires and enhances, features, and the cases a runtime without each registered extension must pass. Written by tools/registry.mjs from registry/extensions.json.', cases: out }
+  return {
+    section: 'extensions',
+    about:
+      "Resolving a document's extensions against what a runtime provides, as the Extensions page specifies: versions, requires and enhances, features, and the cases a runtime without each registered extension must pass. Written by tools/registry.mjs from registry/extensions.json.",
+    cases: out,
+  }
 }
 
 // ---- main
 
 const registry = JSON.parse(readFileSync(registryPath, 'utf8'))
 const errors = check(registry)
-if (errors.length) { console.error(errors.join('\n')); process.exit(1) }
+if (errors.length) {
+  console.error(errors.join('\n'))
+  process.exit(1)
+}
 const text = JSON.stringify(cases(registry), null, 1) + '\n'
 if (process.argv.includes('--check')) {
   let current = ''
-  try { current = readFileSync(casesPath, 'utf8').replace(/\r\n/g, '\n') } catch {}
-  if (current !== text) { console.error('conformance/tests/extensions.json is not current: run node tools/registry.mjs'); process.exit(1) }
+  try {
+    current = readFileSync(casesPath, 'utf8').replace(/\r\n/g, '\n')
+  } catch {}
+  if (current !== text) {
+    console.error('conformance/tests/extensions.json is not current: run node tools/registry.mjs')
+    process.exit(1)
+  }
   console.log(`registry: ${registry.extensions.length} extensions, cases current`)
 } else {
   writeFileSync(casesPath, text)

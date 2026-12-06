@@ -58,6 +58,12 @@ class Para:
         # (an inline box's units: the first as wide as the box, none a space, a soft hyphen or, past it, a stop)
         self.boxed = ["box" in u[1] for u in units]
         self.inner = [u[1].get("inner", False) for u in units]
+        self.n = len(units)
+        self._place(units)
+        self._find_breaks()
+
+    def _place(self, units):
+        """each unit's x and advance (a soft hyphen: none, its hyphen's width kept apart)"""
         n = len(units)
         self.adv, self.x, self.hy = [0.0] * n, [0.0] * n, [0.0] * n
         x = 0.0
@@ -74,7 +80,10 @@ class Para:
             a = float(table.get(whole, table["*"]))
             self.x[k], self.adv[k] = x, a
             x += a
-        self.n = n
+
+    def _find_breaks(self):
+        """a break after each run of spaces and each soft hyphen, and the paragraph's end"""
+        n = self.n
         self.breaks = []
         k = 0
         while k < n:
@@ -175,49 +184,72 @@ def ratio(p, s, b, W, o):
     return e / Z if Z > 0 else -math.inf
 
 
+def _farther(nodes, dropped, a):
+    """whether node a, a start no line can reach this break from, outranks the one kept so far: the later, then the cheaper"""
+    if dropped is None:
+        return True
+    node, kept = nodes[a], nodes[dropped]
+    return node[0] > kept[0] or (node[0] == kept[0] and node[3] < kept[3])
+
+
+def _demerits(b, bad, f, fa, ha, o):
+    """what a line ending at break b costs: its badness, the break's penalty, a second hyphen in a row, a jump of fitness class"""
+    pen = o["hyphenPenalty"] if b[0] == "hyphen" else 0
+    d = (o["linePenalty"] + bad) ** 2 + (pen * pen if pen >= 0 else -pen * pen)
+    if ha and b[0] == "hyphen":
+        d += o["doubleHyphenDemerits"]
+    if abs(f - fa) > 1:
+        d += o["fitnessDemerits"]
+    return d
+
+
+def _scan(p, nodes, active, b, W, o, tolerance):
+    """the active starts a line to break b may come from: those still reachable, the best way in for each fitness
+    class ((demerits, node) or None), and the dropped start an overfull final pass falls back to"""
+    best, keep, dropped = [None] * 4, [], None
+    for a in active:
+        _, s, fa, da, ha, _ = nodes[a]
+        r = ratio(p, s, b, W, o)
+        if r < -1:
+            if _farther(nodes, dropped, a):
+                dropped = a
+            continue
+        keep.append(a)
+        bad = min(100 * abs(r) ** 3, INFINITELY_BAD)
+        if bad > tolerance:
+            continue
+        f = fitness(r)
+        total = da + _demerits(b, bad, f, fa, ha, o)
+        if best[f] is None or total < best[f][0]:
+            best[f] = (total, a)
+    return keep, dropped, best
+
+
+def _open_nodes(nodes, active, best, bi, b, o, final, dropped):
+    """a node for each fitness class within fitnessDemerits of the best; failing all, in the final pass, an overfull line"""
+    mins = [x[0] for x in best if x is not None]
+    if mins:
+        lo = min(mins)
+        for f in range(4):
+            if best[f] is not None and best[f][0] <= lo + o["fitnessDemerits"]:
+                nodes.append((bi, b[2], f, best[f][0], b[0] == "hyphen", best[f][1]))
+                active.append(len(nodes) - 1)
+    elif final and not active and dropped is not None:  # (overfull: from the latest start, as TeX's final pass)
+        D = nodes[dropped][3] + (o["linePenalty"] + INFINITELY_BAD) ** 2
+        nodes.append((bi, b[2], 0, D, b[0] == "hyphen", dropped))
+        active.append(len(nodes) - 1)
+    while len(active) > MOST_ACTIVE:  # (past the bound, the costliest start goes: on a tie, the later)
+        worst = max(range(len(active)), key=lambda i: (nodes[active[i]][3], i))
+        del active[worst]
+
+
 def optimal(p, W, o, tolerance, final):
     """total fit at tolerance; in the final pass, an overfull line where no line can reach a break. None: nothing"""
     nodes = [(-1, 0, 1, 0.0, False, None)]  # (break index or -1, start unit, fitness, demerits, hyphenated, prev node)
     active = [0]
     for bi, b in enumerate(p.breaks):
-        best = [None] * 4  # (demerits, node index)
-        keep, dropped = [], None
-        for a in active:
-            at, s, fa, Da, ha, _ = nodes[a]
-            r = ratio(p, s, b, W, o)
-            if r < -1:
-                if dropped is None or at > nodes[dropped][0] or (at == nodes[dropped][0] and Da < nodes[dropped][3]):
-                    dropped = a
-                continue
-            keep.append(a)
-            bad = min(100 * abs(r) ** 3, INFINITELY_BAD)
-            if bad > tolerance:
-                continue
-            pen = o["hyphenPenalty"] if b[0] == "hyphen" else 0
-            d = (o["linePenalty"] + bad) ** 2 + (pen * pen if pen >= 0 else -pen * pen)
-            if ha and b[0] == "hyphen":
-                d += o["doubleHyphenDemerits"]
-            f = fitness(r)
-            if abs(f - fa) > 1:
-                d += o["fitnessDemerits"]
-            D = Da + d
-            if best[f] is None or D < best[f][0]:
-                best[f] = (D, a)
-        active = keep
-        mins = [x[0] for x in best if x is not None]
-        if mins:
-            lo = min(mins)
-            for f in range(4):
-                if best[f] is not None and best[f][0] <= lo + o["fitnessDemerits"]:
-                    nodes.append((bi, b[2], f, best[f][0], b[0] == "hyphen", best[f][1]))
-                    active.append(len(nodes) - 1)
-        elif final and not active and dropped is not None:  # (overfull: from the latest start, as TeX's final pass)
-            D = nodes[dropped][3] + (o["linePenalty"] + INFINITELY_BAD) ** 2
-            nodes.append((bi, b[2], 0, D, b[0] == "hyphen", dropped))
-            active.append(len(nodes) - 1)
-        while len(active) > MOST_ACTIVE:  # (past the bound, the costliest start goes: on a tie, the later)
-            worst = max(range(len(active)), key=lambda i: (nodes[active[i]][3], i))
-            del active[worst]
+        active, dropped, best = _scan(p, nodes, active, b, W, o, tolerance)
+        _open_nodes(nodes, active, best, bi, b, o, final, dropped)
         if b[0] == "end":
             ends = [k for k in active if nodes[k][0] == bi]
             if not ends:
@@ -341,6 +373,10 @@ PAIR = "\U0001f600"
 
 
 def cases():
+    return _breaking_cases() + _text_cases()
+
+
+def _breaking_cases():
     return [
         case(
             "greedy: each line takes the words that fit; the spaces at a break hang",
@@ -418,6 +454,11 @@ def cases():
             140,
             {"breaking": "optimal", "fitnessDemerits": 0},
         ),
+    ]
+
+
+def _text_cases():
+    return [
         case(
             "optimal: nothing within the tolerance - the final pass at finalTolerance breaks it",
             [("aa aa aa aa aa aa aa", EVEN)],

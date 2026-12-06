@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the checkers
+        run: pip install ruff lizard reuse
+      - name: Registry tests
+        run: node --test tools/*.test.mjs
+      - name: Registry and its cases are current
+        run: node tools/registry.mjs --check
+      - name: Generated files are current
+        run: tools/check-generated.sh
+      - name: Format (Python)
+        run: ruff format --check conformance/tools && ruff check conformance/tools
+      - name: Format (JavaScript)
+        run: npx --yes prettier@3 --check tools/*.mjs acid/*.mjs acid/acid.js conformance/app/run.mjs conformance/tools/*.mjs examples/cluster/make.mjs
+      - name: Complexity (CCN 15, 150 lines)
+        run: lizard -C 15 -L 150 -w tools acid conformance examples
+      - name: Licences
+        run: reuse lint
