@@ -158,15 +158,24 @@ downstream builds. New code uses the `ooidget_` / `OOIDGET_` forms below; the le
 
 | Legacy name | Where | What it is | Prefer |
 |---|---|---|---|
-| `ooidget_ui` (namespace; library and target prefix) | core, native, mcp | The C++ namespace and the prefix of library targets. | `ooidget_core`, `ooidget_host`, `ooidget_canvas` where they exist |
-| `ooidget_ui`, `ooidget_ui_widgets` | native | Targets (canvas + toolkit; host + toolkit): the names apps linked before the library was split. | `ooidget_canvas`, `ooidget_host`, `ooidget_toolkit` |
-| `ooidget_ui_kit`, `ooidget_ui_kit_tests` | native | The chrome as components, and its tests. | unchanged |
-| `ooidget_ui_win32ui`, `ooidget_ui_shell`, `ooidget_ui_waveform`, `ooidget_ui_resources` | native | Targets of the Windows-API compatibility layer, the app `main()`, a waveform widget and resources. | unchanged |
+| `ooidget_ui` (C++ namespace; library and target prefix) | core, native, mcp | The namespace and the prefix of library targets. Sub-namespaces `ooidget_ui::chrome`, `kit`, `platform`, `clipboard`, `crash`, `dialogs`, `paintrt`, `prim`, `skf` and `waveform` (and a few more: `authoring`, `trace`, `wexpr`, `motion`). | `ooidget_core`, `ooidget_host`, `ooidget_canvas` where they exist |
+| `ooidget_ui` (canvas + toolkit), `ooidget_ui_widgets` (host + toolkit) | native | CMake `INTERFACE` aliases of the pre-split library: they only link the current targets, so apps that linked the old names keep building. | `ooidget_canvas`, `ooidget_host`, `ooidget_toolkit`, `ooidget_app`, `ooidget_fields` (the current names) |
+| `ooidget_ui_kit`, `ooidget_ui_kit_tests`, `ooidget_ui_kit_sample` | native | The chrome as components, its tests and its sample program. | unchanged |
+| `ooidget_ui_tests`, `ooidget_ui_script`, `ooidget_ui_shell` | native | The toolkit's tests, the script engine library and the app `main()` shell (also `Ooidget::shell`). | unchanged |
+| `ooidget_ui_win32ui`, `ooidget_ui_wayland_window`, `ooidget_ui_waveform`, `ooidget_ui_relight_link`, `ooidget_winui_trace` | native | The Windows-API compatibility layer (win32ui: `compat/win32/win32ui.h`, a Win32 shell's windows, messages and shell calls on macOS and Linux), the Wayland window test, a waveform widget, the relight-pass link test and the Windows UI trace tool. | unchanged |
+| `ooidget_ui_resources(...)` | native | A CMake function (`cmake/OoidgetResources.cmake`): an app's resources built in. | unchanged |
+| `libooidget-ui.so.0`, `Ooidget::ui`, `Ooidget::shell`, `Ooidget::core`, `Ooidget.framework` | native, core | The shared build (`-D OOIDGET_SHARED=ON`): the native libraries in one `libooidget-ui.so.0` (on `libooidget-core.so.0`), the CMake aliases they export, and the framework `cmake --install` lays out. | unchanged |
 | `ooidget_ui_mcp_core`, `ooidget_ui_mcp` (alias `ooidget::mcp`) | mcp | The MCP library and the stdio server. | `ooidget::mcp` |
-| `OOIDGET_UI_GPU`, `OOIDGET_UI_GL`, `OOIDGET_UI_RENDERER`, `OOIDGET_UI_TRACE`, `OOIDGET_UI_SCRIPT`, ... | core, native | Environment variables and CMake options of the renderer and tracing. | unchanged |
-| `OOIDGET_UI_SKIA_*`, `OOIDGET_UI_WAYLAND_*`, `OOIDGET_UI_WINDOW_ICONS` | native | CMake variables of the Skia and Wayland builds. | unchanged |
-| `ooidget-ui`, `ooidget-ui-widgets` | prose, comments | The old product and the web runtime's old name (now ooidget-web). | ooidget-web |
+| `OOIDGET_UI_SCRIPT`, `OOIDGET_UI_WAVEFORM`, `OOIDGET_UI_SKIA_FRAME`, `OOIDGET_UI_SKIA_*`, `OOIDGET_UI_WAYLAND_MIN`, `OOIDGET_UI_WINDOW_ICONS`, `OOIDGET_UI_JSON_INCLUDE`, `OOIDGET_UI_ZIG`, `OOIDGET_UI_GLSLANG` | native | CMake options and variables: the script engine, the waveform widget, the Skia and Wayland builds, window icons, and tool locations for the fields tools. | unchanged |
+| `OOIDGET_UI_GPU`, `OOIDGET_UI_GPU_LOG`, `OOIDGET_UI_GPU_FPS`, `OOIDGET_UI_GPU_SEGMENTS`, `OOIDGET_UI_GPU_SHOT`, `OOIDGET_UI_RENDERER`, `OOIDGET_UI_SCENE_LOG`, `OOIDGET_UI_SOFTWARE`, `OOIDGET_UI_SVG_CPU`, `OOIDGET_UI_BAKE_LOG`, `OOIDGET_UI_TRACE` | core, native | Environment variables of the renderer, its logs and tracing (`OOIDGET_UI_GL` is the matching CMake switch). | unchanged |
+| the `ooidget-ui:` prefix of stderr lines | native | The prefix of diagnostics the native host prints (for example `ooidget-ui: swap chain ...` under `OOIDGET_UI_GPU_LOG`). | unchanged |
+| `ooidget-cortex` (folder) | native | A folder of look definitions and their pipeline tooling, kept inside native for now. | unchanged |
+| `ooidget-ui`, `ooidget-ui-widgets` | prose, comments, native `kit/` | The old product, and `ooidget-ui-widgets.js`, the web runtime's old name (now ooidget-web). | ooidget-web |
 | `OOIDGET_app` and other lowercase `OOIDGET_name` extension names | the registry (`legacy`) | An extension's first spelling, still read; the current name is the uppercase form (`OOIDGET_APP`). | `OOIDGET_APP` |
 
 The list is a snapshot from the repositories' sources (a search for `ooidget_ui`, `OOIDGET_UI_` and `ooidget-ui`); the
 names used by one repository only are documented there.
+
+The C API (`include/ooidget.h` in the core) has no describe or self-test entry: it exposes `oo_version`, the document
+(`oo_document_*`, `oo_font_add`) and widget (`oo_widget_*`) calls and `oo_last_error` only. What an implementation
+supports is read from the [extension registry](registry/extensions.json) and the conformance suite, not from the API.

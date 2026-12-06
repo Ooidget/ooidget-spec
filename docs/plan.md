@@ -316,7 +316,7 @@ host hooks). For everything else the spec **references an existing open standard
 
 | Layer | What | Licence |
 |---|---|---|
-| **Ooidget** (`Ooidget/spec`, `Ooidget/ooidget`, later `ooidget-web` and bindings) | the format, its schema and conformance tests; everything needed to author components (styles, tokens, shared behaviours); the reference core with its C ABI; the web export and runtime | MIT |
+| **Ooidget** (`Ooidget/ooidget-spec`, `Ooidget/ooidget`, later `ooidget-web` and bindings) | the format, its schema and conformance tests; everything needed to author components (styles, tokens, shared behaviours); the reference core with its C ABI; the web export and runtime | MIT |
 | **Authoring tool** | the IDE on top (authoring tools, panels, preview, image-to-widget), the Client/Server collaboration and the MCP tooling | MIT |
 | **Applications** | an app that uses Ooidget directly, with its own implementations and adaptations (host primitives, slots, painters) for its own needs; its whole UI authored as ooidgets in an authoring tool | their own |
 

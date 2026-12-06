@@ -78,8 +78,16 @@ the others.
 ## Running it
 
 - The reference core (C++): its test executable, `OOIDGET_CONFORMANCE=path/to/conformance ooidget_core_tests "[conformance]"`,
-  from a Release build of the core; the core also runs the cases compiled to WebAssembly.
-- The web runtime, [Ooidget/ooidget-web](https://github.com/Ooidget/ooidget-web), runs the same core compiled to WebAssembly.
+  from a Release build of the core. `OOIDGET_CONFORMANCE` is the suite's folder (the one holding `tests/`); unset, the
+  core looks for `ooidget-spec/conformance` beside its own checkout. A missing suite skips the case with a message, or
+  fails it when the core is configured with `-DOOIDGET_CONFORMANCE_REQUIRED=ON` (CI does). The core also runs the cases
+  compiled to WebAssembly.
+- The native host, [Ooidget/ooidget-native](https://github.com/Ooidget/ooidget-native), reads `OOIDGET_CONFORMANCE`
+  the same way, in the tests that use the suite: the motion cases (default: `ooidget-spec/conformance` beside its
+  checkout; skipped when absent) and the GPU frame cases (no default: skipped unless the variable is set).
+- The web runtime, [Ooidget/ooidget-web](https://github.com/Ooidget/ooidget-web), runs the same core compiled to
+  WebAssembly (`node --test tests/conformance.test.mjs`). It does not read `OOIDGET_CONFORMANCE`: it takes the spec
+  checkout's folder (not the `conformance` folder) from `OOIDGET_SPEC`, default `ooidget-spec` beside its own checkout.
 
 A runtime reports each case passed, failed (with what it got) or not supported (a `kind` or feature outside its
 profile). The suite and its cases are MIT licensed, so any implementation may run it.
