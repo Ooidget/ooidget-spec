@@ -1,7 +1,8 @@
 # Proposal: a component model for reusable, extensible components
 
-Status: proposal, not normative. Written 2026-11-28 against the Editor's Draft 0.1 and the reference core as of
-`8a61f4b`. It builds on [components-proposal.md](components-proposal.md) (items 1 `extends` and 6 theme part overrides)
+Status: **historical.** A design note kept for the record of why the specification is the way it is. It is not normative and may disagree with the published specification (https://ooidget.org/spec, source in the ooidget-website repository, `routes/spec/`) and with the code: where they differ, the specification and the code hold. Repository names below are those of the time; ARCHITECTURE.md at the root of this repository gives today's.
+
+Status: proposal, not normative. Written 2026-11-28 against the Editor's Draft 0.1. It builds on [components-proposal.md](components-proposal.md) (items 1 `extends` and 6 theme part overrides)
 and supersedes them where they differ.
 
 ## Goal
@@ -9,7 +10,7 @@ and supersedes them where they differ.
 Components you define once and run unchanged on Windows, macOS, Linux, the web and later iOS, Android and devices; that
 **compose** (a date picker is a field, a popover and a calendar), **inherit** behaviour and rendering (a booking calendar
 is a calendar with prices), and that anyone using them can **customise** to their own needs without forking the
-library: a look, a part, a behaviour, a whole new variant. Authored, previewed and extended in the editor by
+library: a look, a part, a behaviour, a whole new variant. Authored, previewed and extended in an authoring tool by
 drawing, by assembling and by code.
 
 Two references, and what each teaches:
@@ -36,11 +37,11 @@ Two references, and what each teaches:
 - **Look:** styles, DTCG tokens, themes as token sets ([styles-tokens](/spec/styles-tokens)); per-platform kits
   (`ooidget-native/kit`: WinUI, macOS) as separate component sets sharing token names.
 - **Inheritance, implemented but not specified:** `extends` in the core's resolver (`ComponentResolve.h`): state and
-  settings merged, layers replaced by `name`, `behaviours` merged by `use`, plus `with` templates. Used by the editor's own
+  settings merged, layers replaced by `name`, `behaviours` merged by `use`, plus `with` templates. Used by an authoring tool's own
   interface (`ed_bar extends tonal_floating_bar`). The web runs the same core as WebAssembly, so it has it too.
 - **Missing:** a spec for any of the above inheritance; a public notion of parts; per-instance customisation of a used
   component's internals; variants; replaceable parts with a contract; content placed into a component by its user; a
-  component library with versions; the editor flows for any of it.
+  component library with versions; an authoring tool flows for any of it.
 
 ## The model
 
@@ -127,15 +128,15 @@ existing `slot` stays the host-drawn native view; a part that takes the user's c
 ```
 
 A variant is a named bundle of state and part overrides, chosen by a prop of the same name (`"props": { "size": "sm"
-}`): `cva` for Ooidget. Variants are listed so the editor can show the whole matrix and the conformance suite can test each
+}`): `cva` for Ooidget. Variants are listed so an authoring tool can show the whole matrix and the conformance suite can test each
 one. A variant is static (resolved once per instance); anything that changes while running stays an expression on
 state.
 
 ### 6. Owning a copy: eject
 
-shadcn's strength is that the code is yours. The editor offers **Customise → Copy into project** on any library component:
+shadcn's strength is that the code is yours. An authoring tool offers **Customise → Copy into project** on any library component:
 it writes the resolved component (its whole `extends` chain flattened) into the project, with `"origin": { "library":
-"ooidget-ui", "component": "calendar", "version": "1.4.0", "hash": "…" }`. Later, the editor can show what upstream changed
+"<library>", "component": "calendar", "version": "1.4.0", "hash": "…" }`. Later, an authoring tool can show what upstream changed
 since and offer a three-way merge. Referencing (`extends`, overrides) is the default; ejecting is for when a user must
 change a private part.
 
@@ -143,7 +144,7 @@ change a private part.
 
 - **Controlled or not:** a prop the host binds is controlled (the host's state is the truth, as React's `value` +
   `onChange`); unbound, the component keeps it. This is what `bind` already does; `interface.props` should say which
-  props are meant to be bound (`"x-bindable": true`) so the editor can offer them.
+  props are meant to be bound (`"x-bindable": true`) so an authoring tool can offer them.
 - **Signals and actions:** events (commands with `$cmd`) are GTK's signals; methods are its actions. Inherited
   components inherit both; a component adds its own.
 - **Behaviour by traits:** standard interactions (`press`, `toggle`, `select`, `roving-focus`, `drag`, `wheel`, `snap`,
@@ -165,16 +166,16 @@ change a private part.
 
 ## The library
 
-A separate repository, `ooidget-ui`, of standard components built only from the mechanisms above, versioned with
+A separate repository, a component-library repository, of standard components built only from the mechanisms above, versioned with
 semver: a breaking change to props, events or public parts is a major version. First set, by dependency: button, toggle,
 checkbox, radio group, switch, slider, text field, select, menu, tabs, tooltip, popover, dialog, list, calendar, date
 picker, data table. Each ships with: its interface, parts, variants, tests (`interface.tests`), draw-list cases, and
 previews per variant per theme. The existing WinUI and macOS kits become themes of this library.
 
-Distribution: a library is a bundle with a version; a project lists the libraries it uses with versions. The editor and a
+Distribution: a library is a bundle with a version; a project lists the libraries it uses with versions. An authoring tool and a
 command (`ooidget add calendar`) fetch from a registry (the extension registry's format, extended to libraries).
 
-## The editor
+## An authoring tool
 
 | Mode | What you do |
 |---|---|
@@ -185,7 +186,7 @@ command (`ooidget add calendar`) fetch from a registry (the extension registry's
 | **Preview** | The variant × theme × platform × size-class matrix; a state playground for props; the component's own tests run live; draw-list and pixel checks |
 | **Publish** | Bump the version from what changed (props, events, public parts), run all tests, export the bundle to a library |
 
-Every editor edit is a plain edit of the component's JSON and modules, so authoring by drawing, by assembling and by code
+Every authoring tool edit is a plain edit of the component's JSON and modules, so authoring by drawing, by assembling and by code
 stay one source of truth.
 
 ## Worked example: calendar
@@ -256,15 +257,15 @@ spec's MUST is not met: a screen reader sees nothing of an Ooidget window.
 - **Bridges, per platform**, as GTK's ATContexts: AT-SPI over D-Bus on Linux (directly, as GTK 4 does without ATK), UI
   Automation on Windows, NSAccessibility on macOS, ARIA on the web, and later UIAccessibility and Android's
   AccessibilityNodeInfo. One bridge per host, none per component.
-- **The editor** shows the accessibility tree beside the layers, flags a part without a role or name, runs the WCAG audit
+- **An authoring tool** shows the accessibility tree beside the layers, flags a part without a role or name, runs the WCAG audit
   and the keyboard contract tests, and previews what a screen reader would announce.
 
 ## Plan
 
 1. **Spec and core:** `name` on layers and children; `extends` as specified above (before/after, removal, interface
-   merge); `interface.parts`; part overrides on instances and themes. Tests for each. The editor: name parts, mark public,
+   merge); `interface.parts`; part overrides on instances and themes. Tests for each. An authoring tool: name parts, mark public,
    extend with locked inherited parts.
-2. **Contracts:** replaceable parts and content parts with prop checking; variants. The editor: variant matrix, part
+2. **Contracts:** replaceable parts and content parts with prop checking; variants. An authoring tool: variant matrix, part
    replacement.
 3. **Library:** the standard interactions with tests; the first components (button to calendar and date picker);
    WinUI and macOS kits rewritten as themes; locale data.
@@ -280,5 +281,5 @@ spec's MUST is not met: a screen reader sees nothing of an Ooidget window.
 2. **Reference by default**: library components are used by name, with `extends` and overrides; ejecting into a project
    is on demand, with its origin kept for upstream merges.
 3. **Locale**: the host gives `env.locale`; the library's locale-data module carries CLDR excerpts; tokens may override.
-4. **Library home**: a new repository, `ooidget-ui`; the WinUI and macOS kits move there as themes.
+4. **Library home**: a new repository, a component-library repository; the WinUI and macOS kits move there as themes.
 5. **Overrides** of members a part does not allow are ignored and reported as diagnostics; the document still loads.

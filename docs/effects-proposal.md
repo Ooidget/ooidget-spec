@@ -1,12 +1,12 @@
 # Proposal: layer effects
 
 Status: **superseded.** Its normative parts are in the published pages: [Effects](https://ooidget.org/spec/effects)
-(`website/routes/spec/effects.md`), with [Layers](https://ooidget.org/spec/layers), [Expressions](https://ooidget.org/spec/expressions)
+(`ooidget-website/routes/spec/effects.md`), with [Layers](https://ooidget.org/spec/layers), [Expressions](https://ooidget.org/spec/expressions)
 and [Styles and tokens](https://ooidget.org/spec/styles-tokens). Where this proposal and those pages differ, the pages hold. Kept
 for the record of the design; its status when written follows.
 
 Was: proposal, design only. Nothing here is normative until it is moved into the published pages
-(`website/routes/spec/effects.md`, `layers.md`, `expressions.md`, `styles-tokens.md`). Sections marked
+(`ooidget-website/routes/spec/effects.md`, `layers.md`, `expressions.md`, `styles-tokens.md`). Sections marked
 *Informative* (the native notes, the implementation plan) are not candidates for the spec text and may name
 implementations; everything else is written to go into the spec as is, and so names only standards.
 

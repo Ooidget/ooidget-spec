@@ -1,5 +1,7 @@
 # Proposal: parts, standard interactions, focus requests and overlays
 
+Status: **historical.** A design note kept for the record of why the specification is the way it is. It is not normative and may disagree with the published specification (https://ooidget.org/spec, source in the ooidget-website repository, `routes/spec/`) and with the code: where they differ, the specification and the code hold. Repository names below are those of the time; ARCHITECTURE.md at the root of this repository gives today's.
+
 Status: proposal, not normative. No conformance test covers any item below; each item lists the tests it would need.
 
 This proposal is written against the Editor's Draft 0.1 (27 October 2026) pages [index](/spec), [document](/spec/document),
@@ -56,7 +58,7 @@ equal `use` entries in an array; and a rendering test showing that a document an
 
 Finding: implemented as `extends` in the C++ resolver with these rules plus a `settings` member the spec does not
 have (`ooidget-native/ComponentResolve.h`, read). The web runtime has no resolver of its own; it takes a bundle
-already resolved (inferred: no `extends` in `ooidget-ui-web-editor/ooidget-ui-widgets.js`).
+already resolved (inferred: no `extends` in the web runtime's source).
 
 ## 2. Standard interactions
 
@@ -111,7 +113,7 @@ Findings: the implementation calls the list `behaviours` and resolves it into on
 (`ComponentResolve.h`, read); the spec's array form of `interaction` is the same idea and already composes in order,
 so `behaviours` should be written as `interaction`. The C++ runtime also reads the array form with `constrain`
 (`OoidgetHost.cpp` `behaviourSource`, read). The web runtime reads a single `{ use }` object only
-(`ooidget-ui-widgets.js`, read); that its arrays are composed elsewhere is inferred from a comment in `OoidgetHost.cpp`.
+(the web runtime's source, read); that its arrays are composed elsewhere is inferred from a comment in `OoidgetHost.cpp`.
 The units read the pointer position as `ui.px` and `ui.py`; the spec names these `ui.x` and `ui.y` (read, web).
 
 ## 3. Focus requests
@@ -132,7 +134,7 @@ Tests needed: `true`, a path, `false`; return when the owner is removed by `when
 shown (ignored); two requests in a row, unwound in reverse; a patch with `$focus` and `$cmd`. The test steps cannot
 observe focus today: a step member `focused`, the expected instance path, is needed.
 
-Finding: both runtimes implement it with these rules (`OoidgetHost.cpp` `requestFocus`, `settleFocus`; `ooidget-ui-widgets.js`
+Finding: both runtimes implement it with these rules (`OoidgetHost.cpp` `requestFocus`, `settleFocus`; the web runtime's source
 `settleFocus`, read). The spec does not have it.
 
 ## 4. Key delivery until handled
@@ -149,7 +151,7 @@ documents.
 Tests needed: leaf returns nothing and parent's handler runs; leaf returns a patch and parent's does not; a command
 stops it; a leaf without a handler.
 
-Finding: both runtimes already bubble this way (`OoidgetHost.cpp` `key`, `ooidget-ui-widgets.js` `onKey`, read),
+Finding: both runtimes already bubble this way (`OoidgetHost.cpp` `key`, the web runtime's source `onKey`, read),
 contrary to the processing page. They also pass the key as a name string with `ctrl` and `alt` in `ui`, where
 [interaction](/spec/interaction#events) gives `key(s, k)` with `k` an object `{ key, code, shift, ctrl, alt, meta }`.
 
@@ -174,7 +176,7 @@ Tests needed: press outside runs a string `dismiss` and an object `dismiss`; a p
 appearance and again after `when` toggles; an overlay is hit before a later sibling; `$dismiss` from a handler; with
 item 3, `popup` takes focus on `shown` and returns it.
 
-Finding: implemented in both runtimes (`OoidgetHost.cpp` `dismiss`, `settleFocus`; `ooidget-ui-widgets.js`, read).
+Finding: implemented in both runtimes (`OoidgetHost.cpp` `dismiss`, `settleFocus`; the web runtime's source, read).
 In both, Tab with focus inside an overlay is offered to the overlay first, and `popup` answers it with `cancel`; this is not
 what [Focus](/spec/input#focus) says Tab does. Open question 3.
 
@@ -212,7 +214,7 @@ draws the token-only look.
 
 Finding: not implemented. The implementation reaches different looks with separate component sets that share token
 names, selected by the host; neither `$themes`, `env.themes` nor `env.tokens` appear in `TokenResolve.h`,
-`ooidget-ui-widgets.js` or `OoidgetHost.cpp` (searched, inferred).
+the web runtime's source or `OoidgetHost.cpp` (searched, inferred).
 
 ## 7. Binary assets in bundles: a question
 
@@ -258,12 +260,12 @@ An expression that does not evaluate to a number leaves the tooltip under the co
 ## Where the implementations differ from the spec
 
 Basis: *read* means the file was read; *inferred* means a search found nothing, or the file was not read. Paths are in
-`ooidget-native` (C++) and `ooidget-ui-web-editor` (web).
+`ooidget-native` (C++) and `ooidget-web` (web).
 
 | Topic | Spec | C++ | Web | Basis |
 |---|---|---|---|---|
 | Composing interactions | `interaction` array | array with `constrain`, and a `behaviours` list resolved by `ComponentResolve.h` | one `{ use }` object | read |
-| `key` arguments | `key(s, k)`, `k` an object with `meta` | `key(s, name, ui)`; `ctrl`, `alt` in `ui`; no `meta` (`OoidgetHost.cpp` `offerKey`) | same (`ooidget-ui-widgets.js` `offerKey`) | read |
+| `key` arguments | `key(s, k)`, `k` an object with `meta` | `key(s, name, ui)`; `ctrl`, `alt` in `ui`; no `meta` (`OoidgetHost.cpp` `offerKey`) | same (the web runtime's source `offerKey`) | read |
 | Key delivery | first handler found | on until a patch or command | same | read |
 | Tab | moves focus; leaving the widget at its ends | offered to the focused instance and its parents first; wraps (`moveFocus`) | same; wraps | read |
 | Enter and Space on a focusable instance | `click` when no `key` handler | no `click` is called; a field begins editing | same | read for the key path, inferred overall |

@@ -1,11 +1,13 @@
 # Proposal: optimised arrangement (`layout.arrange`)
 
-Status: **superseded.** Folded into the Layout chapter, [Layout](https://ooidget.org/spec/layout) (`website/routes/spec/layout.md`),
+Status: **historical.** A design note kept for the record of why the specification is the way it is. It is not normative and may disagree with the published specification (https://ooidget.org/spec, source in the ooidget-website repository, `routes/spec/`) and with the code: where they differ, the specification and the code hold. Repository names below are those of the time; ARCHITECTURE.md at the root of this repository gives today's.
+
+Status: **superseded.** Folded into the Layout chapter, [Layout](https://ooidget.org/spec/layout) (`ooidget-website`, `routes/spec/layout.md`),
 with conformance cases in `conformance/tests/arrange.json`, `placements.json` and `presentations.json`. Where this proposal
 and that page differ, the page holds. Kept for the record of the design; its status when written follows.
 
 Was: proposal, design only. Nothing here is normative until it is folded into the Layout chapter
-(website/routes/spec/layout.md) with conformance cases. No normative page is edited by this proposal.
+(ooidget-website, routes/spec/layout.md) with conformance cases. No normative page is edited by this proposal.
 
 ## 1. Problem
 
@@ -347,7 +349,7 @@ A child may declare candidate places in its container, each with its own present
   length, with the named presentation's cross size; the rest of the container is arranged in what remains. This is the
   CSS model of a grid with a named edge track, so the normative text can be written in grid terms.
 - `prefer`: rank, adding `order` × 0.1 × rank to the cost, so order is a soft preference; candidates without it rank 0.
-- `placement`: a pin. When given (a literal id, or an expression/token), only that candidate is considered. The editor
+- `placement`: a pin. When given (a literal id, or an expression/token), only that candidate is considered. An authoring tool
   shows the candidates as handles on the canvas; picking one writes `placement` (and clearing it returns to automatic),
   so it is a visible, editable choice, not JSON-only.
 
@@ -360,9 +362,9 @@ group, and a docked child that collapses frees its edge. Work bound: placements 
 16 × 64 × n² × m² × p, ≈ 10⁷ worst case for n = 20, still a hard, time-independent bound. Hysteresis and ties as in
 4.5 and 4.6 (ties: declaration order of placements).
 
-## 7B. The editor (informative)
+## 7B. An authoring tool (informative)
 
-The editor is not the spec; this section says how the rules above are seen and edited on the board, since the editor is
+An authoring tool is not the spec; this section says how the rules above are seen and edited on the board, since an authoring tool is
 WYSIWYG and no capability should exist only in JSON. Everything below appears only while the layout context of an
 arranged container is active (its selection, or the layout tool), in the Tonal grays, drawn on the canvas, with no new
 panel; the property sections show the same values as fields.
@@ -378,7 +380,7 @@ panel; the property sections show the same values as fields.
 | Snapping as measured guides (distance label) between the item and its target or group side | drag the guide's end to another item or side; drag the label to change the gap; double-click to auto-space | `snap` |
 | Candidate placements as ghost outlines in the container (top, bottom, sides, inline), the chosen one solid | click a ghost to raise its preference; click the pin to pin it; unpin to return to automatic | `placements[].prefer`, `placement` |
 | Presentations as a thumbnail row on the component's selection pill, with info and min size | drag to reorder; edit one in place by entering it | `presentations[]` |
-| Frame strip: artboards side by side (390×844, 844×390, 1024, 1280, 1440, 1920, 3440×1440, editable), each showing live what the optimiser chose, the cost terms as a small bar | add/remove/resize frames; click a frame to edit at that size; pinning in one frame offers "this frame only" (writes a `when` on `env.orientation` or `ui.w`) or "everywhere" | the project's preview frames (the editor data, not the component) and pins |
+| Frame strip: artboards side by side (390×844, 844×390, 1024, 1280, 1440, 1920, 3440×1440, editable), each showing live what the optimiser chose, the cost terms as a small bar | add/remove/resize frames; click a frame to edit at that size; pinning in one frame offers "this frame only" (writes a `when` on `env.orientation` or `ui.w`) or "everywhere" | the project's preview frames (an authoring tool data, not the component) and pins |
 
 Weights (`arrange.fill`, `size`, `info`, …) are a slider group in the container's layout section, with the frame strip
 updating as they move; they are tokens by default (`layout.arrange.*`).
@@ -411,7 +413,7 @@ proposal as background.
   as tokens (`layout.arrange.*`) so a design system can change them once.
 - **D10. Presentations in the component or as variants?** Recommend in the component (`presentations`), merged like
   variants, so the optimiser can weigh them; keep `OOIDGET_variants` and size classes for designs that differ wholly.
-- **D11. `info`: author-declared, or derived (count of controls and labels shown)?** Recommend declared, with the editor
+- **D11. `info`: author-declared, or derived (count of controls and labels shown)?** Recommend declared, with an authoring tool
   proposing a derived value; a count does not know a waveform display matters more than a label.
 - **D12. Orientation threshold** (`t` = 1.15, 5 % hysteresis during resize only): recommend these, as tokens.
 - **D13. Phones: scroll or fit?** Recommend `scroll.y` on the page in portrait below `compact` widths, with

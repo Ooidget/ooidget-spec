@@ -1,8 +1,10 @@
 # Opening the Ooidget component format: name and plan
 
+Status: **historical.** A design note kept for the record of why the specification is the way it is. It is not normative and may disagree with the published specification (https://ooidget.org/spec, source in the ooidget-website repository, `routes/spec/`) and with the code: where they differ, the specification and the code hold. A JSON Schema, planned below, was never written. Repository names below are those of the time; ARCHITECTURE.md at the root of this repository gives today's.
+
 Status: proposal, nothing implemented. Checked 2026-10-27.
 
-Targets (from the user): components and apps run on **Windows, macOS, Linux, Web, iOS and Android**.
+Targets: components and apps run on **Windows, macOS, Linux, Web, iOS and Android**.
 
 ## 1. What the format is today
 
@@ -18,8 +20,8 @@ A component is one JSON file: `about`, `folder`, and a `widget` with
   `$cmd`), or a shared behaviour `{ "use": name, ...settings }`;
 - `motions`, tokens and styles.
 
-Runtimes: native `ooidget-ui-core/OoidgetHost.*` (Direct2D / Skia, QuickJS sandbox; host hooks `drawSlot`,
-`drawPrimitive`, `asset`, `behaviourOf`, `onCommand`) and web `ooidget-ui-web/ooidget-ui-widgets.js` (SVG, same JS). The web
+Runtimes: native `ooidget-native`'s `OoidgetHost.*` (Direct2D / Skia, QuickJS sandbox; host hooks `drawSlot`,
+`drawPrimitive`, `asset`, `behaviourOf`, `onCommand`) and the web runtime (now ooidget-web; SVG, same JS). The web
 SVG output is the reference look.
 
 What is underspecified and must be pinned down before it can be a spec: the expression language (today "whatever JS
@@ -59,7 +61,7 @@ a watch. It is organised in parts, so a runtime can claim conformance to the one
 | **Core** | document, components, layers, state, expressions, behaviours, motions, tokens and styles |
 | **Layout** | the layout system (below) |
 | **Input** | the input model (below) |
-| **App** | windows and scenes, app chrome (title bar, toolbars, menus and menu bar, tabs, areas and splitters, panels, status bar, dialogs, popovers), commands and shortcuts, navigation (stacks, pages), and the native-integration points (the system menu bar on macOS, safe areas, the back gesture on Android, a watch's complications). An editor's own chrome is the proof: it is drawn in Ooidget UI already. |
+| **App** | windows and scenes, app chrome (title bar, toolbars, menus and menu bar, tabs, areas and splitters, panels, status bar, dialogs, popovers), commands and shortcuts, navigation (stacks, pages), and the native-integration points (the system menu bar on macOS, safe areas, the back gesture on Android, a watch's complications). An authoring tool's own chrome is the proof: it is drawn in Ooidget UI already. |
 | **Host API** | the language-neutral embedding contract: load, instantiate, feed events, read and write state, draw through a canvas interface, host hooks (assets, slots, primitives, commands), accessibility tree out |
 | **Bindings** | how each language exposes the Host API (section 4.3) |
 
@@ -185,7 +187,7 @@ Spec repo layout: `spec/` (Bikeshed or ReSpec source → HTML), `schema/`, `conf
 
 ### 4.2 Reference implementation: C++ with a C ABI
 
-Decided: **the C++ runtime (`ooidget-ui-core`) is the reference implementation, with a C ABI (`ooidget_c`) on top** for
+Decided: **the C++ runtime (now ooidget-core, with ooidget-native over it) is the reference implementation, with a C ABI (`ooidget_c`) on top** for
 other languages.
 
 - It already draws, handles input and runs real applications, so the reference is what ships.
@@ -264,7 +266,7 @@ most toolchain risk.
 ### 4.4 Reference web export
 
 `@ooidget/web`: the Rust core as wasm plus an SVG renderer in TypeScript (the reference look, grown out of
-`ooidget-ui-widgets.js`), a `<ooid-widget>` custom element and a React wrapper. Export from a project = a bundle (components,
+the web runtime's source), a `<ooid-widget>` custom element and a React wrapper. Export from a project = a bundle (components,
 shared behaviours, assets, fonts) that this loads. The conformance reference images come from it.
 
 ### 4.5 Developer documentation
@@ -299,9 +301,9 @@ host hooks). For everything else the spec **references an existing open standard
 
 | Work | What Ooidget takes from it |
 |---|---|
-| **Ooidget UI** (`OoidgetHost`, `ooidget-ui-widgets.js`) | the component model as it exists and works today, and the corpus of real components the conformance tests start from |
+| **Ooidget UI** (`OoidgetHost` and the web runtime) | the component model as it exists and works today, and the corpus of real components the conformance tests start from |
 | **Lottie** (Lottie Animation Community spec) | a JSON vector format across runtimes; specifying it years after one exporter defined it is the warning to specify behaviour, not just fields |
-| **Rive** | open runtimes with a commercial editor; state machines driving drawings |
+| **Rive** | open runtimes with a commercial authoring tool; state machines driving drawings |
 | **glTF 2.0** (Khronos) | spec structure: a schema per object, a generated reference, `VENDOR_name` extensions, sample assets, a validator |
 | **Adaptive Cards** (Microsoft) | a JSON UI format rendered natively by many hosts, with host configuration and fallbacks for unknown elements |
 | **Slint** and **QML** | declarative UI with expressions bound to state, on desktop, embedded and mobile |
@@ -315,8 +317,8 @@ host hooks). For everything else the spec **references an existing open standard
 | Layer | What | Licence |
 |---|---|---|
 | **Ooidget** (`Ooidget/spec`, `Ooidget/ooidget`, later `ooidget-web` and bindings) | the format, its schema and conformance tests; everything needed to author components (styles, tokens, shared behaviours); the reference core with its C ABI; the web export and runtime | MIT |
-| **Editor** | the IDE on top (editors, panels, preview, image-to-widget), the Client/Server collaboration and the MCP tooling | MIT |
-| **Applications** | an app that uses Ooidget directly, with its own implementations and adaptations (host primitives, slots, painters) for its own needs; its whole UI authored as ooidgets in the editor | their own |
+| **Authoring tool** | the IDE on top (authoring tools, panels, preview, image-to-widget), the Client/Server collaboration and the MCP tooling | MIT |
+| **Applications** | an app that uses Ooidget directly, with its own implementations and adaptations (host primitives, slots, painters) for its own needs; its whole UI authored as ooidgets in an authoring tool | their own |
 
 ### Licence
 
@@ -324,31 +326,31 @@ Everything first-party in the Ooidget repositories is MIT; third-party material 
 
 Rules that keep this split clean:
 
-- **Anything a component file needs, Ooidget owns.** If a component cannot be read or drawn without the editor,
-  that part belongs in the spec or the reference core, not in the editor. The editor adds editing and serving, never format.
-- **Everything UI exports to the web.** Every editor and application UI is ooidgets, so it runs in the web runtime. App
+- **Anything a component file needs, Ooidget owns.** If a component cannot be read or drawn without an authoring tool,
+  that part belongs in the spec or the reference core, not in an authoring tool. An authoring tool adds editing and serving, never format.
+- **Everything UI exports to the web.** Every authoring tool and application UI is ooidgets, so it runs in the web runtime. App
   specifics come in through the spec's host hooks (`slot`, `primitive`, `paint`, `$cmd`), each with a web
   implementation or a declared fallback.
-- **Extensions, not forks.** An application's or the editor's own needs are spec extensions (`ACME_*`, `OOIDGET_UI_*`) or host
+- **Extensions, not forks.** An application's or an authoring tool's own needs are spec extensions (`ACME_*`, `OOIDGET_UI_*`) or host
   hooks, so the core stays generic.
-- **The client/server protocol and MCP stay out of the spec.** They operate on Ooidget documents but are the editor's.
+- **The client/server protocol and MCP stay out of the spec.** They operate on Ooidget documents but are an authoring tool's.
 
 ### 5.1 Ooidget UI adopts the reference core
 
 Superseded by 4.2: the C++ runtime is the reference, so these steps do not move its code into a Rust core. Kept for the
-parts that still apply: the editor over spec files, and an application through the C ABI.
+parts that still apply: an authoring tool over spec files, and an application through the C ABI.
 
 1. **Move format code out of Ooidget UI.**
    - Expression evaluation (`WidgetExpr`), frame layout, styles and tokens resolution, and the draw list move from
-     `ooidget-ui-core/OoidgetHost` into `ooidget`.
-   - `ooidget-ui-web`'s runtime becomes `ooidget-web`.
+     `OoidgetHost` into `ooidget`.
+   - the web runtime becomes `ooidget-web`.
 2. **`WidgetHost` keeps rendering only:** it walks the core's draw list onto its Direct2D or Skia `Canvas`. Behind a
    flag, compared screen by screen with today's path before the old path is removed.
-3. **The editor becomes an IDE over Ooidget documents:**
+3. **An authoring tool becomes an IDE over Ooidget documents:**
    - it reads and writes spec files (with `"spec"`), validates them against the schema, and exports web bundles
      through `ooidget-web`;
    - Client/Server and MCP operate on those documents.
-4. **An application links `ooidget`** (the C ABI from C++) and supplies its own host hooks. Its UI files are authored in the editor,
+4. **An application links `ooidget`** (the C ABI from C++) and supplies its own host hooks. Its UI files are authored in an authoring tool,
    and the same files export to the web.
 
 Open questions for the spec, found by running the core over Ooidget UI's 156 components:
