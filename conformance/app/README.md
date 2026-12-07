@@ -1,68 +1,76 @@
-# Application host cases
+# Application host test cases
 
-Tests a platform runtime against the [application host interface](https://ooidget.org/spec/app-host), headless: a
-script of what an application and a person do to a window, and what must be observed. That section is a draft, so these
-cases are in no conformance profile.
+Headless test cases for checking a platform runtime against the
+[application host interface](https://ooidget.org/spec/app-host). Each case scripts a sequence of application calls and
+user inputs on a window and asserts the observed results. Because the application host chapter is still a draft, these
+cases are not yet part of any conformance profile.
 
-| File | What it is |
+| File | Description |
 |---|---|
-| `cases.json` | `{ "section", "about", "cases": [ … ] }` |
-| `bundle.json` | The one bundle every case opens its windows from. |
-| `fonts/` | A face for the text width case (a subset of JetBrains Mono, [OFL](fonts/JetBrainsMono-OFL.txt)). |
-| `run.mjs` | Runs the cases and compares. |
+| `cases.json` | Test definitions in `{ "section", "about", "cases": [ … ] }` format. |
+| `bundle.json` | Shared component bundle used by all cases. |
+| `fonts/` | Font file for the text-width test (a subset of JetBrains Mono, [OFL](fonts/JetBrainsMono-OFL.txt)). |
+| `run.mjs` | Test runner and comparator. |
 
-## Running them
+## Running the cases
 
-A runtime has a **driver**: a program given a script's file name, which prints what it observed as JSON and exits 0, or
-says on stderr why a step cannot be done and exits non-zero.
+Each runtime supplies a **driver**: an executable that takes a script file path, runs the steps, prints the observed
+results as JSON to stdout, and exits 0 (or writes the failure reason to stderr and exits non-zero if a step cannot run).
 
 ```sh
 node conformance/app/run.mjs <runtime> <driver command...>
 ```
 
-- **native**: ooidget-native's `ooidget_app_drive` (`app/tests/Drive.cpp`); its CTest `ooidget_app_case_tests` runs
-  this: `node conformance/app/run.mjs native <build>/ooidget_app_drive`.
-- **web**: ooidget-web's `tests/app-drive.mjs`; `node --test tests/app-cases.test.mjs` there runs the cases through it
-  (`runCase(runtime, case, drive)`, the driver a function).
+- **native:** `ooidget-native`'s `ooidget_app_drive` (`app/tests/Drive.cpp`). Its CTest `ooidget_app_case_tests` runs
+  `node conformance/app/run.mjs native <build>/ooidget_app_drive`.
+- **web:** `ooidget-web`'s `tests/app-drive.mjs`. Run `node --test tests/app-cases.test.mjs` there, which calls
+  `runCase(runtime, case, drive)` using an in-process driver function.
 
-## A script
+## Script format
 
-`{ "fonts": [[family, file]], "bundle": file, "steps": [ … ] }`; `run.mjs` writes it from a case. Each step is an object
-of one member. Points and sizes are in design units. A driver's clipboard is its own, never the system's.
+`run.mjs` generates a script file `{ "fonts": [[family, file]], "bundle": file, "steps": [ … ] }` from each case. Every
+step is a single-key object. Coordinates and sizes are in design units. Drivers use an isolated in-memory clipboard
+rather than the system clipboard.
 
-| Step | What is done |
+| Step | Action |
 |---|---|
-| `"open": { "root", "width", "height", "state"? }` | A headless window, in place of the one before. |
-| `"draw": null` | A frame. A native headless window is laid out only by one, so a case draws before pointer input. |
-| `"set": patch`, `"trySet": patch` | State set. `set` fails the script when refused; `trySet` records `accepted`. |
-| `"call": { "method", "arguments"? }` | A method of the root called; `accepted`. |
-| `"keep": name` | The window's state now, kept under that name. |
-| `"root": { "root", "state"?, "kept"? }` | Another root asked for, with that state or the one kept under that name; `accepted`. |
-| `"themes": [names]`, `"environment": members` | The window's themes; the application's environment overrides. |
-| `"click"`, `"shiftClick"`, `"rightClick"`, `"down"`, `"move"`, `"up": [x, y]`, `"wheel": [x, y, notches]` | The pointer. |
-| `"key": "Enter"`, `"Ctrl+C"` … | A key down: `Tab`, `Enter`, `Escape`, `Backspace`, `Home`, `End`, `Left`, `Right`, `Up`, `Down`, `F2` or one letter, with `Ctrl+` and then `Shift+` or not. |
-| `"type": text` | Text typed (ASCII). |
-| `"select": selection or null`, `"copy": text` | The selection set; the application's own copy, `copied`. |
-| `"refuseClipboard": true` | The clipboard takes nothing from now on. |
-| `"resize": [width, height]`, `"paint": true` | The area, as the window system resizes it; a frame that tells the size. |
-| `"measure": { "text", "size", "family"?, "weight"? }` | The application's text width, appended to `widths`. |
-| `"post": label`, `"loop": true`, `"free": true`, `"close": true` | Work posted that appends its label to `ran` (`posted`: accepted); the loop's turn; the application freed; the window closed. |
-| `"onCommand": { "command", "root", "state", "set"? }` | From now on, when the window sends `command`, its handler asks for that root, then sets `set`. |
-| `"addModules": bundle` | The bundle's code modules added to the application; `accepted`. |
-| `"moduleCall": { "module", "function", "argument"? }` | A module's function called (no argument: `null`); `answered`, and `result` (`null` when not). |
-| `"observe": name` | What there is now, kept under that name. |
+| `"open": { "root", "width", "height", "state"? }` | Open a headless window, replacing any previous window. |
+| `"draw": null` | Render a frame. Native headless windows compute layout only when drawn, so cases draw before sending pointer input. |
+| `"set": patch`, `"trySet": patch` | Apply a state patch. `set` aborts the script if rejected; `trySet` records the boolean result in `accepted`. |
+| `"call": { "method", "arguments"? }` | Invoke a method on the root component; records `accepted`. |
+| `"keep": name` | Snapshot the current window state under `name`. |
+| `"root": { "root", "state"?, "kept"? }` | Switch to a different root component with the given `state` or a previously kept snapshot; records `accepted`. |
+| `"themes": [names]`, `"environment": members` | Set the window's active themes or override application environment fields. |
+| `"click"`, `"shiftClick"`, `"rightClick"`, `"down"`, `"move"`, `"up": [x, y]`, `"wheel": [x, y, notches]` | Send pointer input. |
+| `"key": "Enter"`, `"Ctrl+C"` … | Send a key-down event: `Tab`, `Enter`, `Escape`, `Backspace`, `Home`, `End`, `Left`, `Right`, `Up`, `Down`, `F2`, or a single letter, optionally prefixed with `Ctrl+` and/or `Shift+`. |
+| `"type": text` | Type ASCII text. |
+| `"select": selection or null`, `"copy": text` | Set text selection, or copy `text` via the application API (records `copied`). |
+| `"refuseClipboard": true` | Configure the mock clipboard to reject all subsequent writes. |
+| `"resize": [width, height]`, `"paint": true` | Resize the window area as the window system would, or trigger a paint pass that reports the current size. |
+| `"measure": { "text", "size", "family"?, "weight"? }` | Measure text width via the application API and append the result to `widths`. |
+| `"post": label`, `"loop": true`, `"free": true`, `"close": true` | Post work that appends `label` to `ran` (records `posted`); run one event-loop turn; free the application; close the window. |
+| `"onCommand": { "command", "root", "state", "set"? }` | Register a handler that, upon receiving `command`, switches to `root` with `state` and then applies `set`. |
+| `"addModules": bundle` | Load the code modules from `bundle` into the application; records `accepted`. |
+| `"moduleCall": { "module", "function", "argument"? }` | Call an exported module function (passing `null` if no argument is given); records `answered` and `result` (`null` if unanswered). |
+| `"observe": name` | Record a snapshot of the current observable state under `name`. |
 
 ## Observations
 
-`{ name: observation }`. An observation holds: `root`, `state`, `editing`, `cursor` (`"ibeam"`, `"arrow"` or
-`"other"`), `selection`, `size`, `minTrackSize` (`[0, 0]`: none); and, all so far, `commands` (each `"method
-{params}"`), `from`, `changes` (the patches reported), `roots` (those reported shown), `resizes`, `ran`, `widths`,
-`clipboard`, `closed`; `accepted`, `copied`, `posted`, `answered` and `result` of the last step that says; and, once `onCommand` has asked for
-its root, `switched`: `{ accepted, rootInside` (the root inside the handler)`, stateInside` (the state there, after the
-ask)`, leaving` (the commands told before the new root was shown)`, toldAfter` (the changes told since, as text) `}`.
-Of a closed window only what it was told is observed. A driver may add members of its own.
+The driver outputs a JSON object mapping each observation name to a snapshot. Each snapshot contains:
+- Current window state: `root`, `state`, `editing`, `cursor` (`"ibeam"`, `"arrow"`, or `"other"`), `selection`, `size`,
+  and `minTrackSize` (`[0, 0]` if none).
+- Cumulative logs recorded so far: `commands` (each formatted as `"method {params}"`), `from`, `changes` (reported state
+  patches), `roots` (roots reported as shown), `resizes`, `ran`, `widths`, `clipboard`, and `closed`.
+- Last step results: `accepted`, `copied`, `posted`, `answered`, and `result` from the most recent step that produces
+  each field.
+- `switched` (populated after an `onCommand` handler requests a root switch): `{ accepted, rootInside, stateInside,
+  leaving, toldAfter }`, capturing whether the switch was accepted, the root and state seen inside the handler after
+  requesting the switch, commands emitted before the new root was shown, and state changes reported afterward (as text).
 
-## A case
+Once a window is closed, only the events already delivered to it are observed. Drivers may include extra fields of their
+own.
+
+## Case format
 
 ```json
 { "name": "…", "fonts": [["mono", "fonts/JetBrainsMono-Regular.ttf"]], "steps": [ … ],
@@ -70,11 +78,11 @@ Of a closed window only what it was told is observed. A driver may add members o
   "deviations": { "native": { "why": "…", "expect": { "observation": { "member": value } } } } }
 ```
 
-Each expected member is named by its dotted path in the observation and must equal what is there, whole: objects and
-arrays member by member with no others, numbers within 1e-3, `commands` and `leaving` as `[method, params]`. A member
-that is not there equals `null`.
+Expected fields are addressed by dotted path inside an observation and must match exactly: objects and arrays must have
+identical keys and elements with no extras, numbers must match within 1e-3, and `commands` and `leaving` are compared as
+`[method, params]` pairs. Missing fields compare equal to `null`.
 
-A runtime that differs from the specification is named in the case's `deviations`, with `why`, and either `expect` (what
-it does instead, member by member, over the specification's) or `fails` (text its driver's failure must hold: it cannot
-do a step). No case is skipped: a deviation is checked as exactly as the rest, so one that is mended fails until its
-entry goes.
+Known runtime deviations from the specification are recorded under `deviations` with a `why` explanation and either an
+`expect` override (per-field overrides on top of the spec expectation) or a `fails` substring (text that must appear in
+the driver's error output when a step is unsupported). No cases are skipped: deviations are asserted strictly, so once a
+runtime bug is fixed, the test fails until its deviation entry is removed.
