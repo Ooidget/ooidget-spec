@@ -3,6 +3,71 @@
  "about": "Resolving a document's extensions against what a runtime provides, as the Extensions page specifies: versions, requires and enhances, features, and the cases a runtime without each registered extension must pass. Written by tools/registry.mjs from registry/extensions.json.",
  "cases": [
   {
+   "name": "a required minimum also applies when the used entry names no version",
+   "kind": "extensions",
+   "definitions": {
+    "ACME_CHARTS": {
+     "requires": [],
+     "enhances": [],
+     "features": {}
+    },
+    "ACME_THEMES": {
+     "legacy": [
+      "ACME_themes"
+     ],
+     "requires": [],
+     "enhances": [
+      {
+       "name": "ACME_CHARTS",
+       "version": "1.0"
+      }
+     ],
+     "features": {
+      "ACME_THEMES.CHARTS": [
+       "ACME_CHARTS"
+      ]
+     }
+    },
+    "ACME_LEGENDS": {
+     "requires": [
+      {
+       "name": "ACME_CHARTS",
+       "version": "1.2"
+      }
+     ],
+     "enhances": [],
+     "features": {}
+    }
+   },
+   "runtime": {
+    "ACME_CHARTS": "1.0"
+   },
+   "document": {
+    "extensionsUsed": [
+     "ACME_CHARTS"
+    ],
+    "extensionsRequired": [
+     {
+      "name": "ACME_CHARTS",
+      "version": "1.2"
+     }
+    ]
+   },
+   "expect": {
+    "refused": true,
+    "missing": [
+     "ACME_CHARTS"
+    ],
+    "extensions": {
+     "ACME_CHARTS": {
+      "supported": false,
+      "required": true,
+      "features": []
+     }
+    }
+   }
+  },
+  {
    "name": "both present: Themes gains its Charts feature",
    "kind": "extensions",
    "definitions": {

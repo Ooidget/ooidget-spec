@@ -4,6 +4,7 @@
  "cases": [
   {
    "name": "a shape: its box in design units, its outline, radius, effects in order and opacity",
+   "embedded": false,
    "kind": "drawlist",
    "root": "a",
    "size": [
@@ -1389,6 +1390,7 @@
   },
   {
    "name": "host ops: a slot by the name its key holds, a primitive, a painter; a slot with no name and an unknown painter give none",
+   "minimumProfile": "Full",
    "kind": "drawlist",
    "root": "a",
    "size": [
@@ -1594,6 +1596,7 @@
   },
   {
    "name": "a motion on its way: animating, and the value at the frame's time",
+   "minimumProfile": "Full",
    "kind": "drawlist",
    "root": "a",
    "size": [
@@ -1660,6 +1663,8 @@
   },
   {
    "name": "after input: the frame that follows a click",
+   "minimumProfile": "Interactive",
+   "embedded": false,
    "kind": "drawlist",
    "root": "a",
    "size": [
@@ -1839,6 +1844,7 @@
   },
   {
    "name": "blend on every op a layer gives: an image's, a host's, a use layer's group; and a use layer's opacity on its group",
+   "minimumProfile": "Application",
    "kind": "drawlist",
    "root": "a",
    "size": [
@@ -2125,6 +2131,7 @@
   },
   {
    "name": "a shape clipped to its box by clip true, or to the box clip gives",
+   "embedded": false,
    "kind": "drawlist",
    "root": "a",
    "size": [
@@ -2220,6 +2227,7 @@
   },
   {
    "name": "a used component's painter: found in its own definition, its program in the op",
+   "minimumProfile": "Full",
    "kind": "drawlist",
    "root": "a",
    "size": [
@@ -2288,6 +2296,7 @@
   },
   {
    "name": "a computed fragment's text: in the op that has the rest of the fragment, the same every frame",
+   "embedded": false,
    "kind": "drawlist",
    "root": "a",
    "size": [

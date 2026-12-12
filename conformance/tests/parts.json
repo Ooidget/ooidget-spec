@@ -4,6 +4,7 @@
  "cases": [
   {
    "name": "$menu: a runtime whose host shows menus gives it the items and the pointer's place; the patch keeps none of it",
+   "minimumProfile": "Interactive",
    "kind": "scene",
    "root": "p",
    "size": [

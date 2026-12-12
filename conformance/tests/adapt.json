@@ -3,6 +3,13 @@
  "about": "Adapting to the container: the scale factor and the layout size from minSize, maxSize and scaling; and flex items collapsing by priority when even their minimums do not fit.",
  "cases": [
   {
+   "name": "legacy widget fit does not override responsive root layout",
+   "kind": "fit",
+   "widget": { "size": [100, 100], "fit": "contain" },
+   "area": [400, 200],
+   "expect": { "w": 400, "h": 200, "scale": 1 }
+  },
+  {
    "name": "no scaling: the layout is the area",
    "kind": "fit",
    "widget": {

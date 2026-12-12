@@ -1,0 +1,42 @@
+{
+  "inherits": {
+    "Static": null,
+    "Interactive": "Static",
+    "Application": "Interactive",
+    "Full": "Application",
+    "Embedded": "Interactive"
+  },
+  "minimum": {
+    "adapt.json": "Static",
+    "arrange.json": "Static",
+    "children.json": "Static",
+    "copy.json": "Interactive",
+    "decorate.json": "Application",
+    "draw-list.json": "Static",
+    "editing.json": "Application",
+    "expressions.json": "Static",
+    "extensions.json": "Static",
+    "frames.json": "Static",
+    "layout-edges.json": "Static",
+    "layout-random.json": "Static",
+    "layout.json": "Static",
+    "layout2.json": "Static",
+    "lines.json": "Static",
+    "motion.json": "Full",
+    "paragraph.json": "Static",
+    "parts.json": "Application",
+    "placements.json": "Static",
+    "presentations.json": "Static",
+    "scenes.json": "Interactive",
+    "selection.json": "Interactive",
+    "snap.json": "Static",
+    "tokens.json": "Static",
+    "values.json": "Static"
+  },
+  "embedded": [
+    "adapt.json", "arrange.json", "children.json", "draw-list.json", "expressions.json",
+    "extensions.json", "frames.json", "layout-edges.json", "layout-random.json", "layout.json",
+    "layout2.json", "lines.json", "paragraph.json", "placements.json", "presentations.json",
+    "snap.json", "tokens.json", "values.json"
+  ]
+}

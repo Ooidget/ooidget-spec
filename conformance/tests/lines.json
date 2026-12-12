@@ -357,6 +357,7 @@
   },
   {
    "name": "indent: the one line of a selectable layer not broken at its width takes none",
+   "minimumProfile": "Interactive",
    "kind": "drawlist",
    "root": "p",
    "size": [

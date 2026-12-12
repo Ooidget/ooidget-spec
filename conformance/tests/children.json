@@ -4,6 +4,7 @@
  "cases": [
   {
    "name": "motions place children: a frame and a when read m, half way along",
+   "minimumProfile": "Full",
    "kind": "drawlist",
    "root": "p",
    "size": [
@@ -107,6 +108,7 @@
   },
   {
    "name": "motions place children: at the motion's start the child its when leaves out is not there",
+   "minimumProfile": "Full",
    "kind": "drawlist",
    "root": "p",
    "size": [
@@ -405,6 +407,8 @@
   },
   {
    "name": "an overlay shown is told as it is shown, then each time its size changes while it stays shown: not as it comes back at another size",
+   "minimumProfile": "Interactive",
+   "embedded": false,
    "kind": "scene",
    "root": "p",
    "size": [

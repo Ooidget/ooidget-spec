@@ -3,6 +3,28 @@
  "about": "Components driven by scripted input: layers by state and pointer, children bound to their parent, repetition, events, state written back, commands, code modules and composed interactions.",
  "cases": [
   {
+   "name": "a press retains drag and release outside the owner without clicking",
+   "kind": "scene",
+   "embedded": true,
+   "root": "pad",
+   "size": [40, 20],
+   "components": {
+    "pad": {
+     "widget": {
+      "size": [40, 20],
+      "state": { "dx": 0, "released": false, "clicked": false },
+      "interaction": "({ drag: function(s0, dx) { return { dx: dx } }, release: function() { return { released: true } }, click: function() { return { clicked: true } } })"
+     }
+    }
+   },
+   "steps": [
+    { "frame": true },
+    { "down": [5, 5] },
+    { "move": [65, 5], "expect": { "dx": 60 } },
+    { "up": [65, 5], "expect": { "released": true, "clicked": false } }
+   ]
+  },
+  {
    "name": "a toggle: a layer by state, a click flips it",
    "kind": "scene",
    "root": "toggle",
@@ -295,6 +317,7 @@
      "expect": {
       "saved": true
      },
+     "commandStates": [{ "saved": true }],
      "commands": [
       {
        "method": "save",
@@ -500,6 +523,8 @@
   },
   {
    "name": "a style's effects come before the layer's own",
+   "minimumProfile": "Static",
+   "embedded": true,
    "kind": "scene",
    "root": "panel",
    "size": [
@@ -714,6 +739,8 @@
   },
   {
    "name": "a block in a layer's text",
+   "minimumProfile": "Static",
+   "embedded": true,
    "kind": "scene",
    "root": "w",
    "size": [
@@ -1238,6 +1265,8 @@
   },
   {
    "name": "a frame's edges as expressions of the state: the layer's box follows it",
+   "minimumProfile": "Static",
+   "embedded": true,
    "kind": "scene",
    "root": "fader",
    "size": [
@@ -1312,6 +1341,8 @@
   },
   {
    "name": "a colour \"$key\" is the view's member key: a text's colour as an effect's",
+   "minimumProfile": "Static",
+   "embedded": true,
    "kind": "scene",
    "root": "card",
    "size": [

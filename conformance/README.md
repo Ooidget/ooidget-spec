@@ -20,6 +20,18 @@ each case has a `name` and a `kind`:
 | `drawlist` | `components`, `modules`, `styles`, `tokens`, and `root` (as in `scene`); `size` (host units), `zoom` (host units per design unit; default `1`, `0` = fit), `scale` (device pixels per host unit; default `1`), `state` (host state patch), `inputs` (scene steps) | `expect`: subset of the final frame's [draw list](https://ooidget.org/spec/draw-list) `{ spec, rect, zoom, ops, animating, skipped }`, with numeric tolerance 1e-4 |
 | `paragraph` | `runs` (each `{ text, advances }`, where `advances` maps characters to widths and `"*"` is the default, with non-BMP characters assigning that advance to each UTF-16 code unit; or `{ text, box }` for an [inline box](https://ooidget.org/spec/layers#inline-boxes)), `width`, `options` (`breaking`, `align`, and breaking parameters; default `{}`) | `expect`: [paragraph](https://ooidget.org/spec/layers#paragraph-layout) lines, each `{ start, end, width, delta, hyphen }` (UTF-16 offsets across concatenated runs, natural line width, extra width per space, and whether the line breaks at a soft hyphen), with numeric tolerance 1e-4 |
 
+## Selecting a profile
+
+Run `node conformance/tools/profile.mjs Interactive` from the repository root. The command writes a JSON array of
+nonempty suites to stdout. Each suite retains its `section`, `about`, and selected `cases`, plus the source `file`.
+Use `Static`, `Interactive`, `Application`, `Full`, or `Embedded` with the capitalization shown.
+
+[profiles.json](profiles.json) defines profile inheritance and the minimum profile for each file. A case's
+`minimumProfile` overrides the file default. Include a case if its minimum is the selected profile or one of its
+ancestors. For Embedded, also require `embedded: true`, which defaults to membership in the manifest's `embedded`
+file list. Supply bounds and bundled fonts when preparing compiled fixtures. The separate application host draft
+suite is outside these profiles.
+
 ## Scene and drawlist steps
 
 A `scene` step can contain any of the following actions:
@@ -37,6 +49,8 @@ secondary press, wheel, key, text, and state patch.
 
 A step may also declare expectations:
 - `commands`: commands delivered to the host during the step.
+- `commandStates`: one root state subset per command, in delivery order. Snapshot state on entry to each host
+  callback, before running host code. A driver that cannot observe delivery time must report the case as unsupported.
 - `selection`: root [text selection](https://ooidget.org/spec/layers#text-selection) after the step, matching
   `{ anchor, focus }` (each `{ path, layer, offset }`) as a subset, or `null` if none.
 - `copied`: exact text last passed to the host's [copy](https://ooidget.org/spec/host#clipboard) hook during the step,

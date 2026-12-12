@@ -30,9 +30,7 @@ export function satisfies(provided, minimum) {
   return pm === mm && pn >= mn
 }
 
-// definitions: name -> { legacy?: [old spellings], requires: [{ name, version }], enhances: [...], features: { feature: [dependency names] } }
-// runtime: name -> version it provides. document: { extensionsUsed, extensionsRequired }, names in either spelling
-export function resolve(definitions, runtime, document) {
+function declarations(definitions, document) {
   const current = new Map()
   for (const [n, d] of Object.entries(definitions)) for (const old of d.legacy ?? []) current.set(old, n)
   const spelt = (n) => current.get(n) ?? n
@@ -40,38 +38,59 @@ export function resolve(definitions, runtime, document) {
     typeof e === 'string'
       ? { name: spelt(e), version: null, features: [] }
       : { name: spelt(e.name), version: e.version ?? null, features: e.features ?? [] }
-  const def = (n) => definitions[n] ?? { requires: [], enhances: [], features: {} }
   const used = new Map(),
     required = new Map()
-  for (const e of (document.extensionsUsed ?? []).map(entry)) used.set(e.name, e)
+  const minima = new Map()
+  function declare(e) {
+    if (!minima.has(e.name)) minima.set(e.name, new Set())
+    minima.get(e.name).add(e.version)
+    used.set(e.name, new Set([null]))
+  }
+  for (const e of (document.extensionsUsed ?? []).map(entry)) declare(e)
   for (const e of (document.extensionsRequired ?? []).map(entry)) {
-    required.set(e.name, e)
-    if (!used.has(e.name)) used.set(e.name, e)
+    declare(e)
+    const features = required.get(e.name) ?? new Set()
+    for (const f of e.features) features.add(f)
+    required.set(e.name, features)
   }
 
-  // closure: an extension's requirements are used, and required when it is
-  const close = (map) => {
-    const queue = [...map.keys()]
-    while (queue.length) {
-      for (const r of def(queue.shift()).requires)
-        if (!map.has(r.name)) {
-          map.set(r.name, { name: r.name, version: r.version, features: [] })
-          queue.push(r.name)
-        }
+  return { used, required, minima }
+}
+
+function closeDependencies(def, used, required) {
+  // Map iteration visits newly discovered dependencies once. An optional
+  // consumer's higher minimum must not disable a compatible consumer.
+  for (const name of used.keys()) {
+    for (const r of def(name).requires) {
+      if (!used.has(r.name)) used.set(r.name, new Set())
+      used.get(r.name).add(r.version)
     }
   }
-  close(used)
-  close(required)
+  for (const name of required.keys()) {
+    for (const r of def(name).requires) if (!required.has(r.name)) required.set(r.name, new Set())
+  }
+}
+
+// definitions: name -> { legacy?: [old spellings], requires: [{ name, version }], enhances: [...], features: { feature: [dependency names] } }
+// runtime: name -> version it provides. document: { extensionsUsed, extensionsRequired }, names in either spelling
+export function resolve(definitions, runtime, document) {
+  const def = (n) => definitions[n] ?? { requires: [], enhances: [], features: {} }
+  const { used, required, minima } = declarations(definitions, document)
+  closeDependencies(def, used, required)
 
   // support: provided at the document's minimum, and every requirement provided at the definition's minimum
   const memo = new Map()
-  const provided = (n, minimum) => runtime[n] != null && satisfies(runtime[n], minimum)
+  const provided = (n, minimum) =>
+    runtime[n] != null &&
+    satisfies(runtime[n], minimum) &&
+    [...(minima.get(n) ?? [])].every((v) => satisfies(runtime[n], v))
   const supported = (n, minimum, seen = new Set()) => {
     const key = n + '@' + minimum
     if (memo.has(key)) return memo.get(key)
     if (seen.has(n)) return false
     seen.add(n)
     const ok = provided(n, minimum) && def(n).requires.every((r) => supported(r.name, r.version, seen))
+    seen.delete(n)
     memo.set(key, ok)
     return ok
   }
@@ -81,8 +100,8 @@ export function resolve(definitions, runtime, document) {
       .find((d) => d.name === n)
 
   const extensions = {}
-  for (const [n, e] of used) {
-    const ok = supported(n, e.version)
+  for (const [n, versions] of used) {
+    const ok = [...versions].some((v) => supported(n, v))
     const features = !ok
       ? []
       : Object.entries(def(n).features)
@@ -92,9 +111,9 @@ export function resolve(definitions, runtime, document) {
     extensions[n] = { supported: ok, required: required.has(n), features }
   }
   const missing = []
-  for (const [n, e] of required) {
+  for (const [n, features] of required) {
     if (!extensions[n].supported) missing.push(n)
-    else for (const f of e.features) if (!extensions[n].features.includes(f)) missing.push(f)
+    else for (const f of features) if (!extensions[n].features.includes(f)) missing.push(f)
   }
   missing.sort()
   return { refused: missing.length > 0, missing, extensions }
@@ -222,6 +241,17 @@ const both = {
   ],
 }
 const resolutionCases = [
+  [
+    'a required minimum also applies when the used entry names no version',
+    example,
+    { ACME_CHARTS: '1.0' },
+    { extensionsUsed: ['ACME_CHARTS'], extensionsRequired: [{ name: 'ACME_CHARTS', version: '1.2' }] },
+    {
+      refused: true,
+      missing: ['ACME_CHARTS'],
+      extensions: { ACME_CHARTS: { supported: false, required: true, features: [] } },
+    },
+  ],
   [
     'both present: Themes gains its Charts feature',
     example,

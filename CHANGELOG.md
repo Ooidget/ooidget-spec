@@ -10,6 +10,10 @@ behavior) are tracked alongside the spec text in
 
 ### Added
 
+- `conformance/profiles.json` and `conformance/tools/profile.mjs` select cases by runtime profile.
+- Added cases for root sizing, pointer capture, and required extension versions. Scene drivers can check root state
+  at command delivery with `commandStates`.
+
 - `ARCHITECTURE.md`: overview of the repositories, checkout layout, environment overrides, build order, generated files,
   legacy names, and the role of the reference implementation.
 - `CONTRIBUTING.md`, `SECURITY.md`, issue and pull request templates, `.editorconfig`, and Prettier and ruff configs.
@@ -17,6 +21,9 @@ behavior) are tracked alongside the spec text in
   complexity limits, and `reuse lint`.
 
 ### Changed
+
+- Extension resolution combines explicit minimum versions and required features across aliases and checks each
+  dependency link separately.
 
 - Updated `README.md` to point to the normative spec text in `ooidget-website/routes/spec/`, remove claims of a JSON
   Schema, and document the repository layout and commands.
